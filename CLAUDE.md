@@ -253,6 +253,17 @@ and "yearly totals / cheapest plan ARE available" fixed it (6 questions x3 runs,
 12-month list is stored as [] (whole year). tests/eval_router.py 30/30 (2 new past-year cases).
 Test question Q33 ("Parks in 2024") relabelled: category forecast, no note expected, since the
 data now exists. compare_models.py reads the renamed fact key requests_2025_forecast.
+Rehearsal of the 4-config comparison (Dec 8, main 2b8ff97, before the fixes below): router
+routing 34/36, mini 35/36, gpt-4.1 36/36, Gemini 36/36 (routing and mini share the gpt-4o-mini
+router, so their gap is run-to-run variance); intake 7/7 everywhere; 0/25 answers with untraceable
+or self-added numbers in every config (Report facts now carry precomputed totals); $/question
+routing 0.0038, mini 0.0004, gpt-4.1 0.0055, Gemini 0.0070; longest prompt 6.4K tokens (8.4K for
+Gemini). gpt-4o-mini's staffing advice was generic and once contradicted the plan ("consider more
+staffing" when the plan already beats the target); gpt-4.1's advice used the plan numbers.
+Router fixes from the rehearsal: no "2025 only" note when no other year is asked (Q08); street
+lights are Public Works, not Transportation (Q30); a service target is kept only if the user wrote
+a percent (R27 got 95% copied from the prompt in 2/5 runs). eval_router 30/30, smoke 7/7.
+Keyword baseline rerun with the Q33 label: 22/36 (61%). The official run must be redone after these fixes.
 
 ## AI use
 Starter code was drafted with Claude (Anthropic) and reviewed by the team.

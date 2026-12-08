@@ -32,7 +32,7 @@ nothing before 2023 or after 2025.
 Who handles what (use it to pick the department for one kind of request): PWDx = potholes,
 street lights, sidewalks, trash and recycling, illegal dumping, snow; BTDT = parking, traffic
 signals, signs, abandoned vehicles; PARK = trees, parks, playgrounds; ISD = housing, building
-and sanitary code, rodents.
+and sanitary code, rodents. Street lights (outages too) are Public Works, NOT Transportation.
 
 Return a JSON object with:
 - "intent": one of {INTENTS}
@@ -72,6 +72,7 @@ Return a JSON object with:
   asks for nothing missing: notes []. Monthly demand (2023-2024 actuals and the 2025 forecast),
   yearly totals (added up from the months), crew plans and their costs (the cheapest plan
   included), service targets and budgets ARE available: never add a note about them.
+  Never add a note only to say that data is for 2025 when the question names no other year.
   Example: "How many ISD requests were there in 2023?" -> notes [].
 """
 
@@ -90,6 +91,7 @@ BUDGET_RE = re.compile(
     r"\$\s*(?P<a>\d+(?:\.\d+)?)\s*(?P<ua>m\b|million|k\b|thousand)?"
     r"|(?:budget|cap)\D{0,15}?(?P<b>\d+(?:\.\d+)?)\s*(?P<ub>million|m\b)")
 CREW_RE = re.compile(r"\b(?:crews?|staff(?:ing)?|hires?|hiring)\b")
+PERCENT_RE = re.compile(r"\d\s*(?:%|percent\b|pct\b)|％", re.IGNORECASE)
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august",
           "september", "october", "november", "december"]
 
@@ -107,6 +109,12 @@ def router_agent(state: CopilotState) -> dict:
         text, _ = ask("classify", SYSTEM, user, agent="router", trace=trace, json_mode=True,
                       max_tokens=300)
         parsed = _validate(parse_json(text))
+        # gpt-4o-mini sometimes copies the prompt's "aim for 95%" into a follow-up that names no
+        # target (2 of 5 runs of "And for Inspectional Services?", Dec 8): keep a target only if
+        # the user wrote a percent in this question or an earlier one.
+        said = " ".join([question] + [t["content"] for t in history if t.get("role") == "user"])
+        if "service_target" in parsed and not PERCENT_RE.search(said):
+            del parsed["service_target"]
     except (AllModelsFailed, ValueError, KeyError, TypeError, AttributeError):
         parsed = keyword_route(question)
         parsed["notes"].append("Routing used the keyword fallback (no LLM available).")
