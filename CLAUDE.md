@@ -109,12 +109,14 @@ their own feature. Together these cover the three demo scenarios promised in the
 - Weihe: "There's a big pothole on Centre St." (resident report classified and routed)
 - Hanyue: "How many crews does Transportation need?" then "What if a snowstorm doubles Public
   Works requests in February?" (crew plan, what-if re-planning and charts)
-The app must be deployed before Thu Dec 10 so everyone can record by Fri Dec 11 night.
+The app must be deployed before Thu Dec 10 so everyone can record and send their segment to
+Ruoxi by Fri Dec 11 afternoon.
 
 ## Timeline
 - Wed Dec 9 night: each person's code done and pushed
 - Thu Dec 10: merge and test together, fix problems the same day
-- Fri Dec 11 night: own report and slide sections written; own video segment recorded and sent to Ruoxi
+- Fri Dec 11 afternoon: own video segment recorded and sent to Ruoxi
+- Fri Dec 11 night: own report and slide sections written
 - Sat Dec 12 afternoon: merged report, slides and video; zip and submit
 
 ## Architecture
