@@ -56,12 +56,15 @@ Success strategies from the brief: iterative testing with diverse queries; perfo
 improves performance; user-centered, responsive interface.
 
 ## Team division of work
+Teammates using Claude Code: tell it who you are ("I am Weihe") so it works on your own tasks and files.
 **Hanyue**
 - Done: system skeleton (architecture, starter versions of all agents, LLM routing layer, LangGraph
   flow, Streamlit UI, smoke test), Staffing agent with what-if re-planning, API keys
-- Run end to end with real keys and fix errors; create the GitHub repo and add teammates
-- Staffing enhancements: user-set service target ("aim for 95%") and budget cap ("only $14M")
+- Done: ran end to end with real keys and fixed errors; GitHub repo; staffing enhancements
+  (user-set service target "aim for 95%" and budget cap "only $14.6M")
+- Add teammates to the GitHub repo
 - UI: what-if before/after chart and crew-plan chart; deploy to Streamlit Community Cloud
+  (before Thu Dec 10: the video is recorded on the deployed app)
 - Thu Dec 10: merge teammates' code, make the whole app run
 - Merge the report (single PDF, 3-5 pages)
 - Video: one continuous live demo of the web app, staffing + what-if results, Contributions slide
@@ -69,17 +72,25 @@ improves performance; user-centered, responsive interface.
 - Replace the starter Intake agent with the hackathon RAG (type cards, top-5 retrieval, enum
   structured output); improve the Router (follow-up questions using chat history)
 - Write 30-40 test questions; run the model comparison (single model vs routing: accuracy, speed,
-  failures) using FORCE_MODEL
+  failures) using FORCE_MODEL; final numbers on the merged code after Thu Dec 10
+- The proposal promised routing by task type, input length and cost; core/llm.py routes by task
+  type only. Add input-length/cost rules, or explain the change in the report as an iteration decision
 - Merge the slides
 - Video: architecture, model routing, intake assistant, comparison results
 **Ruoxi**
 - Forecast agent: add 2023-2024 actuals for comparisons; Report agent: better prompts and
   edge-case replies (off-topic, district/weekly data, other years)
-- Colab notebook explaining each agent with runnable demos and a public view link
+- Colab notebook explaining each agent with runnable demos and a public view link (build it now,
+  run it on the merged code after Thu Dec 10; keys via Colab Secrets, never in a cell)
 - Edit the final video and add subtitles
 - Video: problem background, demand forecast, answer generation
 **Everyone**: write their own sections of the report and slides; log every improvement
 (what changed, before/after effect) in the shared sheet as iteration evidence.
+**Coordination**: Report edge-case replies (Ruoxi) depend on the Router's intent and notes (Weihe):
+announce Router output changes in the group. Forecast: add new fields only, never rename existing
+ones (app charts and Staffing use them). Announce changes to shared files (core/state.py,
+core/llm.py, graph.py, app.py) before making them. Router and Report contain the service-target /
+budget parts added by Hanyue: keep them (tests/staffing_settings_test.py checks them).
 
 ## Timeline
 - Wed Dec 9 night: each person's code done and pushed

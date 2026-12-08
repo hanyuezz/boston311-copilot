@@ -66,20 +66,15 @@ task to one model, run the shared test questions, and compare with normal routin
 2. An agent is `def xxx_agent(state) -> dict` and returns **only the keys it changes**.
 3. Call LLMs only through `core.llm.ask(task, system, user, agent=..., trace=trace)`.
 4. Wrap LLM calls in `try/except AllModelsFailed` and return a sensible fallback.
-5. Run `python tests/smoke_test.py` before you push. With keys set, it fails if any model call
+5. Run `python tests/smoke_test.py` and `python tests/staffing_settings_test.py` (offline, free) before you push. With keys set, it fails if any model call
    fails or a step falls back to a backup model, so check the printed trace.
 6. Log every change that improves results (what changed, before/after) in the shared sheet:
    this is our "iteration" evidence for the report and slides.
 
 ### TODO by owner
 
-- **Weihe:** replace the starter Intake classifier with the hackathon RAG (type cards embedded
-  once with `core.retrieval.build_index`, top-5 with `search`, enum structured output); improve the Router prompt and use chat history
-  for follow-ups; build the test-question set and run the routing vs. single-model comparison.
-- **Ruoxi:** add 2023–2024 actuals to the Forecast Agent; tune Report prompts and templates;
-  edge-case replies (off-topic, no district/weekly data, other years); Colab notebook; report PDF lead.
-- **Hanyue:** Staffing Agent (done: plan + what-if), LangGraph workflow, Streamlit UI and
-  deployment to Streamlit Community Cloud; slides and demo video lead.
+See **CLAUDE.md** ("Team division of work" and "Timeline") for the current task list, deadlines
+and coordination rules. Claude Code reads it automatically when opened in this folder.
 
 ## Data
 
