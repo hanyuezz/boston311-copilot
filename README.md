@@ -8,6 +8,8 @@ each question to the right agents, and three LLMs (GPT-4o-mini, GPT-4.1, Gemini 
 
 **Live demo:** https://boston311-copilot-earasnnbmxpobt6gatsmgd.streamlit.app/
 
+**Colab notebook** (each agent explained with runnable demos): [open in Colab](https://colab.research.google.com/github/hanyuezz/boston311-copilot/blob/main/notebook/Team8_Boston311_Copilot.ipynb)
+
 ## Quick start
 
 ```bash
