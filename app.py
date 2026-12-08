@@ -95,14 +95,16 @@ with result_col:
             df = pd.DataFrame(last["forecast"])
             df["Month"] = df["month"].map(lambda m: f"{m:02d} {MONTH[m - 1]}")
             df["Department"] = df["department"].map(DEPARTMENTS)
-            st.markdown("**2025 demand forecast (requests per month)**")
             if (df["scenario_requests"] != df["requests"]).any():
+                st.markdown("**2025 demand forecast (requests per month)**")
                 both = df.groupby("Month")[["requests", "scenario_requests"]].sum()
                 both.columns = ["Forecast", "Scenario"]
                 st.line_chart(both)
             else:
-                st.bar_chart(df.pivot_table(index="Month", columns="Department",
-                                            values="requests", aggfunc="sum"))
+                st.markdown("**Requests per month: 2025 forecast vs 2024 actual**")
+                demand_chart = charts.forecast_vs_2024(last["forecast"])
+                if demand_chart is not None:
+                    st.altair_chart(demand_chart, width="stretch", theme=None)
 
         staffing = last.get("staffing")
         if staffing:
