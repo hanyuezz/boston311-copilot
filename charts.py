@@ -49,7 +49,9 @@ def whatif_comparison(totals: dict) -> tuple[alt.Chart, alt.Chart] | None:
     order = list(PLAN_LABEL.values())
 
     def bars(field, label_field, title, domain_max, axis, inside):
-        base = alt.Chart(df, title=title, height=110).encode(
+        # In Streamlit (width="stretch") the height is the WHOLE chart incl. title and axis,
+        # so 110 px squeezed the three bars into one row; 190 px leaves ~40 px per bar.
+        base = alt.Chart(df, title=title, height=190).encode(
             y=alt.Y("Plan:N", sort=order, title=None, axis=alt.Axis(labelLimit=160)))
         bar = base.mark_bar(color=BAR, size=18, cornerRadiusEnd=4).encode(
             x=alt.X(f"{field}:Q", title=None, scale=alt.Scale(domain=[0, domain_max]), axis=axis),
@@ -86,7 +88,8 @@ def crew_plan(staffing: dict, whatif: bool) -> alt.Chart | None:
     df = pd.DataFrame(rows)
     depts = [DEPARTMENTS[d] for d in DEPARTMENTS if DEPARTMENTS[d] in set(df["Department"])]
     color = alt.Color("Department:N", title=None, sort=depts,
-                      scale=alt.Scale(domain=depts, range=[DEPT_COLOR[d] for d in depts]))
+                      scale=alt.Scale(domain=depts, range=[DEPT_COLOR[d] for d in depts]),
+                      legend=alt.Legend(columns=2) if len(depts) > 1 else None)  # one line: its end label is enough
     x = alt.X("Month:O", sort=MONTH, title=None, axis=alt.Axis(labelAngle=0, grid=False))
     y = alt.Y("Crews:Q", title="Crews (incl. Parks seasonal)", scale=alt.Scale(zero=True),
               axis=alt.Axis(tickCount=5))
@@ -109,5 +112,6 @@ def crew_plan(staffing: dict, whatif: bool) -> alt.Chart | None:
     end = df[(df["Month"] == "Dec") & (df["Plan"] == plans[-1][1])]
     labels = alt.Chart(end).mark_text(align="left", dx=6, fontSize=12, color=INK_2).encode(
         x=x, y=y, text="Short:N")
-    chart = alt.layer(rule, lines, hover_targets, points, labels).properties(height=280)
+    chart = alt.layer(rule, lines, hover_targets, points, labels).properties(
+        height=280, padding={"left": 5, "top": 10, "bottom": 5, "right": 55})  # room for end labels
     return _style(chart)

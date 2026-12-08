@@ -127,12 +127,12 @@ with result_col:
             if pair:
                 st.markdown("**What-if: before and after**")
                 for chart in pair:
-                    st.altair_chart(chart, width="stretch")
+                    st.altair_chart(chart, width="stretch", theme=None)  # keep charts.py styling
             crew_chart = charts.crew_plan(staffing, is_whatif)
             if crew_chart is not None:
                 st.markdown("**Crews per month by department**"
                             + (" (dashed = current plan, solid = re-planned)" if is_whatif else ""))
-                st.altair_chart(crew_chart, width="stretch")
+                st.altair_chart(crew_chart, width="stretch", theme=None)
             st.markdown("**Crew plan table** (S = Parks seasonal crews)")
             st.dataframe(pd.DataFrame(rows), hide_index=True)
 
