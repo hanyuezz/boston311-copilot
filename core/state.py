@@ -1,0 +1,50 @@
+"""Shared state passed between all agents.
+
+Every agent is a function `def some_agent(state: CopilotState) -> dict` that reads
+the keys it needs and returns ONLY the keys it changes. LangGraph merges them.
+Do not rename keys without telling the team.
+"""
+from typing import Any, Optional, TypedDict
+
+DEPARTMENTS = {
+    "PWDx": "Public Works",
+    "BTDT": "Transportation",
+    "PARK": "Parks and Recreation",
+    "ISD": "Inspectional Services",
+}
+
+INTENTS = ["intake", "forecast", "staffing", "whatif", "other"]
+# intake   : a resident reports a problem ("There's a pothole on Centre St")
+# forecast : a manager asks about future demand ("How many requests will Parks get in July?")
+# staffing : a manager asks for a crew plan ("How many crews does Transportation need?")
+# whatif   : a manager asks about a scenario ("What if February demand doubles for Public Works?")
+# other    : greeting, off-topic, or something the system cannot answer
+
+
+class CopilotState(TypedDict, total=False):
+    # ---- input -------------------------------------------------------------
+    question: str                     # the user's message, as typed
+    history: list[dict]               # earlier turns: [{"role": "user"/"assistant", "content": str}]
+
+    # ---- filled by Router Agent (owner: Weihe) ---------------------------------
+    intent: str                       # one of INTENTS
+    departments: list[str]            # subset of DEPARTMENTS keys; [] means "all four"
+    months: list[int]                 # 1..12; [] means "all months"
+    scenario: dict[str, dict[int, float]]  # what-if demand multipliers, e.g. {"PWDx": {2: 2.0}}
+    notes: list[str]                  # caveats to show the user, e.g. "No district-level data"
+
+    # ---- filled by Intake Agent (owner: Weihe) ---------------------------------
+    intake: dict[str, Any]            # {"request_type", "department", "queue", "location",
+                                      #  "confidence", "follow_up_question"}
+
+    # ---- filled by Forecast Agent (owner: Ruoxi) -------------------------------
+    forecast: list[dict]              # rows: {"department", "month", "requests", "scenario_requests"}
+
+    # ---- filled by Staffing Agent (owner: Hanyue) ------------------------------
+    staffing: dict[str, Any]          # see agents/staffing_agent.py for the exact shape
+
+    # ---- filled by Report Agent (owner: Ruoxi) ---------------------------------
+    answer: str                       # final text shown in the chat
+
+    # ---- filled automatically by core/llm.py -----------------------------------
+    trace: list[dict]                 # one row per LLM call: agent, task, model, ok, seconds, error

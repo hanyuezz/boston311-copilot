@@ -1,0 +1,7 @@
+streamlit>=1.45
+langgraph>=0.2
+openai>=1.40
+google-genai>=1.51
+pandas>=2.0
+numpy>=1.26
+scipy>=1.11
