@@ -92,6 +92,25 @@ ones (app charts and Staffing use them). Announce changes to shared files (core/
 core/llm.py, graph.py, app.py) before making them. Router and Report contain the service-target /
 budget parts added by Hanyue: keep them (tests/staffing_settings_test.py checks them).
 
+## Report, slides and video division
+Each person's report section, slides and video segment cover the same content (their own part).
+Shared files: one Google Doc for the report (Hanyue merges), one Google Slides deck (Weihe merges;
+template and the single architecture diagram fixed by Wed Dec 9), one Google Sheet for the iteration log.
+
+| Order | Who | Report (~4.5 pages total) | Slides (10 total) | Video (one segment each, ~9.5 min total) |
+|---|---|---|---|---|
+| 1 | Ruoxi | Problem background, demand forecast, answer generation (~1.5 p) | Problem background; data and demand forecast; answer generation (numbers only from computed facts) | ~3 min |
+| 2 | Weihe | Architecture, model routing and selection rationale, intake RAG, model comparison (~1.5 p) | Architecture; model routing; intake assistant; model comparison results | ~3 min |
+| 3 | Hanyue | Staffing, what-if, budget/target; iteration; limitations and AI use (~1.5 p) | Staffing / what-if / budget; iteration and lessons; Contributions slide | ~3.5 min, ends on the Contributions slide |
+
+Each video segment = own slides first, then a screen recording of the deployed web app showing
+their own feature. Together these cover the three demo scenarios promised in the proposal:
+- Ruoxi: "How many requests will Parks get in July?" (forecast)
+- Weihe: "There's a big pothole on Centre St." (resident report classified and routed)
+- Hanyue: "How many crews does Transportation need?" then "What if a snowstorm doubles Public
+  Works requests in February?" (crew plan, what-if re-planning and charts)
+The app must be deployed before Thu Dec 10 so everyone can record by Fri Dec 11 night.
+
 ## Timeline
 - Wed Dec 9 night: each person's code done and pushed
 - Thu Dec 10: merge and test together, fix problems the same day
