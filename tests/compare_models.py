@@ -5,6 +5,7 @@ Owner: Weihe. AI-assisted with Claude (Anthropic), reviewed by Weihe.
 Runs every question in tests/data/test_questions.csv through the whole app pipeline
 (graph.run, with one earlier turn for follow-ups) once per configuration:
   routing  the normal routing table in core/llm.py
+  length   routing + LENGTH_ROUTING_TOKENS: summaries with a short prompt go to gpt-4o-mini
   mini     FORCE_MODEL=mini   (gpt-4o-mini for every task)
   large    FORCE_MODEL=large  (gpt-4.1 for every task)
   gemini   FORCE_MODEL=gemini (Gemini for every task)
@@ -16,6 +17,7 @@ Measured per question:
 - unsupported numbers: numbers in an LLM-written answer that are not in the computed facts
   (after rounding), the question, a year, or 1-12. This flags invented or LLM-computed figures.
 - seconds, LLM calls, failed calls, answered by a fallback model, errors
+- tokens and estimated cost per question (list prices in core/llm.py PRICE_PER_M)
 Each configuration runs in its own process because core/llm.py reads FORCE_MODEL at import.
 
 Usage (repo root):
@@ -47,7 +49,9 @@ import pandas as pd  # noqa: E402
 
 QUESTIONS = ROOT / "tests" / "data" / "test_questions.csv"
 OUT_DIR = ROOT / "tests" / "results"
-CONFIGS = {"routing": "", "mini": "mini", "large": "large", "gemini": "gemini"}
+# Environment per configuration ("length" = task routing + short summaries to gpt-4o-mini).
+CONFIGS = {"routing": {}, "mini": {"FORCE_MODEL": "mini"}, "large": {"FORCE_MODEL": "large"},
+           "gemini": {"FORCE_MODEL": "gemini"}, "length": {"LENGTH_ROUTING_TOKENS": "1500"}}
 # (?<![\d.]) and not (?<![\w.]): fact keys such as "cost_with_default_90%_target_$M" hold numbers too
 NUM_RE = re.compile(r"(?<![\d.])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?")
 
@@ -121,6 +125,12 @@ def run_question(c: dict) -> dict:
         "call_errors": " || ".join(f"{r.get('model')}: {r.get('error', '')[:90]}"
                                    for r in trace if not r.get("ok")),
         "fallback_used": any(r.get("first_choice") is False and r.get("ok") for r in calls),
+        "cost_usd": round(sum(r.get("cost_usd") or 0 for r in trace), 6),
+        "tokens_in": sum(r.get("tokens_in") or 0 for r in calls),
+        "tokens_out": sum(r.get("tokens_out") or 0 for r in calls),
+        "max_prompt_tokens": max([r.get("tokens_in") or 0 for r in calls] or [0]),
+        "report_prompt_tokens": next((r.get("tokens_in") or 0 for r in calls
+                                      if r.get("agent") == "report" and r.get("ok")), 0),
         "models": "|".join(sorted({r["model"] for r in calls if r.get("ok")})),
         "answer": (s.get("answer") or "")[:600],
         "error": error,
@@ -149,6 +159,9 @@ def load(config: str) -> pd.DataFrame:
     df = pd.read_csv(OUT_DIR / f"compare_{config}.csv", keep_default_na=False)
     for col in ("routing_correct", "answer_ok", "llm_answer", "fallback_used"):
         df[col] = df[col].astype(str) == "True"
+    for col in ("cost_usd", "max_prompt_tokens"):  # older result files have no cost columns
+        if col not in df:
+            df[col] = 0
     return df
 
 
@@ -169,12 +182,17 @@ def summarize(df: pd.DataFrame) -> dict:
         "failed calls": int(df.failed_calls.sum()),
         "questions with fallback": int(df.fallback_used.sum()),
         "errors": int((df.error != "").sum()),
+        "cost per question (USD)": f"{df.cost_usd.astype(float).mean():.5f}",
+        "cost for all questions (USD)": f"{df.cost_usd.astype(float).sum():.4f}",
+        "max prompt tokens (one call)": int(df.max_prompt_tokens.astype(int).max()),
     }
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--configs", default="routing,mini,large,gemini")
+    ap.add_argument("--configs", default="routing,mini,large,gemini,length")
+    ap.add_argument("--length-threshold", default="1500",
+                    help="LENGTH_ROUTING_TOKENS for the 'length' configuration")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--workers", type=int, default=1,
                     help="parallel questions; keep 1: the MILP solver crashed when two ran at once")
@@ -189,7 +207,10 @@ def main() -> None:
     for config in configs:
         if config not in CONFIGS:
             raise SystemExit(f"unknown config {config!r}; use {list(CONFIGS)}")
-        env = {**os.environ, "FORCE_MODEL": CONFIGS[config]}
+        extra = dict(CONFIGS[config])
+        if config == "length":
+            extra["LENGTH_ROUTING_TOKENS"] = args.length_threshold
+        env = {**os.environ, "FORCE_MODEL": "", "LENGTH_ROUTING_TOKENS": "", **extra}
         cmd = [sys.executable, __file__, "--child", config, "--workers", str(args.workers),
                "--delay", str(args.delay if config != "gemini" else max(args.delay, 4.0))]
         if args.limit:

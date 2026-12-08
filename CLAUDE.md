@@ -163,7 +163,16 @@ cost, Parks seasonal crews Apr-Oct at 1.3x, $20 overdue + $100 if 30+ days late)
 | reason | gpt-4.1 | gpt-4o-mini, gemini | stronger trade-off reasoning (staffing, what-if) |
 | summarize | gemini-3.5-flash | gpt-4.1, gpt-4o-mini | long context, fast table-to-text |
 Embeddings: text-embedding-3-small. `FORCE_MODEL=mini|large|gemini` sends every task to one model
-(for the routing-vs-single-model comparison). Every call is logged in `state["trace"]`.
+(for the routing-vs-single-model comparison). Every call is logged in `state["trace"]`, with
+tokens_in / tokens_out / cost_usd (list prices in `PRICE_PER_M`: gpt-4o-mini $0.15/$0.60,
+gpt-4.1 $2/$8, gemini-3.5-flash $1.50/$9 per 1M tokens, from public pricing tables Dec 7).
+Proposal item "routing by input length and cost" (iteration decision, Dec 7): a model is skipped
+when the prompt does not fit its context window (`CONTEXT_TOKENS`), but the longest prompt is
+~4K tokens, so this never fires in our workload. Optional `LENGTH_ROUTING_TOKENS` (off) sends
+short summaries to gpt-4o-mini: 38% cheaper and 26% faster on the 36 test questions, but
+gpt-4o-mini added numbers up itself in 4/25 answers and got one wrong (8,082 written as 7,082), so
+task routing stays the default (results: tests/results/item31_compare_*.csv). Cost is handled by
+sending the high-volume task (classify) to the cheapest model; ~$0.003 per question overall.
 Keys: OpenAI + Gemini only, shared by the team; each member fills their own local
 .streamlit/secrets.toml. Budget is limited: avoid large repeated test loops.
 

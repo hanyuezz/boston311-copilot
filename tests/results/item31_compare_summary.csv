@@ -1,0 +1,15 @@
+,routing,length,keywords
+questions,36,36,36
+routing correct,100%,100%,58%
+intake correct,100% (7/7),100% (7/7),0% (0/7)
+LLM answers with untraceable numbers,0/25,1/25,0/0
+LLM answers that add up numbers itself,0/25,3/25,0/0
+mean s / question,3.1,2.3,0.0
+p90 s / question,4.4,3.1,0.1
+LLM calls,68,68,0
+failed calls,0,0,0
+questions with fallback,0,0,0
+errors,0,0,0
+cost per question (USD),0.00266,0.00164,0.00000
+cost for all questions (USD),0.0958,0.0590,0.0000
+max prompt tokens (one call),4030,4030,0
