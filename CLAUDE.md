@@ -132,11 +132,12 @@ question -> Router --intake----------> Intake ---------------------> Report -> a
 | File | Owner | Role |
 |---|---|---|
 | core/state.py | all | Shared state keys (CopilotState TypedDict) |
-| core/llm.py | Weihe | `ask()` routing + fallback + trace; `embed()`; reads .streamlit/secrets.toml |
+| core/llm.py | Weihe | `ask()` routing + fallback + trace (optional `schema=` for structured output); `embed()`; reads .streamlit/secrets.toml |
 | core/retrieval.py | Weihe | numpy cosine top-k over pre-embedded request-type cards |
 | core/staffing_model.py | Hanyue | Hackathon MILP (scipy.optimize.milp) + FIFO backlog simulation |
-| agents/router_agent.py | Weihe | LLM JSON extraction + validation + keyword fallback |
-| agents/intake_agent.py | Weihe | Starter classifier; TODO replace with hackathon RAG |
+| agents/router_agent.py | Weihe | LLM JSON extraction + validation + keyword fallback; data-limit questions -> forecast/staffing + notes; follow-up answers -> intake |
+| agents/intake_agent.py | Weihe | Hackathon RAG: top-5 retrieval over 170 request types, enum structured output, one follow-up round; department/queue from data/request_types.csv |
+| scripts/build_intake_index.py | Weihe | Builds data/type_cards.json + data/type_vectors.npy (run once; already committed) |
 | agents/forecast_agent.py | Ruoxi | 2025 forecast from data/forecast_2025.csv, applies what-if multipliers |
 | agents/staffing_agent.py | Hanyue | 90% service-target plan; what-if: old plan under new demand + re-optimized plan |
 | agents/report_agent.py | Ruoxi | Grounded answer from a FACTS json only; template fallback |
@@ -145,6 +146,8 @@ question -> Router --intake----------> Intake ---------------------> Report -> a
 | charts.py | Hanyue | Altair charts: what-if before/after (on-time, cost) and crews per month by department |
 | tests/smoke_test.py | all | 7 questions; exits 1 on failure; with keys also fails on any model failure or fallback |
 | tests/staffing_settings_test.py | Hanyue | Offline (no API cost): service target / budget extraction, budget search, report facts |
+| tests/eval_intake.py | Weihe | Intake accuracy on the 45-message hackathon test set (tests/data/intake_test_set.csv); costs API calls |
+| tests/eval_router.py | Weihe | Router accuracy on tests/data/router_cases.csv (28 cases incl. follow-ups); costs API calls |
 
 Data: data/forecast_2025.csv (2025 monthly forecast by department) and data/monthly_demand.csv
 (2023-2024 actuals), from Analyze Boston 311 data. Monthly, citywide by department (PWDx, BTDT,
@@ -217,6 +220,14 @@ tested versions and checked in a fresh virtual environment. Edge cases checked l
 injection, gibberish, Chinese input, 100% target (planned as 99% with a note), $1 budget,
 tripled demand. Router asks the LLM for the budget in whole dollars (it turned "$1" into
 $1,000 when asked for millions); target/budget costs use the same rounding as the totals.
+Done (Dec 7, Weihe; branch weihe/rag-intake-router): Intake = hackathon RAG (45-message test set:
+type 91%, clear 97%, department 96%, retrieval recall 95%, asks-when-it-should 50% vs 70% in the
+hackathon, likely because the type cards were regenerated). Router: questions beyond the data
+(neighborhood, week, one request type, 2026) now give forecast/staffing + notes, not "other"
+(Ruoxi's edge-case replies can rely on the notes); follow-up answers go back to Intake; guard for
+"aim for 95%" read as demand x0.95. tests/eval_router.py: 79% -> 100% (28/28, two runs; tuned
+on these cases, so the new test questions are the held-out check). All 4 items are in the shared
+Iteration Log sheet (Drive folder ie5374final).
 
 ## AI use
 Starter code was drafted with Claude (Anthropic) and reviewed by the team.
