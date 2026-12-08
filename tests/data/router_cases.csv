@@ -27,3 +27,5 @@ R25,follow_up,What if a snowstorm doubles Public Works requests in February?,"If
 R26,follow_up,How many crews does Transportation need in 2025?,Transportation needs 18 to 26 crews per month; the plan costs $2.79M and is 98.0% on time.,What if we aim for 95% instead?,staffing,BTDT,,0,,0.95,
 R27,follow_up,How many crews does Transportation need in 2025?,Transportation needs 18 to 26 crews per month; the plan costs $2.79M and is 98.0% on time.,And for Inspectional Services?,staffing,ISD,,0,,,
 R28,follow_up,How many requests will Parks get in July?,Parks is forecast to receive 2721 requests in July 2025.,What about August?,forecast,PARK,8,0,,,
+R29,forecast,,,How do Parks requests in 2025 compare with last year?,forecast,PARK,*,0,,,
+R30,forecast,,,How many Public Works requests were there in July 2023?,forecast,PWDx,7,0,,,

@@ -8,6 +8,9 @@ Also extracts optional staffing settings: a service target ("aim for 95%") and a
 AI-assisted with Claude, reviewed by the team).
 TODO (Weihe): improve the prompt with few-shot examples, use chat history for follow-ups
 ("and for Parks?"), and measure routing accuracy on the shared test-question sheet.
+Dec 8 (Weihe, AI-assisted with Claude): the prompt now lists the 2023-2024 actuals that the
+Forecast Agent provides, so past-year questions get intent "forecast" without a "no data" note;
+a month list covering all 12 months is stored as [] (= whole year).
 """
 from __future__ import annotations
 
@@ -20,11 +23,12 @@ from core.state import DEPARTMENTS, INTENTS, CopilotState
 SYSTEM = f"""You route questions for a Boston 311 operations assistant.
 Data available for 4 departments {DEPARTMENTS}:
 - 2025 demand forecast: requests per department per month (so "busiest month" IS answerable);
+- 2023 and 2024 actual requests per department per month, to compare 2025 with past years;
 - 2025 crew plans from an optimization model, with crews per month, hires, cost in $M and
   on-time rate, for any service target or budget;
 - a catalog of 311 request types (for residents reporting a problem).
-There is NO data by district, neighborhood, street, week, day or single request type, and no
-years other than 2025.
+There is NO data by district, neighborhood, street, week, day or single request type, and
+nothing before 2023 or after 2025.
 Who handles what (use it to pick the department for one kind of request): PWDx = potholes,
 street lights, sidewalks, trash and recycling, illegal dumping, snow; BTDT = parking, traffic
 signals, signs, abandoned vehicles; PARK = trees, parks, playgrounds; ISD = housing, building
@@ -33,12 +37,13 @@ and sanitary code, rodents.
 Return a JSON object with:
 - "intent": one of {INTENTS}
   intake = a resident describing a problem to report, or answering the assistant's follow-up
-  question about a problem they reported; forecast = future request volumes;
+  question about a problem they reported; forecast = request volumes (the 2025 forecast or
+  the 2023-2024 actuals, "compared with last year" included);
   staffing = crews/staff needed, the crew plan, a service target or a budget for crews;
   whatif = a hypothetical change in demand;
   other = ONLY greetings, thanks, and off-topic questions (weather, sports, news).
   A volume or crew question at a level the data does not have (a neighborhood, a week or a
-  day, one request type such as potholes, another year) is still "forecast" or "staffing"
+  day, one request type such as potholes, a year after 2025) is still "forecast" or "staffing"
   (a question about crews stays "staffing", even for a year we do not have): answer it with
   the closest data (the department that handles it, citywide, by month, 2025) and say what is
   missing in "notes". Example: "How many potholes in Dorchester next week?"
@@ -64,8 +69,10 @@ Return a JSON object with:
 - "notes": usually []. Add a short caveat ONLY for something the CURRENT question itself asks
   for that the data does not have (a district, a week or day, one request type, year 2026).
   Do not copy the example above. A follow-up such as "And Parks?" or "What about August?"
-  asks for nothing missing: notes []. Monthly demand, costs, service targets and budgets ARE
-  available: never add a note about them.
+  asks for nothing missing: notes []. Monthly demand (2023-2024 actuals and the 2025 forecast),
+  yearly totals (added up from the months), crew plans and their costs (the cheapest plan
+  included), service targets and budgets ARE available: never add a note about them.
+  Example: "How many ISD requests were there in 2023?" -> notes [].
 """
 
 DEPT_KEYWORDS = {
@@ -137,6 +144,8 @@ def _validate(raw: dict) -> dict:
     intent = raw.get("intent") if raw.get("intent") in INTENTS else "other"
     depts = [d for d in (raw.get("departments") or []) if d in DEPARTMENTS]
     months = sorted({int(m) for m in (raw.get("months") or []) if str(m).isdigit() and 1 <= int(m) <= 12})
+    if months == list(range(1, 13)):  # "over 2025" sometimes comes back as all 12 months
+        months = []
     scenario = {}
     raw_scenario = raw.get("scenario") if isinstance(raw.get("scenario"), dict) else {}
     for dept, by_month in raw_scenario.items():
@@ -253,6 +262,6 @@ def keyword_route(question: str) -> dict:
                             "back bay", "south end", "jamaica plain", "east boston"]):
         notes.append("There is no district or neighborhood data; numbers are citywide.")
     if re.search(r"\b20(2[6-9]|3\d)\b", q):
-        notes.append("Only 2025 forecasts are available.")
+        notes.append("There is no forecast for 2026 or later; numbers are for 2025.")
     return {"intent": intent, "departments": depts, "months": months, "scenario": scenario,
             "notes": notes, **staffing_settings(target, budget, notes)}

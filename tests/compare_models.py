@@ -74,7 +74,8 @@ def unsupported_numbers(answer: str, facts: dict, question: str) -> list[str]:
     for v in known:
         variants.update({v, v * 100, v / 100, v * 1e6, v / 1e6})
     rows = facts.get("forecast_2025") or []
-    totals = {sum(r.get(k, r.get("requests", 0)) for r in rows) for k in ("requests", "scenario_requests")}
+    base = lambda r: r.get("requests_2025_forecast", r.get("requests", 0))  # key renamed Dec 8
+    totals = {sum(base(r) for r in rows), sum(r.get("scenario_requests", base(r)) for r in rows)}
     bad = []
     for value, dec in numbers(answer):
         if 2023 <= value <= 2027 or (dec == 0 and 0 <= value <= 12) or value == 311:

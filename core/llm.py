@@ -15,7 +15,7 @@ comparison can report cost per question.
 Decision (Dec 7, tests/compare_models.py, 36 questions): the longest prompt was ~4K tokens (3% of
 the smallest window), so the length rule never fires in our workload. Length-aware routing
 (short summaries -> gpt-4o-mini, threshold 1500) was 38% cheaper ($0.0016 vs $0.0027 per
-question) and 26% faster, but gpt-4o-mini added numbers up itself in 4/25 answers and got one
+question) and 24% faster, but gpt-4o-mini added numbers up itself in 4/25 answers and got one
 wrong (2,858 + 2,721 + 2,503 written as 7,082). So the default stays task routing; revisit once
 the Report agent precomputes totals.
 Note: GPT-4o-mini and GPT-4.1 are deprecated and shut down in the API on Jan 14, 2027;

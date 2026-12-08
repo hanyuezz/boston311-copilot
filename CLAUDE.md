@@ -91,9 +91,9 @@ announce Router output changes in the group. Forecast: add new fields only, neve
 ones (app charts and Staffing use them). Announce changes to shared files (core/state.py,
 core/llm.py, graph.py, app.py) before making them. Router and Report contain the service-target /
 budget parts added by Hanyue: keep them (tests/staffing_settings_test.py checks them).
-Past years: data/monthly_demand.csv has 2023-2024 actuals, but today "How many Parks requests
-were there in 2024?" answers "no data" because the Router prompt says only 2025 exists. When
-Ruoxi adds the actuals, Weihe updates the Router prompt and intents to match.
+Past years (done Dec 8): the Forecast Agent adds 2023-2024 actuals (Ruoxi) and the Router prompt
+lists them, so "How many Parks requests were there in 2024?" is intent "forecast" with no
+"no data" note (Weihe). Only years after 2025 (or before 2023) get a note.
 
 ## Report, slides and video division
 Each person's report section, slides and video segment cover the same content (their own part).
@@ -147,7 +147,7 @@ question -> Router --intake----------> Intake ---------------------> Report -> a
 | tests/smoke_test.py | all | 7 questions; exits 1 on failure; with keys also fails on any model failure or fallback |
 | tests/staffing_settings_test.py | Hanyue | Offline (no API cost): service target / budget extraction, budget search, report facts |
 | tests/eval_intake.py | Weihe | Intake accuracy on the 45-message hackathon test set (tests/data/intake_test_set.csv); costs API calls |
-| tests/eval_router.py | Weihe | Router accuracy on tests/data/router_cases.csv (28 cases incl. follow-ups); costs API calls |
+| tests/eval_router.py | Weihe | Router accuracy on tests/data/router_cases.csv (30 cases incl. follow-ups and past years); costs API calls |
 | tests/compare_models.py | Weihe | Model comparison on tests/data/test_questions.csv (36 questions): routing vs FORCE_MODEL=mini/large/gemini, plus a no-LLM keyword baseline; routing / intake accuracy, untraceable numbers, latency, failures; costs API calls; run with 1 worker (two MILP solves at once crashed the process) |
 
 Data: data/forecast_2025.csv (2025 monthly forecast by department) and data/monthly_demand.csv
@@ -169,7 +169,7 @@ gpt-4.1 $2/$8, gemini-3.5-flash $1.50/$9 per 1M tokens, from public pricing tabl
 Proposal item "routing by input length and cost" (iteration decision, Dec 7): a model is skipped
 when the prompt does not fit its context window (`CONTEXT_TOKENS`), but the longest prompt is
 ~4K tokens, so this never fires in our workload. Optional `LENGTH_ROUTING_TOKENS` (off) sends
-short summaries to gpt-4o-mini: 38% cheaper and 26% faster on the 36 test questions, but
+short summaries to gpt-4o-mini: 38% cheaper and 24% faster on the 36 test questions, but
 gpt-4o-mini added numbers up itself in 4/25 answers and got one wrong (8,082 written as 7,082), so
 task routing stays the default (results: tests/results/item31_compare_*.csv). Cost is handled by
 sending the high-volume task (classify) to the cheapest model; ~$0.003 per question overall.
@@ -247,6 +247,12 @@ remains (gpt-4o-mini run-to-run variance). 9-question trial of all configs: GPT 
 add up monthly numbers themselves, and gpt-4o-mini once called citywide numbers "Back Bay"
 (Report agent: precompute totals in the facts and say "citywide" when the notes say no
 neighborhood data). Full four-config comparison: run on the merged code on Thu Dec 10.
+Done (Dec 8, Weihe): Router prompt updated for Ruoxi's 2023-2024 actuals. Before, gpt-4o-mini
+added "no data for 2024" or "no monthly breakdown" notes to past-year questions; a no-note example
+and "yearly totals / cheapest plan ARE available" fixed it (6 questions x3 runs, all clean). A
+12-month list is stored as [] (whole year). tests/eval_router.py 30/30 (2 new past-year cases).
+Test question Q33 ("Parks in 2024") relabelled: category forecast, no note expected, since the
+data now exists. compare_models.py reads the renamed fact key requests_2025_forecast.
 
 ## AI use
 Starter code was drafted with Claude (Anthropic) and reviewed by the team.
