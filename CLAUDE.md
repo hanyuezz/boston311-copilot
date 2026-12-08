@@ -192,6 +192,12 @@ over-long input), what-if numbers in the answer match the agent output.
 Fixed: router crashed on the what-if case because gpt-4o-mini returns `{"PWDx": 2.0}` instead of
 `{"PWDx": {"2": 2.0}}`; `_validate` now accepts that shorthand (6/7 -> 7/7). Iteration log item.
 Repo: private GitHub repo hanyuezz/boston311-copilot (branch main).
+Deployed app (Streamlit Community Cloud, redeploys on every push to main): https://boston311-copilot-earasnnbmxpobt6gatsmgd.streamlit.app/
+Keys live in the app's Secrets settings, never in the repo. The app must be public when we
+submit (graders cannot log in); Hanyue may keep it private until then. Prepaid API balances with
+auto-recharge off cap the cost. Checked in a real browser on Dec 7: all 3 models available,
+staffing / what-if / intake answers in 6-7 s. That browser test found squeezed bar charts that
+the Streamlit test runner could not see (fixed: chart height and theme=None).
 Done (Dec 7, Hanyue): user-set service target and budget cap. Optional state keys
 `service_target` / `budget_m` (core/state.py): Router extracts them (LLM + validation + keyword
 fallback that tells "aim for 95%" apart from "demand +60%"); Staffing uses the target, or with a

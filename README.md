@@ -6,6 +6,8 @@ A multi-agent assistant for Boston 311 managers and residents. Users ask open-en
 (demand forecasts, crew plans, what-if scenarios, or reporting a problem). A Router Agent sends
 each question to the right agents, and three LLMs (GPT-4o-mini, GPT-4.1, Gemini 3.5 Flash) are routed by task.
 
+**Live demo:** https://boston311-copilot-earasnnbmxpobt6gatsmgd.streamlit.app/
+
 ## Quick start
 
 ```bash
