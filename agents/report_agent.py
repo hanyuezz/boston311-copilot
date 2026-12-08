@@ -7,13 +7,19 @@ Routing: staffing / what-if answers need trade-off reasoning -> "reason" (GPT-4.
 forecast answers are table-to-text summaries -> "summarize" (Gemini first).
 Service target / budget facts and their template lines were added by Hanyue on Dec 7
 (AI-assisted with Claude, reviewed by the team).
-TODO (Ruoxi): tune the prompts and templates, add 2023-2024 comparisons once the Forecast
-Agent provides them, and write the edge-case replies (see the shared test sheet).
+Dec 8 (Ruoxi, AI-assisted with Claude, reviewed by Ruoxi):
+- Forecast facts carry the 2023 and 2024 actuals and the precomputed change vs 2024; when
+  more than one month is asked, yearly totals per department are precomputed too.
+- Edge cases: greetings and thanks get a short friendly reply; off-topic questions say
+  they are out of scope; caveats from the Router (district, weekly, other years) are shown
+  at the top of the answer; a forecast/staffing question with no matching data gets a
+  clear "no data" reply instead of an empty answer.
 """
 from __future__ import annotations
 
 import json
 
+from agents.router_agent import DEPT_KEYWORDS
 from core.llm import AllModelsFailed, ask
 from core.state import DEPARTMENTS, CopilotState
 
@@ -30,7 +36,16 @@ is missing. Each key name says which plan a number belongs to: keep numbers with
 plan, and do not add, subtract or compare amounts yourself - use the differences given.
 Mention that the target is a monthly minimum while on-time rates are for the whole year.
 Only call an amount a "budget" if FACTS has plan_settings.budget; every other amount is the cost
-of a plan, not a budget."""
+of a plan, not a budget.
+Forecast facts may include actual requests in 2023 and 2024 and "change_vs_2024". Use them to
+say whether 2025 is higher or lower than last year, quoting the given change; do not compute
+your own percentages. 2023 and 2024 numbers are actual counts, 2025 numbers are forecasts.
+If NOTES are given, the user already sees them above your answer: do not repeat them, just
+answer with the data that exists (numbers are citywide and monthly).
+Never mention the words FACTS or NOTES; talk to the user as a helpful analyst."""
+
+GREETINGS = ("hi", "hello", "hey", "thanks", "thank you", "good morning", "good afternoon",
+             "good evening", "ok", "okay", "bye")
 
 SCOPE_REPLY = (
     "I can help with three things for Boston 311 in 2025:\n"
@@ -47,32 +62,67 @@ def report_agent(state: CopilotState) -> dict:
     trace = list(state.get("trace") or [])
 
     if intent == "other":
-        caveat = ("\n\n_" + " ".join(notes) + "_") if notes else ""
-        return {"answer": SCOPE_REPLY + caveat, "trace": trace}
+        return {"answer": _other_reply(state.get("question") or "", notes), "trace": trace}
     if intent == "intake":
         return {"answer": _intake_reply(state.get("intake") or {}), "trace": trace}
 
     facts = build_facts(state)
+    notes = _drop_wrong_year_notes(notes, facts)
+    top = ("_Note: " + " ".join(notes) + "_\n\n") if notes else ""
+    if not facts.get("forecast_2025") and not facts.get("plans"):
+        return {"answer": top + "I could not find data for this question. " + SCOPE_REPLY,
+                "trace": trace}
     task = "reason" if intent in ("staffing", "whatif") else "summarize"
     user = f"QUESTION: {state.get('question')}\n\nFACTS:\n{json.dumps(facts, indent=1)}"
+    if notes:
+        user += "\n\nNOTES (already shown to the user):\n" + "\n".join(notes)
     try:
         answer, _ = ask(task, SYSTEM, user, agent="report", trace=trace, max_tokens=500)
     except AllModelsFailed:
         answer = template_answer(intent, facts)
-    if notes:
-        answer += "\n\n_Note: " + " ".join(notes) + "_"
-    return {"answer": answer, "trace": trace}
+    return {"answer": top + answer, "trace": trace}
+
+
+def _other_reply(question: str, notes: list[str]) -> str:
+    """Greeting, thanks, empty or off-topic input: no LLM call needed."""
+    q = question.strip().lower().rstrip("!.? ")
+    if not q:
+        return "Please type a question or describe a problem.\n\n" + SCOPE_REPLY
+    if q in GREETINGS or (len(q.split()) <= 4 and q.startswith(GREETINGS)):
+        hello = "You're welcome! " if q.startswith("thank") else "Hi! "
+        return hello + SCOPE_REPLY
+    if notes and _about_311(q):  # a 311 question the data cannot answer (district, week, year)
+        return ("I can't answer that exactly. " + " ".join(notes) + "\n\n"
+                "My data is **citywide and monthly**: 2023-2024 actual requests and the 2025 "
+                "forecast for Public Works, Transportation, Parks and Recreation, and "
+                "Inspectional Services. Try for example \"How many Public Works requests in July?\"")
+    return "Sorry, that is outside what I can help with. " + SCOPE_REPLY
+
+
+def _about_311(q: str) -> bool:
+    words = [w for ws in DEPT_KEYWORDS.values() for w in ws]
+    words += ["request", "311", "crew", "forecast", "demand", "complaint"]
+    return any(w in q for w in words)
+
+
+def _drop_wrong_year_notes(notes: list[str], facts: dict) -> list[str]:
+    """The Router may say "only 2025 data" when the user asks about 2023 or 2024, but the
+    Forecast Agent now provides those actuals, so such a note would contradict the answer."""
+    rows = facts.get("forecast_2025") or []
+    if not any("actual_2024" in r or "actual_2023" in r for r in rows):
+        return notes
+    past = ("2023", "2024", "last year", "past year", "previous year", "prior year")
+    return [n for n in notes if not (any(w in n.lower() for w in past)
+                                     or ("only 2025" in n.lower() and "2026" not in n))]
 
 
 def build_facts(state: CopilotState) -> dict:
     facts = {"intent": state.get("intent")}
     if state.get("forecast"):
-        facts["forecast_2025"] = [
-            {"department": DEPARTMENTS[r["department"]], "month": MONTH[r["month"] - 1],
-             "requests": r["requests"],
-             **({"scenario_requests": r["scenario_requests"]}
-                if r["scenario_requests"] != r["requests"] else {})}
-            for r in state["forecast"]]
+        facts["forecast_2025"] = [_forecast_row(r) for r in state["forecast"]]
+        totals = _forecast_totals(state["forecast"])
+        if totals:
+            facts["yearly_or_multi_month_totals"] = totals
     st = state.get("staffing")
     if st:
         facts["service_target"] = _target_text(st.get("target"))
@@ -98,6 +148,42 @@ def build_facts(state: CopilotState) -> dict:
 def _money(m: float) -> str:
     """$ millions as people say it: 14.6 -> "$14.60M", 0.5 -> "$0.50M", 0.000001 -> "$1"."""
     return f"${m:,.2f}M" if m >= 0.01 else f"${m * 1e6:,.0f}"
+
+
+def _forecast_row(r: dict) -> dict:
+    row = {"department": DEPARTMENTS[r["department"]], "month": MONTH[r["month"] - 1],
+           "requests_2025_forecast": r["requests"]}
+    if r["scenario_requests"] != r["requests"]:
+        row["scenario_requests"] = r["scenario_requests"]
+    for year in (2023, 2024):
+        if f"actual_{year}" in r:
+            row[f"actual_{year}"] = r[f"actual_{year}"]
+    if "change_vs_2024_pct" in r:
+        row["change_vs_2024"] = f"{r['change_vs_2024_pct']:+.1f}%"
+    return row
+
+
+def _forecast_totals(rows: list[dict]) -> dict:
+    """Sums over the asked months, per department and overall, so the LLM never adds."""
+    if len({r["month"] for r in rows}) < 2 and len({r["department"] for r in rows}) < 2:
+        return {}
+    groups = {}
+    for r in rows:
+        groups.setdefault(DEPARTMENTS[r["department"]], []).append(r)
+    if len(groups) > 1:
+        groups["All departments"] = rows
+    out = {}
+    for name, rs in groups.items():
+        item = {"months": len({r["month"] for r in rs}),
+                "total_2025_forecast": sum(r["requests"] for r in rs)}
+        if any(r["scenario_requests"] != r["requests"] for r in rs):
+            item["total_scenario"] = sum(r["scenario_requests"] for r in rs)
+        if all("actual_2024" in r for r in rs):
+            last = sum(r["actual_2024"] for r in rs)
+            item["total_2024_actual"] = last
+            item["change_vs_2024"] = f"{(item['total_2025_forecast'] - last) / last * 100:+.1f}%"
+        out[name] = item
+    return out
 
 
 def _pct(x: float) -> str:
@@ -165,7 +251,14 @@ def template_answer(intent: str, facts: dict) -> str:
     if intent == "forecast" and facts.get("forecast_2025"):
         lines.append("**2025 forecast (requests per month):**")
         for r in facts["forecast_2025"][:24]:
-            lines.append(f"- {r['department']}, {r['month']}: {r['requests']:,}")
+            past = (f" (2024: {r['actual_2024']:,}, {r['change_vs_2024']})"
+                    if "actual_2024" in r and "change_vs_2024" in r else "")
+            lines.append(f"- {r['department']}, {r['month']}: {r['requests_2025_forecast']:,}{past}")
+        for name, t in (facts.get("yearly_or_multi_month_totals") or {}).items():
+            past = (f", vs {t['total_2024_actual']:,} in 2024 ({t['change_vs_2024']})"
+                    if "total_2024_actual" in t else "")
+            lines.append(f"- **{name} total, {t['months']} months:** "
+                         f"{t['total_2025_forecast']:,}{past}")
     ps = facts.get("plan_settings") or {}
     find = lambda prefix: next((v for k, v in ps.items() if k.startswith(prefix)), None)
     if "budget" in ps:
