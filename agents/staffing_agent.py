@@ -79,8 +79,10 @@ def _base_cost_m(depts: tuple, target: Optional[float]) -> Optional[float]:
             plan = _base_plan(dept, target)
         except ValueError:
             return None
-        total += evaluate(demand_vector(dept), dept, plan)[1]["total"]
-    return round(float(total) / 1e6, 2)
+        # round per department, exactly like the "totals" below, so the same plan never shows
+        # two different costs (e.g. $15.27M in the table and $15.28M in the answer)
+        total += round(float(evaluate(demand_vector(dept), dept, plan)[1]["total"]) / 1e6, 2)
+    return round(total, 2)
 
 
 def _clean_target(value) -> Optional[float]:

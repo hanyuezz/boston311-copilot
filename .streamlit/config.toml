@@ -1,0 +1,4 @@
+# Light theme for everyone: chart labels and colors are designed for a light surface
+# (a viewer whose OS is in dark mode would otherwise get dark text on a dark background).
+[theme]
+base = "light"

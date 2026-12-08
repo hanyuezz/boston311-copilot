@@ -17,6 +17,7 @@ try:
 except Exception:  # no secrets file: environment variables are used instead
     pass
 
+import charts  # noqa: E402
 from core.llm import MODEL_LABEL, available  # noqa: E402
 from core.state import DEPARTMENTS  # noqa: E402
 from graph import run  # noqa: E402
@@ -121,7 +122,18 @@ with result_col:
             if "scenario_new_plan_cost_m" in t:
                 cols[2].metric("Scenario, re-planned", f"${t['scenario_new_plan_cost_m']:.2f}M",
                                f"{t['scenario_new_plan_on_time']:.1%} on time", delta_color="off")
-            st.markdown("**Crews per month** (S = Parks seasonal crews)")
+            is_whatif = "scenario_new_plan_cost_m" in t
+            pair = charts.whatif_comparison(t) if is_whatif else None
+            if pair:
+                st.markdown("**What-if: before and after**")
+                for chart in pair:
+                    st.altair_chart(chart, width="stretch")
+            crew_chart = charts.crew_plan(staffing, is_whatif)
+            if crew_chart is not None:
+                st.markdown("**Crews per month by department**"
+                            + (" (dashed = current plan, solid = re-planned)" if is_whatif else ""))
+                st.altair_chart(crew_chart, width="stretch")
+            st.markdown("**Crew plan table** (S = Parks seasonal crews)")
             st.dataframe(pd.DataFrame(rows), hide_index=True)
 
         if last.get("intake"):

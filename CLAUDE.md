@@ -91,6 +91,9 @@ announce Router output changes in the group. Forecast: add new fields only, neve
 ones (app charts and Staffing use them). Announce changes to shared files (core/state.py,
 core/llm.py, graph.py, app.py) before making them. Router and Report contain the service-target /
 budget parts added by Hanyue: keep them (tests/staffing_settings_test.py checks them).
+Past years: data/monthly_demand.csv has 2023-2024 actuals, but today "How many Parks requests
+were there in 2024?" answers "no data" because the Router prompt says only 2025 exists. When
+Ruoxi adds the actuals, Weihe updates the Router prompt and intents to match.
 
 ## Report, slides and video division
 Each person's report section, slides and video segment cover the same content (their own part).
@@ -139,6 +142,7 @@ question -> Router --intake----------> Intake ---------------------> Report -> a
 | agents/report_agent.py | Ruoxi | Grounded answer from a FACTS json only; template fallback |
 | graph.py | Hanyue | LangGraph StateGraph; `run(question, history)`; plain-Python fallback if langgraph missing |
 | app.py | Hanyue | Streamlit UI: chat left, charts/tables/trace right |
+| charts.py | Hanyue | Altair charts: what-if before/after (on-time, cost) and crews per month by department |
 | tests/smoke_test.py | all | 7 questions; exits 1 on failure; with keys also fails on any model failure or fallback |
 | tests/staffing_settings_test.py | Hanyue | Offline (no API cost): service target / budget extraction, budget search, report facts |
 
@@ -198,6 +202,15 @@ no arithmetic. Iteration log item: the first version let GPT-4.1 mix up the 90% 
 Key numbers (all 4 departments): cheapest plan $14.12M (87.2% yearly on time); 90% target $14.77M;
 95% target $14.95M; a $14.6M budget buys an 86% target. A $14M budget is $0.12M short.
 Also when editing Router or Report, keep these parts (see tests/staffing_settings_test.py).
+Done (Dec 7, Hanyue): UI charts (charts.py): what-if before/after and crews per month by
+department (dashed = current plan, solid = re-planned), crew table and trace expander kept;
+.streamlit/config.toml forces the light theme (charts are designed for a light surface).
+Fixed: Gemini calls had no timeout, so one hung request froze the app for minutes instead of
+falling back (now 60 s like OpenAI; verified the fallback). requirements.txt pinned to the
+tested versions and checked in a fresh virtual environment. Edge cases checked live: prompt
+injection, gibberish, Chinese input, 100% target (planned as 99% with a note), $1 budget,
+tripled demand. Router asks the LLM for the budget in whole dollars (it turned "$1" into
+$1,000 when asked for millions); target/budget costs use the same rounding as the totals.
 
 ## AI use
 Starter code was drafted with Claude (Anthropic) and reviewed by the team.

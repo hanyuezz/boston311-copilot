@@ -1,0 +1,113 @@
+"""Altair charts for the Streamlit app (staffing results).
+
+Owner: Hanyue. AI-assisted: drafted with Claude (Anthropic), reviewed by the team.
+- whatif_comparison(): what-if before/after - normal demand vs. the scenario with the current
+  plan vs. the scenario re-planned; on-time rate and cost as two separate charts (two measures
+  with different scales never share an axis).
+- crew_plan(): crews per month by department (Parks seasonal crews included); in a what-if,
+  the current plan (dashed) next to the re-planned one (solid).
+Every number comes from state["staffing"]; nothing is computed or estimated here.
+Colors: the validated default categorical palette (dataviz skill), one fixed color per
+department so a department keeps its color whatever is filtered.
+"""
+from __future__ import annotations
+
+import altair as alt
+import pandas as pd
+
+from core.state import DEPARTMENTS
+
+MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+DEPT_COLOR = {"Public Works": "#257de0", "Transportation": "#f47230",
+              "Parks and Recreation": "#00b894", "Inspectional Services": "#f2a600"}
+SHORT = {"PWDx": "Public Works", "BTDT": "Transportation", "PARK": "Parks", "ISD": "Inspectional"}
+BAR = "#257de0"
+INK, INK_2, GRID, BASELINE = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
+PLAN_LABEL = {"base": "Normal demand", "scenario_old_plan": "Scenario, keep plan",
+              "scenario_new_plan": "Scenario, re-planned"}
+
+
+def _style(chart: alt.Chart) -> alt.Chart:
+    return (chart.configure_view(stroke=None)
+            .configure_axis(labelColor=INK_2, titleColor=INK_2, gridColor=GRID,
+                            domainColor=BASELINE, tickColor=BASELINE, labelFontSize=12,
+                            titleFontSize=12, titleFontWeight="normal")
+            .configure_legend(labelColor=INK_2, titleColor=INK_2, labelFontSize=12,
+                              titleFontSize=12, titleFontWeight="normal", orient="bottom")
+            .configure_title(color=INK, fontSize=13, anchor="start", fontWeight="bold"))
+
+
+def whatif_comparison(totals: dict) -> tuple[alt.Chart, alt.Chart] | None:
+    """Two small horizontal bar charts (stacked in the app): yearly on-time rate and total cost."""
+    rows = [{"Plan": label, "on_time": totals[f"{k}_on_time"], "cost": totals[f"{k}_cost_m"]}
+            for k, label in PLAN_LABEL.items() if f"{k}_cost_m" in totals]
+    if len(rows) < 3:
+        return None
+    df = pd.DataFrame(rows)
+    df["on_time_label"] = df["on_time"].map(lambda v: f"{v:.1%}")
+    df["cost_label"] = df["cost"].map(lambda v: f"${v:.2f}M")
+    order = list(PLAN_LABEL.values())
+
+    def bars(field, label_field, title, domain_max, axis, inside):
+        base = alt.Chart(df, title=title, height=110).encode(
+            y=alt.Y("Plan:N", sort=order, title=None, axis=alt.Axis(labelLimit=160)))
+        bar = base.mark_bar(color=BAR, size=18, cornerRadiusEnd=4).encode(
+            x=alt.X(f"{field}:Q", title=None, scale=alt.Scale(domain=[0, domain_max]), axis=axis),
+            tooltip=[alt.Tooltip("Plan:N"), alt.Tooltip(f"{label_field}:N", title=title)])
+        # values inside the bar end (white) when the axis stops at the maximum, else just outside
+        text = base.mark_text(align="right" if inside else "left", dx=-6 if inside else 4,
+                              color="#ffffff" if inside else INK, fontSize=12).encode(
+            x=f"{field}:Q", text=f"{label_field}:N")
+        return bar + text
+
+    on_time = bars("on_time", "on_time_label", "On time (whole year)", 1.0,
+                   alt.Axis(format=".0%", values=[0, 0.25, 0.5, 0.75, 1.0]), inside=True)
+    cost = bars("cost", "cost_label", "Total cost", float(df["cost"].max()) * 1.3,
+                alt.Axis(tickCount=4, labelExpr="'$' + datum.value + 'M'"), inside=False)
+    return _style(on_time), _style(cost)
+
+
+def crew_plan(staffing: dict, whatif: bool) -> alt.Chart | None:
+    """Crews per month and department, with a hover crosshair and tooltip."""
+    rows = []
+    plans = [("base", "Current plan" if whatif else "Recommended plan")]
+    if whatif:
+        plans.append(("scenario_new_plan", "Re-planned"))
+    for dept, entry in (staffing.get("departments") or {}).items():
+        for key, label in plans:
+            if key not in entry:
+                continue
+            p = entry[key]
+            for m, (c, s) in enumerate(zip(p["crews"], p["seasonal"])):
+                rows.append({"Department": DEPARTMENTS[dept], "Short": SHORT[dept], "Plan": label,
+                             "Month": MONTH[m], "Crews": c + s, "Seasonal": s})
+    if not rows:
+        return None
+    df = pd.DataFrame(rows)
+    depts = [DEPARTMENTS[d] for d in DEPARTMENTS if DEPARTMENTS[d] in set(df["Department"])]
+    color = alt.Color("Department:N", title=None, sort=depts,
+                      scale=alt.Scale(domain=depts, range=[DEPT_COLOR[d] for d in depts]))
+    x = alt.X("Month:O", sort=MONTH, title=None, axis=alt.Axis(labelAngle=0, grid=False))
+    y = alt.Y("Crews:Q", title="Crews (incl. Parks seasonal)", scale=alt.Scale(zero=True),
+              axis=alt.Axis(tickCount=5))
+    dash = alt.StrokeDash("Plan:N", title=None, sort=[p[1] for p in plans],
+                          scale=alt.Scale(domain=[p[1] for p in plans],
+                                          range=[[5, 4], [1, 0]] if whatif else [[1, 0]]),
+                          legend=alt.Legend() if whatif else None)
+    base = alt.Chart(df).encode(x=x, y=y, color=color)
+    nearest = alt.selection_point(nearest=True, on="pointerover", fields=["Month"], empty=False,
+                                  clear="pointerout")
+    lines = base.mark_line(strokeWidth=2).encode(
+        strokeDash=dash, detail="Plan:N")
+    hover_targets = base.mark_point(size=400, opacity=0).encode(
+        tooltip=[alt.Tooltip("Department:N"), alt.Tooltip("Plan:N"), alt.Tooltip("Month:O"),
+                 alt.Tooltip("Crews:Q"), alt.Tooltip("Seasonal:Q", title="of which seasonal")]
+    ).add_params(nearest)
+    points = base.mark_point(size=64, filled=True, stroke="white", strokeWidth=2).encode(
+        opacity=alt.condition(nearest, alt.value(1), alt.value(0)), detail="Plan:N")
+    rule = alt.Chart(df).mark_rule(color=BASELINE, strokeWidth=1).encode(x=x).transform_filter(nearest)
+    end = df[(df["Month"] == "Dec") & (df["Plan"] == plans[-1][1])]
+    labels = alt.Chart(end).mark_text(align="left", dx=6, fontSize=12, color=INK_2).encode(
+        x=x, y=y, text="Short:N")
+    chart = alt.layer(rule, lines, hover_targets, points, labels).properties(height=280)
+    return _style(chart)

@@ -95,7 +95,10 @@ def _call_openai(model: str, system: str, user: str, json_mode: bool, max_tokens
 def _call_gemini(system: str, user: str, json_mode: bool, max_tokens: int) -> str:
     from google import genai
     from google.genai import types
-    client = genai.Client(api_key=os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"))
+    # 60 s timeout like the OpenAI calls: without it a hung Gemini request froze the app (Dec 7)
+    # instead of falling back to the next model.
+    client = genai.Client(api_key=os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"),
+                          http_options=types.HttpOptions(timeout=60_000))
     extra = {}
     if "2.5-flash" in GEMINI_MODEL:
         # 2.5 Flash "thinks" by default and thinking tokens count against max_output_tokens,

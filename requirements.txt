@@ -1,7 +1,10 @@
-streamlit>=1.45
-langgraph>=0.2
-openai>=1.40
-google-genai>=1.51
-pandas>=2.0
-numpy>=1.26
-scipy>=1.11
+# Exact versions tested on Python 3.13 (Dec 7, 2026): smoke test 7/7 with keys, offline tests,
+# Streamlit UI. Streamlit Community Cloud installs these, so the deployed app matches the tested one.
+streamlit==1.68.0
+altair==6.4.0
+langgraph==1.2.25
+openai==3.66.0
+google-genai==3.7.0
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1

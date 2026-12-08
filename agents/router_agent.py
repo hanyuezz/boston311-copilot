@@ -37,8 +37,9 @@ Return a JSON object with:
 - "service_target": only if the user sets an on-time / service target for the crew plan,
   as a share between 0.5 and 0.99 ("aim for 95%" = 0.95). A percent that changes demand is
   NOT a target. Leave the key out otherwise.
-- "budget_m": only if the user gives a budget or cost cap for the crews, in millions of US
-  dollars ("only $14.6M" = 14.6, "$500K" = 0.5). Leave the key out otherwise.
+- "budget_usd": only if the user gives a budget or cost cap for the crews, as a whole number
+  of US dollars ("only $14.6M" = 14600000, "$500K" = 500000, "$1" = 1). Leave the key out
+  otherwise.
 - "notes": short caveats if the question asks for something the data does not have
   (e.g. a district, a week, or year 2026). Otherwise []. Service targets and budgets ARE
   supported: never add a note about them.
@@ -52,8 +53,8 @@ DEPT_KEYWORDS = {
 }
 # "aim for 95%", "95% on time", "service target of 92%": a percent next to a target word
 TARGET_RE = re.compile(
-    r"(?:target|aim|goal|on[- ]time|service level)\D{0,25}?(?P<a>\d{2}(?:\.\d+)?)\s*%"
-    r"|(?<![+\d-])(?P<b>\d{2}(?:\.\d+)?)\s*%\s*(?:on[- ]time|target|service)")
+    r"(?:target|aim|goal|on[- ]time|service level)\D{0,25}?(?P<a>\d{2,3}(?:\.\d+)?)\s*%"
+    r"|(?<![+\d-])(?P<b>\d{2,3}(?:\.\d+)?)\s*%\s*(?:on[- ]time|target|service)")
 # "$14.6M", "$14.6 million", "budget of 14.6 million", "$500k"
 BUDGET_RE = re.compile(
     r"\$\s*(?P<a>\d+(?:\.\d+)?)\s*(?P<ua>m\b|million|k\b|thousand)?"
@@ -108,21 +109,37 @@ def _validate(raw: dict) -> dict:
                         scenario.setdefault(d, {})[month] = factor
     if intent == "whatif" and not scenario:
         intent = "staffing"
-    settings = staffing_settings(raw.get("service_target"), raw.get("budget_m"))
+    notes = [str(n) for n in (raw.get("notes") or [])][:3]
+    budget = raw.get("budget_usd")
+    try:  # the LLM gives whole dollars (least error-prone); state keeps $ millions
+        budget = float(budget) / 1e6 if budget is not None else raw.get("budget_m")
+    except (TypeError, ValueError):
+        budget = None
+    settings = staffing_settings(raw.get("service_target"), budget, notes)
     if settings and intent in ("forecast", "other"):
         intent = "staffing"  # a target or budget only makes sense for a crew plan
-    notes = [str(n) for n in (raw.get("notes") or [])][:3]
     return {"intent": intent, "departments": depts, "months": months, "scenario": scenario,
             "notes": notes, **settings}
 
 
-def staffing_settings(target, budget) -> dict:
+def staffing_settings(target, budget, notes: list | None = None) -> dict:
     """Keep a service target in 0.50-0.99 (also accepts 95 for 95%) and a positive budget in
-    $ millions (a value over 10,000 is read as dollars). Invalid values are dropped."""
+    $ millions (a value over 10,000 is read as dollars). A target above 99% is lowered to 99% and
+    one of 10-50% raised to 50%, with a note for the user (so the request is never dropped
+    silently). Text or negative values are dropped."""
     out = {}
     try:
         t = float(target)
         t = t / 100 if t > 1 else t
+        if 0.99 < t <= 1.0:
+            t = 0.99
+            if notes is not None:
+                notes.append("A 100% target is not modeled (every request closed in the month it "
+                             "arrives); this plan uses the highest supported target, 99%.")
+        elif 0.1 <= t < 0.5:  # smaller values are more likely a model error: dropped
+            t = 0.5
+            if notes is not None:
+                notes.append("Targets below 50% are not modeled; this plan uses 50%.")
         if 0.5 <= t <= 0.99:
             out["service_target"] = round(t, 2)
     except (TypeError, ValueError):
@@ -130,8 +147,8 @@ def staffing_settings(target, budget) -> dict:
     try:
         b = float(budget)
         b = b / 1e6 if b > 10_000 else b
-        if b > 0:
-            out["budget_m"] = round(b, 2)
+        if b > 0:  # keep small budgets ($1 = 0.000001) instead of rounding them to 0
+            out["budget_m"] = round(b, 6)
     except (TypeError, ValueError):
         pass
     return out
@@ -188,4 +205,4 @@ def keyword_route(question: str) -> dict:
     if re.search(r"\b20(2[6-9]|3\d)\b", q):
         notes.append("Only 2025 forecasts are available.")
     return {"intent": intent, "departments": depts, "months": months, "scenario": scenario,
-            "notes": notes, **staffing_settings(target, budget)}
+            "notes": notes, **staffing_settings(target, budget, notes)}

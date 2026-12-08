@@ -39,7 +39,8 @@ question -> Router --intake----------> Intake ---------------------> Report -> a
 
 Shared code: `core/state.py` (state keys), `core/llm.py` (all LLM and embedding calls),
 `core/retrieval.py` (numpy vector search for RAG), `core/staffing_model.py`
-(hackathon MILP), `graph.py` (LangGraph workflow), `app.py` (Streamlit UI).
+(hackathon MILP), `graph.py` (LangGraph workflow), `app.py` (Streamlit UI),
+`charts.py` (what-if and crew-plan charts).
 
 ## Model routing (`core/llm.py`)
 

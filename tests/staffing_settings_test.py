@@ -50,6 +50,16 @@ check("validate: dollars -> $M", _validate({"intent": "staffing", "budget_m": 14
 check("validate: negative / text budget dropped",
       "budget_m" not in _validate({"intent": "staffing", "budget_m": -3})
       and "budget_m" not in _validate({"intent": "staffing", "budget_m": "abc"}))
+v = _validate({"intent": "staffing", "service_target": 1.0, "notes": []})
+check("validate: 100% target becomes 99% with a note",
+      v.get("service_target") == 0.99 and any("99%" in n for n in v["notes"]), v)
+r = keyword_route("What if we aim for 100% on time?")
+check("fallback: 100% target becomes 99% with a note",
+      r.get("service_target") == 0.99 and any("99%" in n for n in r["notes"]), r)
+check("validate: $1 budget kept (not rounded to 0)",
+      _validate({"intent": "staffing", "budget_m": 0.000001}).get("budget_m") == 0.000001)
+check("money display: $1 and $14.6M", __import__("agents.report_agent", fromlist=["_money"])._money(0.000001) == "$1"
+      and __import__("agents.report_agent", fromlist=["_money"])._money(14.6) == "$14.60M")
 check("validate: budget turns 'other' into staffing", _validate({"intent": "other", "budget_m": 14.6})["intent"] == "staffing")
 
 # ---- Staffing Agent ----------------------------------------------------------------------
@@ -79,7 +89,7 @@ check("percent display: 57% stays 57%", _pct(0.57) == "57%")
 a = run("We only have $14M. How should we staff crews?")
 check("pipeline (no LLM): too-small budget explained", "not enough" in a["answer"] and "14.12" in a["answer"], a["answer"])
 a = run("We only have $14.6M. How should we staff crews?")
-check("pipeline (no LLM): budget plan explained", "Budget $14.6M" in a["answer"], a["answer"])
+check("pipeline (no LLM): budget plan explained", "Budget $14.60M" in a["answer"], a["answer"])
 a = run("What if we aim for 95%?")
 check("pipeline (no LLM): target plan explained", "Service target 95%" in a["answer"], a["answer"])
 a = run("What if a snowstorm doubles Public Works requests in February?")

@@ -28,7 +28,9 @@ If FACTS has "plan_settings", explain the trade-off with those numbers: what the
 service target costs compared with the default, what the budget can buy, or how much money
 is missing. Each key name says which plan a number belongs to: keep numbers with their own
 plan, and do not add, subtract or compare amounts yourself - use the differences given.
-Mention that the target is a monthly minimum while on-time rates are for the whole year."""
+Mention that the target is a monthly minimum while on-time rates are for the whole year.
+Only call an amount a "budget" if FACTS has plan_settings.budget; every other amount is the cost
+of a plan, not a budget."""
 
 SCOPE_REPLY = (
     "I can help with three things for Boston 311 in 2025:\n"
@@ -93,6 +95,11 @@ def build_facts(state: CopilotState) -> dict:
     return facts
 
 
+def _money(m: float) -> str:
+    """$ millions as people say it: 14.6 -> "$14.60M", 0.5 -> "$0.50M", 0.000001 -> "$1"."""
+    return f"${m:,.2f}M" if m >= 0.01 else f"${m * 1e6:,.0f}"
+
+
 def _pct(x: float) -> str:
     return f"{round(x * 100)}%"
 
@@ -130,7 +137,7 @@ def _settings_facts(s: dict, target) -> dict:
         if not s.get("target_met", True):
             out["target_reachable"] = "no, not in every month; see the department notes"
     if budget is not None:
-        out["budget_$M"] = budget
+        out["budget"] = _money(budget)
         out["budget_is_enough"] = s.get("budget_fits")
         out["lowest_possible_cost_$M (no monthly target)"] = s.get("min_cost_m")
         if s.get("budget_fits"):
@@ -161,14 +168,14 @@ def template_answer(intent: str, facts: dict) -> str:
             lines.append(f"- {r['department']}, {r['month']}: {r['requests']:,}")
     ps = facts.get("plan_settings") or {}
     find = lambda prefix: next((v for k, v in ps.items() if k.startswith(prefix)), None)
-    if "budget_$M" in ps:
+    if "budget" in ps:
         if ps.get("budget_is_enough"):
             target = ps["best_target_within_budget"]
-            lines.append(f"**Budget ${ps['budget_$M']}M:** the best plan within it uses "
+            lines.append(f"**Budget {ps['budget']}:** the best plan within it uses "
                          f"{target + ' as the monthly target' if target[0].isdigit() else target} "
                          f"and costs ${ps['cost_of_recommended_plan_$M']}M.")
         else:
-            lines.append(f"**Budget ${ps['budget_$M']}M is not enough:** the lowest-cost plan needs "
+            lines.append(f"**Budget {ps['budget']} is not enough:** the lowest-cost plan needs "
                          f"${find('lowest_possible_cost_$M')}M (${ps.get('money_missing_$M')}M more).")
     elif "target_the_user_asked_for" in ps:
         t = ps["target_the_user_asked_for"]
