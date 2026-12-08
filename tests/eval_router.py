@@ -9,7 +9,8 @@ follow-ups like "And Parks?" can be tested. Columns with the expected router out
                "*" = not checked
   months       "|"-separated; empty = all months; "*" = not checked
   expect_note  1 = must add a caveat note, 0 = must not, * = not checked
-  scenario     what-if multipliers "DEPT:month:factor|..." (must match exactly); empty = none
+  scenario     what-if multipliers "DEPT:month:factor|..." (must match exactly); empty = none;
+               "ALL" = every department, month 0 = every month
   service_target, budget_m   expected value; empty = must be absent
 A case passes only if every checked field matches.
 
@@ -55,9 +56,11 @@ def check_case(c: dict, out: dict) -> dict:
         real_notes = [n for n in out.get("notes") or [] if "keyword fallback" not in n]
         res["notes"] = bool(real_notes) == (c["expect_note"] == "1")
     expected_sc: dict = {}
-    for item in _list(c["scenario"]):
+    for item in _list(c["scenario"]):  # "ALL" = every department, month 0 = every month
         d, m, f = item.split(":")
-        expected_sc.setdefault(d, {})[int(m)] = float(f)
+        for dept in (sorted(ALL_DEPTS) if d == "ALL" else [d]):
+            for month in (range(1, 13) if int(m) == 0 else [int(m)]):
+                expected_sc.setdefault(dept, {})[month] = float(f)
     got_sc = {d: {int(m): round(float(f), 3) for m, f in v.items()} for d, v in (out.get("scenario") or {}).items()}
     if expected_sc or "whatif" in _list(c["intents"]):
         res["scenario"] = got_sc == expected_sc

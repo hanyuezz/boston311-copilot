@@ -148,6 +148,7 @@ question -> Router --intake----------> Intake ---------------------> Report -> a
 | tests/staffing_settings_test.py | Hanyue | Offline (no API cost): service target / budget extraction, budget search, report facts |
 | tests/eval_intake.py | Weihe | Intake accuracy on the 45-message hackathon test set (tests/data/intake_test_set.csv); costs API calls |
 | tests/eval_router.py | Weihe | Router accuracy on tests/data/router_cases.csv (28 cases incl. follow-ups); costs API calls |
+| tests/compare_models.py | Weihe | Model comparison on tests/data/test_questions.csv (36 questions): routing vs FORCE_MODEL=mini/large/gemini, plus a no-LLM keyword baseline; routing / intake accuracy, untraceable numbers, latency, failures; costs API calls; run with 1 worker (two MILP solves at once crashed the process) |
 
 Data: data/forecast_2025.csv (2025 monthly forecast by department) and data/monthly_demand.csv
 (2023-2024 actuals), from Analyze Boston 311 data. Monthly, citywide by department (PWDx, BTDT,
@@ -228,6 +229,15 @@ hackathon, likely because the type cards were regenerated). Router: questions be
 "aim for 95%" read as demand x0.95. tests/eval_router.py: 79% -> 100% (28/28, two runs; tuned
 on these cases, so the new test questions are the held-out check). All 4 items are in the shared
 Iteration Log sheet (Drive folder ie5374final).
+Done (Dec 7, Weihe): 36 held-out test questions (tests/data/test_questions.csv) and
+tests/compare_models.py. Held-out first run with routing: router 94% (34/36), intake 7/7, 3.2 s
+per question; keyword-only baseline 58% and 0/7. The 2 router misses were fixed: a "who handles
+what" line (street lights -> Public Works) and crew questions always go to Staffing; what-if
+factors of 1.0 are ignored. After the fixes 97% (no longer held-out); about 1 random miss per run
+remains (gpt-4o-mini run-to-run variance). 9-question trial of all configs: GPT models sometimes
+add up monthly numbers themselves, and gpt-4o-mini once called citywide numbers "Back Bay"
+(Report agent: precompute totals in the facts and say "citywide" when the notes say no
+neighborhood data). Full four-config comparison: run on the merged code on Thu Dec 10.
 
 ## AI use
 Starter code was drafted with Claude (Anthropic) and reviewed by the team.

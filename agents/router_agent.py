@@ -25,6 +25,10 @@ Data available for 4 departments {DEPARTMENTS}:
 - a catalog of 311 request types (for residents reporting a problem).
 There is NO data by district, neighborhood, street, week, day or single request type, and no
 years other than 2025.
+Who handles what (use it to pick the department for one kind of request): PWDx = potholes,
+street lights, sidewalks, trash and recycling, illegal dumping, snow; BTDT = parking, traffic
+signals, signs, abandoned vehicles; PARK = trees, parks, playgrounds; ISD = housing, building
+and sanitary code, rodents.
 
 Return a JSON object with:
 - "intent": one of {INTENTS}
@@ -34,9 +38,10 @@ Return a JSON object with:
   whatif = a hypothetical change in demand;
   other = ONLY greetings, thanks, and off-topic questions (weather, sports, news).
   A volume or crew question at a level the data does not have (a neighborhood, a week or a
-  day, one request type such as potholes, another year) is still "forecast" or "staffing":
-  answer it with the closest data (the department that handles it, citywide, by month, 2025)
-  and say what is missing in "notes". Example: "How many potholes in Dorchester next week?"
+  day, one request type such as potholes, another year) is still "forecast" or "staffing"
+  (a question about crews stays "staffing", even for a year we do not have): answer it with
+  the closest data (the department that handles it, citywide, by month, 2025) and say what is
+  missing in "notes". Example: "How many potholes in Dorchester next week?"
   -> intent "forecast", departments ["PWDx"], months [], notes ["No neighborhood data: numbers
   are citywide.", "No weekly data: forecasts are monthly.", "Forecasts count all Public Works
   requests, not potholes only."]
@@ -77,6 +82,7 @@ TARGET_RE = re.compile(
 BUDGET_RE = re.compile(
     r"\$\s*(?P<a>\d+(?:\.\d+)?)\s*(?P<ua>m\b|million|k\b|thousand)?"
     r"|(?:budget|cap)\D{0,15}?(?P<b>\d+(?:\.\d+)?)\s*(?P<ub>million|m\b)")
+CREW_RE = re.compile(r"\b(?:crews?|staff(?:ing)?|hires?|hiring)\b")
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august",
           "september", "october", "november", "december"]
 
@@ -102,6 +108,10 @@ def router_agent(state: CopilotState) -> dict:
     if parsed["intent"] == "other" and pending_follow_up(history):
         parsed["intent"] = "intake"
     parsed = _target_not_demand(question, parsed)
+    # Crew questions need the Staffing Agent even when the model calls them "forecast" (seen in
+    # tests/compare_models.py, Q31 "How many crews will Transportation need in 2027?").
+    if parsed["intent"] == "forecast" and CREW_RE.search(question.lower()):
+        parsed["intent"] = "staffing"
     parsed["trace"] = trace
     return parsed
 
@@ -143,7 +153,8 @@ def _validate(raw: dict) -> dict:
                     m, factor = int(m), float(factor)
                 except (TypeError, ValueError):
                     continue
-                if 0.1 <= factor <= 5:
+                # x1.0 is no change (seen: "aim for 95%" came back as target 0.95 + demand x1.0)
+                if 0.1 <= factor <= 5 and abs(factor - 1.0) > 1e-9:
                     for month in (range(1, 13) if m == 0 else [m] if 1 <= m <= 12 else []):
                         scenario.setdefault(d, {})[month] = factor
     if intent == "whatif" and not scenario:
