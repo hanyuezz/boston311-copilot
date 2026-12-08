@@ -32,6 +32,15 @@ class CopilotState(TypedDict, total=False):
     months: list[int]                 # 1..12; [] means "all months"
     scenario: dict[str, dict[int, float]]  # what-if demand multipliers, e.g. {"PWDx": {2: 2.0}}
     notes: list[str]                  # caveats to show the user, e.g. "No district-level data"
+    # Optional staffing settings the user can state (agreed interface, Dec 7). Router fills them,
+    # Staffing Agent uses them, Report Agent explains the trade-off. Leave a key OUT if the user
+    # did not mention it (do not write None or a default).
+    service_target: float             # monthly on-time target, share of the month's requests
+                                      # closed that month, 0.50-0.99: "aim for 95%" -> 0.95.
+                                      # Not set -> Staffing uses its default TARGET = 0.90.
+    budget_m: float                   # total cost cap in millions of USD, same unit as the
+                                      # staffing "cost_m" fields: "only $14M" -> 14.0. Must be > 0.
+                                      # Staffing then picks the highest target that fits the budget.
 
     # ---- filled by Intake Agent (owner: Weihe) ---------------------------------
     intake: dict[str, Any]            # {"request_type", "department", "queue", "location",

@@ -1,22 +1,91 @@
 # CLAUDE.md: project context for Claude Code
 
 ## Project
-Boston 311 Operations Copilot, the final project for IE 5374 Applied Generative AI (Northeastern),
-Team 8: Ruoxi Chen, Weihe Pan, Hanyue Zhu.
+Boston 311 Operations Copilot, the final project for IE 5374 Applied Generative AI
+(Northeastern University, Prof. Mohammad Dehghani). Team 8: Ruoxi Chen, Weihe Pan, Hanyue Zhu.
 A multi-agent assistant: users ask open-ended questions about 2025 demand forecasts, crew plans and
 what-if scenarios, or report a 311 problem as a resident.
-**Deadline: Sat Dec 12, 2026, 11:59 PM ET (team plans to submit Saturday afternoon PT).**
-Built on the team's Module 7 hackathon work (data/forecast, MILP staffing model, RAG intake).
+Built on the team's Module 7 hackathon (Boston 311 topic): A = data + 2025 demand forecast,
+B = MILP crew-staffing model, C = RAG intake assistant over 170 request types.
 
-## Grading rubric (what matters)
-- Multi-agent architecture is functional and clearly structured (agents, roles, communication)
-- 2+ LLMs with explicit routing / model-selection rationale, plus a comparison showing routing helps
-- Modular, readable code; end-to-end pipeline runs reliably; no broken dependencies
-- Handles edge cases, invalid input and failures gracefully; no hallucinated numbers
-- Clean interactive UI (Streamlit); grounded, well-formatted answers
-- Evidence of iteration (log what changed and the before/after effect)
-- Deliverables: Colab notebook (+ public view link), 3-5 page report PDF, deployed demo URL,
-  8-12 slides incl. a Contributions slide, recorded demo (<=10 min), all in one zip
+**Final deadline: Sat Dec 12, 2026, 11:59 PM ET (8:59 PM PT). Team plans to submit Saturday afternoon PT.**
+
+## Course project requirements (from the proposal brief)
+1. Handles open-ended queries: interprets user input, extracts key insights, generates relevant responses
+2. Multi-agent architecture: multiple agents with distinct roles (reasoning, generation, decision-making, optimization)
+3. Interactive user interface: real-time engagement, dynamic content, intuitive navigation
+4. Multiple LLMs: at least three different LLMs with intelligent routing to pick the best model per task
+5. Scalability and adaptability: modular design for future expansion and integrations
+
+## What the proposal (submitted Nov 22) promised
+Router, Intake (RAG), Forecast, Staffing (MILP, what-if re-planning) and Report agents in LangGraph;
+three LLMs routed by task type, input length and cost with fallback on failure; Streamlit chat panel
+next to live forecast and crew-plan charts; modular agents; demo of (1) a resident request classified
+and routed, (2) a manager asking for next year's crew plan, (3) a what-if question updating the plan
+and charts. The proposal listed GPT-4o-mini, Claude and Gemini; Claude was later replaced by GPT-4.1
+(see "Models"). Explain this change in the report as an iteration decision.
+
+## Required deliverables (one zip on Canvas)
+- Working application: functional multi-agent system with 2+ LLMs and an interactive UI.
+  Demo link: if deployed, include the URL and any credentials needed.
+- Python Colab notebook: well-documented code with markdown explanations and executable demos;
+  submit the entire notebook + a shared link set to "Anyone with the link can view".
+- Project report and technical documentation (PDF), 3-5 pages: process, decisions, results,
+  system architecture diagrams, agent roles, and model selection criteria.
+- Presentation slides (PDF or PowerPoint), 8-12 slides: problem statement, approach, demo,
+  and a Contributions slide.
+- Recorded presentation, 10 minutes max: product walk-through, architecture, main insight.
+
+## Grading rubric (100 pts)
+1. Technical implementation (25): multi-agent architecture functional and clearly structured (5);
+   at least 2 LLMs with explicit routing or model-selection rationale (5); code quality: modular,
+   readable, reusable, minimal duplication (5); end-to-end pipeline runs reliably, no broken
+   dependencies or missing steps (5); handles edge cases, invalid input and failure modes gracefully (5)
+2. User experience (25): interactive UI clear, usable, visually clean (6); AI output coherent,
+   accurate, grounded, useful (7); handles open-ended queries without collapsing or hallucinating (6);
+   responsiveness and output formatting (6)
+3. Innovation and complexity (20): originality of problem framing or approach (6); technical depth
+   beyond baseline: RAG, agents, tool-calling, structured output, memory (7); creative problem-solving:
+   non-obvious design choices, novel features, real-world grounding or external validation (7)
+4. Documentation and presentation (15): written report 3-5 pages (5); architecture diagram + model
+   selection rationale + agent roles (3); slides 8-12 with Contributions slide (4); recorded demo (3)
+5. Project management (15): deadlines met (5); equal contribution documented in the Contributions
+   slide (5); iteration and response to feedback, evidence of refinement (5)
+Success strategies from the brief: iterative testing with diverse queries; performance metrics
+(response quality, processing time, user satisfaction); model comparison showing how routing
+improves performance; user-centered, responsive interface.
+
+## Team division of work
+**Hanyue**
+- Done: system skeleton (architecture, starter versions of all agents, LLM routing layer, LangGraph
+  flow, Streamlit UI, smoke test), Staffing agent with what-if re-planning, API keys
+- Run end to end with real keys and fix errors; create the GitHub repo and add teammates
+- Staffing enhancements: user-set service target ("aim for 95%") and budget cap ("only $14M")
+- UI: what-if before/after chart and crew-plan chart; deploy to Streamlit Community Cloud
+- Thu Dec 10: merge teammates' code, make the whole app run
+- Merge the report (single PDF, 3-5 pages)
+- Video: one continuous live demo of the web app, staffing + what-if results, Contributions slide
+**Weihe**
+- Replace the starter Intake agent with the hackathon RAG (type cards, top-5 retrieval, enum
+  structured output); improve the Router (follow-up questions using chat history)
+- Write 30-40 test questions; run the model comparison (single model vs routing: accuracy, speed,
+  failures) using FORCE_MODEL
+- Merge the slides
+- Video: architecture, model routing, intake assistant, comparison results
+**Ruoxi**
+- Forecast agent: add 2023-2024 actuals for comparisons; Report agent: better prompts and
+  edge-case replies (off-topic, district/weekly data, other years)
+- Colab notebook explaining each agent with runnable demos and a public view link
+- Edit the final video and add subtitles
+- Video: problem background, demand forecast, answer generation
+**Everyone**: write their own sections of the report and slides; log every improvement
+(what changed, before/after effect) in the shared sheet as iteration evidence.
+
+## Timeline
+- Wed Dec 9 night: each person's code done and pushed
+- Thu Dec 10: merge and test together, fix problems the same day
+- Fri Dec 11 night: own report and slide sections written; own video segment recorded and sent to Ruoxi
+- Sat Dec 12 afternoon: merged report, slides and video; zip and submit
 
 ## Architecture
 ```
@@ -40,6 +109,12 @@ question -> Router --intake----------> Intake ---------------------> Report -> a
 | app.py | Hanyue | Streamlit UI: chat left, charts/tables/trace right |
 | tests/smoke_test.py | all | 7 questions; exits 1 on failure; with keys also fails on any model failure or fallback |
 
+Data: data/forecast_2025.csv (2025 monthly forecast by department) and data/monthly_demand.csv
+(2023-2024 actuals), from Analyze Boston 311 data. Monthly, citywide by department (PWDx, BTDT,
+PARK, ISD): no district, weekly or daily data. Staffing model parameters come from the hackathon
+brief (crew capacity per day, 21 working days, annual crew cost, 1-month hiring lead, 25% release
+cost, Parks seasonal crews Apr-Oct at 1.3x, $20 overdue + $100 if 30+ days late).
+
 ## Models and routing (core/llm.py)
 | Task | First choice | Fallback | Reason |
 |---|---|---|---|
@@ -48,8 +123,10 @@ question -> Router --intake----------> Intake ---------------------> Report -> a
 | summarize | gemini-3.5-flash | gpt-4.1, gpt-4o-mini | long context, fast table-to-text |
 Embeddings: text-embedding-3-small. `FORCE_MODEL=mini|large|gemini` sends every task to one model
 (for the routing-vs-single-model comparison). Every call is logged in `state["trace"]`.
+Keys: OpenAI + Gemini only, shared by the team; each member fills their own local
+.streamlit/secrets.toml. Budget is limited: avoid large repeated test loops.
 
-Known API facts (verified Dec 2026, re-check docs before changing models):
+Known API facts (verified Dec 2026; re-check docs before changing models):
 - Claude was dropped: it rejected the temperature parameter we used. Do not re-add without testing.
 - gpt-4o-mini and gpt-4.1 are deprecated; OpenAI API shutdown is Jan 14, 2027 (after our deadline).
 - GPT-5 / o-series reject `temperature` and need `max_completion_tokens` (handled in `_call_openai`).
@@ -64,30 +141,22 @@ Known API facts (verified Dec 2026, re-check docs before changing models):
 - All LLM calls go through `core.llm.ask()` / `embed()`, never a provider SDK directly.
 - Every LLM call must have a fallback (`except AllModelsFailed`), so the app never crashes.
 - Numbers in answers must come from agents (forecast data, MILP), never from the LLM.
-- Never commit `.streamlit/secrets.toml` or print API keys. Note: GitHub web drag-and-drop upload
-  ignores .gitignore, so check that secrets.toml is not uploaded.
+- Never commit `.streamlit/secrets.toml` or print API keys. GitHub web drag-and-drop upload ignores
+  .gitignore; always check `git status` before committing.
 - Run `python tests/smoke_test.py` before every push; with keys it must show 7/7 passed.
 - Mark AI-generated code in docstrings/README (course academic-integrity requirement).
 
 ## Status (Dec 7)
-Verified offline: whole pipeline, keyword fallback, routing/fallback logic with mocked models,
-input validation, retrieval with mocked embeddings, staffing + what-if numbers.
-NOT yet verified: real OpenAI/Gemini calls, Streamlit UI rendering, LangGraph install.
-First thing to do: `pip install -r requirements.txt`, run the smoke test with keys, then
-`streamlit run app.py`, and fix whatever breaks.
-
-## Hanyue's remaining tasks (owner of this checkout)
-1. Run end to end with real keys and fix any errors (smoke test 7/7 with keys, UI works).
-2. Staffing agent enhancements: let users set their own service target ("what if we aim for 95%?")
-   and a budget cap ("we only have $14M"). Router must extract them into new optional state keys
-   (e.g. `service_target`, `budget_m`); staffing_agent uses them; Report explains trade-offs.
-   Budget cap idea: search the highest service target whose total cost fits the budget.
-3. UI: what-if before/after chart (old plan vs re-optimized: on-time and cost), crew-plan chart by
-   month and department; keep the trace expander.
-4. Deploy to Streamlit Community Cloud (keys go in the app's Secrets settings, not in the repo).
-5. Thursday Dec 10: merge teammates' changes, run the smoke test, fix conflicts.
-Other owners: Weihe = RAG intake, router follow-ups, test-question set, model comparison;
-Ruoxi = forecast with 2023-2024 actuals, report agent edge cases, Colab notebook, video editing.
+Verified with real keys: `pip install -r requirements.txt` (Python 3.13, LangGraph in use),
+smoke test 7/7 with every call answered by its first-choice model (gpt-4o-mini, gpt-4.1 and
+gemini-3.5-flash all exercised), Streamlit UI for all intents (charts, tables, metrics, empty and
+over-long input), what-if numbers in the answer match the agent output.
+Fixed: router crashed on the what-if case because gpt-4o-mini returns `{"PWDx": 2.0}` instead of
+`{"PWDx": {"2": 2.0}}`; `_validate` now accepts that shorthand (6/7 -> 7/7). Iteration log item.
+Repo: private GitHub repo hanyuezz/boston311-copilot (branch main).
+Agreed interface for the staffing enhancements: optional state keys `service_target` and
+`budget_m` (see core/state.py). Router (Weihe) fills them, Staffing (Hanyue) uses them,
+Report (Ruoxi) explains the trade-off.
 
 ## AI use
 Starter code was drafted with Claude (Anthropic) and reviewed by the team.
