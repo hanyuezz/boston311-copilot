@@ -78,10 +78,15 @@ def _is_reasoning_model(model: str) -> bool:
     return model.startswith(("gpt-5", "o1", "o3", "o4"))
 
 
-def _call_openai(model: str, system: str, user: str, json_mode: bool, max_tokens: int) -> str:
+def _call_openai(model: str, system: str, user: str, json_mode: bool, max_tokens: int,
+                 schema: Optional[dict] = None) -> str:
     from openai import OpenAI
     client = OpenAI(timeout=60)
-    kwargs = {"response_format": {"type": "json_object"}} if json_mode else {}
+    if schema:  # structured output: the API guarantees JSON that matches the schema
+        kwargs = {"response_format": {"type": "json_schema", "json_schema": {
+            "name": "answer", "schema": schema, "strict": True}}}
+    else:
+        kwargs = {"response_format": {"type": "json_object"}} if json_mode else {}
     if _is_reasoning_model(model):
         kwargs["max_completion_tokens"] = max_tokens * 4  # leave room for hidden reasoning
     else:
@@ -92,7 +97,8 @@ def _call_openai(model: str, system: str, user: str, json_mode: bool, max_tokens
     return resp.choices[0].message.content or ""
 
 
-def _call_gemini(system: str, user: str, json_mode: bool, max_tokens: int) -> str:
+def _call_gemini(system: str, user: str, json_mode: bool, max_tokens: int,
+                 schema: Optional[dict] = None) -> str:
     from google import genai
     from google.genai import types
     # 60 s timeout like the OpenAI calls: without it a hung Gemini request froze the app (Dec 7)
@@ -109,6 +115,8 @@ def _call_gemini(system: str, user: str, json_mode: bool, max_tokens: int) -> st
         # Gemini 3.x: Google recommends leaving temperature at its default and using
         # thinking_level (not thinking_budget). "low" keeps summaries fast.
         extra["thinking_config"] = types.ThinkingConfig(thinking_level="low")
+    if schema:
+        extra["response_json_schema"] = schema
     cfg = types.GenerateContentConfig(
         system_instruction=system, max_output_tokens=max(max_tokens, 4096),
         response_mime_type="application/json" if json_mode else "text/plain", **extra)
@@ -124,12 +132,17 @@ _CALLERS = {
 
 
 def ask(task: str, system: str, user: str, *, agent: str, trace: Optional[list] = None,
-        json_mode: bool = False, max_tokens: int = 800) -> tuple[str, str]:
+        json_mode: bool = False, max_tokens: int = 800,
+        schema: Optional[dict] = None) -> tuple[str, str]:
     """Send one prompt, routed by task. Returns (text, model key). Raises AllModelsFailed.
 
     Every attempt (success or failure) is appended to `trace`, so the UI can show which
     model answered and the report can measure speed and failure rate per model.
+    schema: optional JSON Schema for structured output (implies json_mode). OpenAI enforces it
+    (strict mode: every property required, additionalProperties false); Gemini is asked to
+    follow it. Callers should still validate values, e.g. enums, since a fallback may differ.
     """
+    json_mode = json_mode or schema is not None
     order = [FORCE_MODEL] if FORCE_MODEL else ROUTES.get(task, ROUTES["summarize"])
     keys = available()
     errors = []
@@ -139,7 +152,7 @@ def ask(task: str, system: str, user: str, *, agent: str, trace: Optional[list] 
             continue
         start = time.time()
         try:
-            text = _CALLERS[model](system, user, json_mode, max_tokens).strip()
+            text = _CALLERS[model](system, user, json_mode, max_tokens, schema).strip()
             if not text:
                 raise ValueError("empty response")
             if json_mode:

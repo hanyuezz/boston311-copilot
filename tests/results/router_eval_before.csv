@@ -1,0 +1,29 @@
+id,category,question,passed,failed_fields,intent,departments,months,notes,scenario,service_target,budget_m,seconds,model,fallback_used,ok_intent,ok_departments,ok_months,ok_notes,ok_service_target,ok_budget_m,ok_scenario
+R01,forecast,How many requests will Parks get in July?,True,,forecast,PARK,7,,,,,2.73,OpenAI gpt-4o-mini,False,True,True,True,True,True,True,
+R02,forecast,What does Public Works demand look like over 2025?,True,,forecast,PWDx,,,,,,2.54,OpenAI gpt-4o-mini,False,True,True,True,True,True,True,
+R03,forecast,Which month is busiest for Inspectional Services?,False,intent|departments|notes,other,,,No data available by month for Inspectional Services.,,,,2.7,OpenAI gpt-4o-mini,False,False,False,True,False,True,True,
+R04,forecast,Compare Transportation demand in January and August.,True,,forecast,BTDT,1|8,,,,,2.54,OpenAI gpt-4o-mini,False,True,True,True,True,True,True,
+R05,staffing,How many crews does Transportation need in 2025?,True,,staffing,BTDT,,,,,,1.57,OpenAI gpt-4o-mini,False,True,True,True,True,True,True,
+R06,staffing,What is the cheapest crew plan for all departments?,False,notes,staffing,,,The data does not provide specific cost information for crew plans.,,,,1.2,OpenAI gpt-4o-mini,False,True,True,True,False,True,True,
+R07,staffing,Plan Parks crews so that 95% of requests are closed on time.,True,,staffing,PARK,,,,0.95,,1.01,OpenAI gpt-4o-mini,False,True,True,True,True,True,True,
+R08,staffing,We only have $14.6M for crews this year. What plan do we get?,True,,staffing,,,,,,14.6,0.96,OpenAI gpt-4o-mini,False,True,True,True,True,True,True,
+R09,whatif,What if a snowstorm doubles Public Works requests in February?,True,,whatif,PWDx,2,,{'PWDx': {2: 2.0}},,,1.6,OpenAI gpt-4o-mini,False,True,True,True,True,True,True,True
+R10,whatif,Suppose Parks demand goes up 30% in June.,True,,whatif,PARK,6,,{'PARK': {6: 1.3}},,,1.19,OpenAI gpt-4o-mini,False,True,True,True,True,True,True,True
+R11,whatif,What if all requests drop by half in December?,True,,whatif,,12,,"{'PWDx': {12: 0.5}, 'BTDT': {12: 0.5}, 'PARK': {12: 0.5}, 'ISD': {12: 0.5}}",,,1.1,OpenAI gpt-4o-mini,False,True,,True,True,True,True,True
+R12,intake,There's a big pothole on Centre St near Jackson Square.,True,,intake,PWDx,,,,,,0.93,OpenAI gpt-4o-mini,False,True,,,,True,True,
+R13,intake,我家楼下的路灯坏了一个星期了，晚上很黑,True,,intake,BTDT,,,,,,0.94,OpenAI gpt-4o-mini,False,True,,,,True,True,
+R14,intake,Someone dumped a mattress in the alley behind my house.,True,,intake,PWDx,,,,,,1.29,OpenAI gpt-4o-mini,False,True,,,,True,True,
+R15,intake_follow_up,Someone dumped it.,True,,intake,PWDx,,,,,,0.9,OpenAI gpt-4o-mini,False,True,,,,True,True,
+R16,other,What's the weather tomorrow?,True,,other,,,This question is off-topic and cannot be answered with the available data.,,,,1.08,OpenAI gpt-4o-mini,False,True,,,,True,True,
+R17,other,Hi there!,True,,other,,,,,,,0.81,OpenAI gpt-4o-mini,False,True,,,,True,True,
+R18,other,Who won the Celtics game last night?,True,,other,,,,,,,0.85,OpenAI gpt-4o-mini,False,True,,,,True,True,
+R19,data_limit,How many potholes in Dorchester next week?,False,intent|departments,other,,,"No data available by district, neighborhood, street, week, or day.",,,,1.18,OpenAI gpt-4o-mini,False,False,False,,True,True,True,
+R20,data_limit,How many 311 requests will Roxbury get in March?,False,intent|months,other,,,No data available by district or neighborhood.,,,,0.96,OpenAI gpt-4o-mini,False,False,True,False,True,True,True,
+R21,data_limit,What will Parks demand be in 2026?,False,intent|departments,other,,,No data available for the year 2026.,,,,0.93,OpenAI gpt-4o-mini,False,False,False,,True,True,True,
+R22,data_limit,How many requests does ISD get on a typical Monday?,False,intent|departments,other,,,No data available by day of the week.,,,,1.15,OpenAI gpt-4o-mini,False,False,False,,True,True,True,
+R23,follow_up,And Parks?,True,,forecast,PARK,7,,,,,0.98,OpenAI gpt-4o-mini,False,True,True,True,True,True,True,
+R24,follow_up,那 Parks 呢？,True,,forecast,PARK,7,,,,,1.43,OpenAI gpt-4o-mini,False,True,True,True,True,True,True,
+R25,follow_up,What about triple?,True,,whatif,PWDx,2,,{'PWDx': {2: 3.0}},,,1.06,OpenAI gpt-4o-mini,False,True,True,True,True,True,True,True
+R26,follow_up,What if we aim for 95% instead?,True,,staffing,BTDT,,,,0.95,,1.49,OpenAI gpt-4o-mini,False,True,True,True,True,True,True,
+R27,follow_up,And for Inspectional Services?,True,,staffing,ISD,,,,,,1.44,OpenAI gpt-4o-mini,False,True,True,True,True,True,True,
+R28,follow_up,What about August?,True,,forecast,PARK,8,,,,,1.05,OpenAI gpt-4o-mini,False,True,True,True,True,True,True,

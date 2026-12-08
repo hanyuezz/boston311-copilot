@@ -37,6 +37,11 @@ def index_ready() -> bool:
     return VECTORS.exists() and CARDS.exists()
 
 
+def cards() -> list[dict]:
+    """The saved type cards, in the same order as the vectors."""
+    return _load()[1]
+
+
 def search(message: str, k: int = 5, trace: list | None = None) -> list[dict]:
     vectors, cards = _load()
     q = embed([message], trace=trace)[0]

@@ -44,7 +44,12 @@ class CopilotState(TypedDict, total=False):
 
     # ---- filled by Intake Agent (owner: Weihe) ---------------------------------
     intake: dict[str, Any]            # {"request_type", "department", "queue", "location",
-                                      #  "confidence", "follow_up_question"}
+                                      #  "confidence", "follow_up_question"} plus (Dec 7, RAG
+                                      #  version) "department_name", "in_scope" (one of the 4
+                                      #  planned departments), "reasoning", "retrieval"
+                                      #  ("rag"/"full"/"none") and "candidates" (top-k types).
+                                      #  request_type is a catalog type or "UNCLEAR";
+                                      #  department "" when there is no match.
 
     # ---- filled by Forecast Agent (owner: Ruoxi) -------------------------------
     forecast: list[dict]              # rows: {"department", "month", "requests", "scenario_requests"}

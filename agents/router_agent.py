@@ -13,20 +13,36 @@ from __future__ import annotations
 
 import re
 
+from agents.intake_agent import pending_follow_up
 from core.llm import AllModelsFailed, ask, parse_json
 from core.state import DEPARTMENTS, INTENTS, CopilotState
 
 SYSTEM = f"""You route questions for a Boston 311 operations assistant.
-Data available: monthly 2025 demand forecasts and crew plans for 4 departments
-{DEPARTMENTS}, and a catalog of 311 request types. There is NO data by district,
-neighborhood, street, week or day, and no years other than 2025.
+Data available for 4 departments {DEPARTMENTS}:
+- 2025 demand forecast: requests per department per month (so "busiest month" IS answerable);
+- 2025 crew plans from an optimization model, with crews per month, hires, cost in $M and
+  on-time rate, for any service target or budget;
+- a catalog of 311 request types (for residents reporting a problem).
+There is NO data by district, neighborhood, street, week, day or single request type, and no
+years other than 2025.
 
 Return a JSON object with:
 - "intent": one of {INTENTS}
-  intake = a resident describing a problem to report; forecast = future request volumes;
+  intake = a resident describing a problem to report, or answering the assistant's follow-up
+  question about a problem they reported; forecast = future request volumes;
   staffing = crews/staff needed, the crew plan, a service target or a budget for crews;
   whatif = a hypothetical change in demand;
-  other = greetings, off-topic, or questions the data cannot answer.
+  other = ONLY greetings, thanks, and off-topic questions (weather, sports, news).
+  A volume or crew question at a level the data does not have (a neighborhood, a week or a
+  day, one request type such as potholes, another year) is still "forecast" or "staffing":
+  answer it with the closest data (the department that handles it, citywide, by month, 2025)
+  and say what is missing in "notes". Example: "How many potholes in Dorchester next week?"
+  -> intent "forecast", departments ["PWDx"], months [], notes ["No neighborhood data: numbers
+  are citywide.", "No weekly data: forecasts are monthly.", "Forecasts count all Public Works
+  requests, not potholes only."]
+  Follow-ups: a short question after an earlier one ("And Parks?", "What about August?",
+  "What about triple?") keeps the earlier question's intent and settings and changes only
+  what it names.
 - "departments": list of department codes mentioned (empty list = all four)
 - "months": list of month numbers 1-12 mentioned (empty list = all months)
 - "scenario": for whatif only, demand multipliers by department, then by month:
@@ -40,9 +56,11 @@ Return a JSON object with:
 - "budget_usd": only if the user gives a budget or cost cap for the crews, as a whole number
   of US dollars ("only $14.6M" = 14600000, "$500K" = 500000, "$1" = 1). Leave the key out
   otherwise.
-- "notes": short caveats if the question asks for something the data does not have
-  (e.g. a district, a week, or year 2026). Otherwise []. Service targets and budgets ARE
-  supported: never add a note about them.
+- "notes": usually []. Add a short caveat ONLY for something the CURRENT question itself asks
+  for that the data does not have (a district, a week or day, one request type, year 2026).
+  Do not copy the example above. A follow-up such as "And Parks?" or "What about August?"
+  asks for nothing missing: notes []. Monthly demand, costs, service targets and budgets ARE
+  available: never add a note about them.
 """
 
 DEPT_KEYWORDS = {
@@ -69,8 +87,8 @@ def router_agent(state: CopilotState) -> dict:
     if not question:
         return {"intent": "other", "departments": [], "months": [], "scenario": {},
                 "notes": ["Empty question."], "trace": trace}
+    history = state.get("history") or []
     try:
-        history = state.get("history") or []
         context = "\n".join(f"{t['role']}: {t['content']}" for t in history[-4:])
         user = (f"Earlier conversation:\n{context}\n\n" if context else "") + f"Question: {question}"
         text, _ = ask("classify", SYSTEM, user, agent="router", trace=trace, json_mode=True,
@@ -79,7 +97,28 @@ def router_agent(state: CopilotState) -> dict:
     except (AllModelsFailed, ValueError, KeyError, TypeError, AttributeError):
         parsed = keyword_route(question)
         parsed["notes"].append("Routing used the keyword fallback (no LLM available).")
+    # A short reply right after the Intake Agent's follow-up question ("in the road", "a dead
+    # tree") is the answer to it, even if it reads like "other" on its own.
+    if parsed["intent"] == "other" and pending_follow_up(history):
+        parsed["intent"] = "intake"
+    parsed = _target_not_demand(question, parsed)
     parsed["trace"] = trace
+    return parsed
+
+
+def _target_not_demand(question: str, parsed: dict) -> dict:
+    """gpt-4o-mini sometimes reads "What if we aim for 95% instead?" as demand x0.95 (seen in
+    tests/eval_router.py, case R26). If the question states a service target and every what-if
+    factor equals that target, it is a target for the crew plan, not a demand change."""
+    match = TARGET_RE.search(question.lower())
+    if not match or parsed.get("intent") != "whatif":
+        return parsed
+    target = float(match["a"] or match["b"]) / 100
+    factors = {f for by_month in (parsed.get("scenario") or {}).values() for f in by_month.values()}
+    if factors and all(abs(f - target) < 1e-6 for f in factors):
+        parsed["notes"] = list(parsed.get("notes") or [])
+        parsed.update(intent="staffing", scenario={},
+                      **staffing_settings(target, parsed.get("budget_m"), parsed["notes"]))
     return parsed
 
 

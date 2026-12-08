@@ -1,0 +1,2212 @@
+[
+ {
+  "request_type": "Parking Enforcement",
+  "department": "BTDT",
+  "queue": "BTDT_Parking Enforcement",
+  "description": "Report issues related to parking violations, such as cars parked in restricted areas or blocking driveways. This request type is handled by the Transportation department.",
+  "resident_phrases": [
+   "There's a car parked in front of my driveway again!",
+   "Can someone check on the parking situation on my street?",
+   "I see a lot of cars parked where they shouldn't be.",
+   "There's a vehicle blocking the fire lane."
+  ],
+  "card": "Request type: Parking Enforcement\nCategory: Enforcement & Abandoned Vehicles\nDepartment: Transportation (parking & traffic)\nExample case titles: Parking Enforcement\nDescription: Report issues related to parking violations, such as cars parked in restricted areas or blocking driveways. This request type is handled by the Transportation department.\nResidents say: There's a car parked in front of my driveway again! / Can someone check on the parking situation on my street? / I see a lot of cars parked where they shouldn't be. / There's a vehicle blocking the fire lane."
+ },
+ {
+  "request_type": "Improper Storage of Trash (Barrels)",
+  "department": "PWDx",
+  "queue": "PWDx_Code Enforcement",
+  "description": "Notify the city about trash barrels that are not stored properly, which can lead to unsightly streets and potential health hazards. This request type is managed by the Public Works department.",
+  "resident_phrases": [
+   "The trash barrels are all over the sidewalk!",
+   "Can someone do something about the trash cans left out?",
+   "I noticed some barrels are just sitting on the street.",
+   "There are barrels blocking the walkway near my house."
+  ],
+  "card": "Request type: Improper Storage of Trash (Barrels)\nCategory: Code Enforcement\nDepartment: Public Works\nExample case titles: Improper Storage of Trash (Barrels) | Shopping Cart\nDescription: Notify the city about trash barrels that are not stored properly, which can lead to unsightly streets and potential health hazards. This request type is managed by the Public Works department.\nResidents say: The trash barrels are all over the sidewalk! / Can someone do something about the trash cans left out? / I noticed some barrels are just sitting on the street. / There are barrels blocking the walkway near my house."
+ },
+ {
+  "request_type": "Requests for Street Cleaning",
+  "department": "PWDx",
+  "queue": "PWDx_District 1C: Downtown",
+  "description": "Request street cleaning services to keep the roads clear of debris and litter. This request type is overseen by the Public Works department.",
+  "resident_phrases": [
+   "When's the next street cleaning in my area?",
+   "The streets are really dirty, can we get a cleaning?",
+   "There's a lot of trash on my street, can you send someone?",
+   "I think it's time for a street cleaning here."
+  ],
+  "card": "Request type: Requests for Street Cleaning\nCategory: Street Cleaning\nDepartment: Public Works\nExample case titles: Requests for Street Cleaning | Street Cleaning | Pick up Dead Animal\nDescription: Request street cleaning services to keep the roads clear of debris and litter. This request type is overseen by the Public Works department.\nResidents say: When's the next street cleaning in my area? / The streets are really dirty, can we get a cleaning? / There's a lot of trash on my street, can you send someone? / I think it's time for a street cleaning here."
+ },
+ {
+  "request_type": "CE Collection",
+  "department": "PWDx",
+  "queue": "PWDx_District 1C: Downtown",
+  "description": "Request collection of items that are not regularly picked up, such as large debris or illegal dumping. This request type is handled by the Public Works department.",
+  "resident_phrases": [
+   "I need to report some junk that needs to be picked up.",
+   "There's a pile of trash that hasn't been collected.",
+   "Can you send someone to collect this debris?",
+   "I saw some illegal dumping that needs attention."
+  ],
+  "card": "Request type: CE Collection\nCategory: Street Cleaning\nDepartment: Public Works\nExample case titles: CE Collection\nDescription: Request collection of items that are not regularly picked up, such as large debris or illegal dumping. This request type is handled by the Public Works department.\nResidents say: I need to report some junk that needs to be picked up. / There's a pile of trash that hasn't been collected. / Can you send someone to collect this debris? / I saw some illegal dumping that needs attention."
+ },
+ {
+  "request_type": "Schedule a Bulk Item Pickup",
+  "department": "PWDx",
+  "queue": "PWDx_Schedule a Bulk Item Pickup",
+  "description": "Arrange for the pickup of large items that cannot be disposed of with regular trash collection. This request type is managed by the Public Works department.",
+  "resident_phrases": [
+   "I have a couch that needs to be picked up, how do I schedule it?",
+   "Can I get a pickup for some old furniture?",
+   "I need to schedule a bulk item pickup for my old mattress.",
+   "When can I schedule a pickup for my large items?"
+  ],
+  "card": "Request type: Schedule a Bulk Item Pickup\nCategory: Sanitation\nDepartment: Public Works\nExample case titles: Schedule a Bulk Item Pickup\nDescription: Arrange for the pickup of large items that cannot be disposed of with regular trash collection. This request type is managed by the Public Works department.\nResidents say: I have a couch that needs to be picked up, how do I schedule it? / Can I get a pickup for some old furniture? / I need to schedule a bulk item pickup for my old mattress. / When can I schedule a pickup for my large items?"
+ },
+ {
+  "request_type": "Needle Pickup",
+  "department": "GEN",
+  "queue": "GEN_Needle_Pickup",
+  "description": "Request the pickup of needles or other hazardous materials in public spaces. This request type is managed by the Needle pickup program.",
+  "resident_phrases": [
+   "There's a needle on the sidewalk that needs to be picked up.",
+   "Can someone come and clean up these needles?",
+   "I found a needle in the park, can you send someone?",
+   "There's a dangerous needle near my building."
+  ],
+  "card": "Request type: Needle Pickup\nCategory: Needle Program\nDepartment: Needle pickup program\nExample case titles: Needle Pickup | Needle Clean-up\nDescription: Request the pickup of needles or other hazardous materials in public spaces. This request type is managed by the Needle pickup program.\nResidents say: There's a needle on the sidewalk that needs to be picked up. / Can someone come and clean up these needles? / I found a needle in the park, can you send someone? / There's a dangerous needle near my building."
+ },
+ {
+  "request_type": "Missed Trash/Recycling/Yard Waste/Bulk Item",
+  "department": "PWDx",
+  "queue": "PWDx_Missed Trash\\Recycling\\Yard Waste\\Bulk Item",
+  "description": "Report instances where trash, recycling, yard waste, or bulk items were not collected as scheduled. This request type is overseen by the Public Works department.",
+  "resident_phrases": [
+   "My trash wasn't picked up this week, can you help?",
+   "I think the recycling was missed, what should I do?",
+   "The yard waste collection didn't happen, can you check?",
+   "I need to report a missed bulk item pickup."
+  ],
+  "card": "Request type: Missed Trash/Recycling/Yard Waste/Bulk Item\nCategory: Sanitation\nDepartment: Public Works\nExample case titles: Missed Trash: District 07 | Missed Trash: District 02 | Missed Trash: District 06\nDescription: Report instances where trash, recycling, yard waste, or bulk items were not collected as scheduled. This request type is overseen by the Public Works department.\nResidents say: My trash wasn't picked up this week, can you help? / I think the recycling was missed, what should I do? / The yard waste collection didn't happen, can you check? / I need to report a missed bulk item pickup."
+ },
+ {
+  "request_type": "Poor Conditions of Property",
+  "department": "PWDx",
+  "queue": "PWDx_Code Enforcement",
+  "description": "Report properties that are not being maintained properly, which can affect the neighborhood's appearance and safety. This request type is managed by the Public Works department.",
+  "resident_phrases": [
+   "The property next door is really run down, can someone look into it?",
+   "There's a house with overgrown weeds that needs attention.",
+   "I think the conditions of that property are unsafe.",
+   "Can you check on the maintenance of that building?"
+  ],
+  "card": "Request type: Poor Conditions of Property\nCategory: Code Enforcement\nDepartment: Public Works\nExample case titles: Poor Conditions of Property | Student Move-in CE Violation | WEEDS\nDescription: Report properties that are not being maintained properly, which can affect the neighborhood's appearance and safety. This request type is managed by the Public Works department.\nResidents say: The property next door is really run down, can someone look into it? / There's a house with overgrown weeds that needs attention. / I think the conditions of that property are unsafe. / Can you check on the maintenance of that building?"
+ },
+ {
+  "request_type": "Mattress_Pickup",
+  "department": "PWDx",
+  "queue": "PWDx_WM_Mattress_Pickup",
+  "description": "Request the pickup of old mattresses that need to be disposed of properly. This request type is managed by the Public Works department.",
+  "resident_phrases": [
+   "I need to get rid of an old mattress, how do I schedule that?",
+   "Can you pick up my mattress this week?",
+   "I have a mattress that needs to be collected, please help!",
+   "When can I schedule a mattress pickup?"
+  ],
+  "card": "Request type: Mattress_Pickup\nCategory: Sanitation\nDepartment: Public Works\nExample case titles: Mattress Pickup\nDescription: Request the pickup of old mattresses that need to be disposed of properly. This request type is managed by the Public Works department.\nResidents say: I need to get rid of an old mattress, how do I schedule that? / Can you pick up my mattress this week? / I have a mattress that needs to be collected, please help! / When can I schedule a mattress pickup?"
+ },
+ {
+  "request_type": "Tree Maintenance Requests",
+  "department": "PARK",
+  "queue": "PARK_Tree Maintenance Request",
+  "description": "Request maintenance for trees, including trimming or removal, to ensure safety and health of the urban forest. This request type is overseen by the Parks & Recreation department.",
+  "resident_phrases": [
+   "The tree in front of my house needs trimming, can you help?",
+   "There's a dead branch hanging over the sidewalk, please check it out.",
+   "Can someone take a look at the trees in the park?",
+   "I think a tree needs to be removed, it's looking unhealthy."
+  ],
+  "card": "Request type: Tree Maintenance Requests\nCategory: Trees\nDepartment: Parks & Recreation\nExample case titles: Tree Maintenance Requests | Tree Maintenance | Ground Maintenance: McCarthy Playground - BPRD\nDescription: Request maintenance for trees, including trimming or removal, to ensure safety and health of the urban forest. This request type is overseen by the Parks & Recreation department.\nResidents say: The tree in front of my house needs trimming, can you help? / There's a dead branch hanging over the sidewalk, please check it out. / Can someone take a look at the trees in the park? / I think a tree needs to be removed, it's looking unhealthy."
+ },
+ {
+  "request_type": "Request for Pothole Repair",
+  "department": "PWDx",
+  "queue": "PWDx_Roadway Repair_ARP_Resurfacing",
+  "description": "Report a pothole or sinkhole on the road that needs repair. This request goes to the Public Works Department for maintenance.",
+  "resident_phrases": [
+   "There's a huge pothole on Main Street!",
+   "Can someone fix the sinkhole on Elm Ave?",
+   "I hit a pothole and it's getting worse!",
+   "Please repair the pothole near the park."
+  ],
+  "card": "Request type: Request for Pothole Repair\nCategory: Highway Maintenance\nDepartment: Public Works\nExample case titles: Request for Pothole Repair | Pothole | SINKHOLE\nDescription: Report a pothole or sinkhole on the road that needs repair. This request goes to the Public Works Department for maintenance.\nResidents say: There's a huge pothole on Main Street! / Can someone fix the sinkhole on Elm Ave? / I hit a pothole and it's getting worse! / Please repair the pothole near the park."
+ },
+ {
+  "request_type": "Schedule a Bulk Item Pickup SS",
+  "department": "PWDx",
+  "queue": "PWDx_Schedule a Bulk Item Pickup",
+  "description": "Request a pickup for large items that can't be disposed of in regular trash. This service is managed by the Public Works Department.",
+  "resident_phrases": [
+   "I need to schedule a pickup for my old couch.",
+   "Can you come pick up a mattress next week?",
+   "I have some bulky items to throw away, when can you come?",
+   "Please arrange a bulk item pickup for me."
+  ],
+  "card": "Request type: Schedule a Bulk Item Pickup SS\nCategory: Sanitation\nDepartment: Public Works\nExample case titles: Schedule Bulk Item Pickup | SCH 6/23 Schedule Bulk Item Pickup\nDescription: Request a pickup for large items that can't be disposed of in regular trash. This service is managed by the Public Works Department.\nResidents say: I need to schedule a pickup for my old couch. / Can you come pick up a mattress next week? / I have some bulky items to throw away, when can you come? / Please arrange a bulk item pickup for me."
+ },
+ {
+  "request_type": "Pick up Dead Animal",
+  "department": "PWDx",
+  "queue": "PWDx_District 04: Allston/Brighton",
+  "description": "Report a dead animal that needs to be removed from public property. This request is handled by the Public Works Department.",
+  "resident_phrases": [
+   "There's a dead raccoon on my street, can you help?",
+   "I saw a dead animal on the sidewalk, please pick it up.",
+   "Can someone remove a dead bird from the park?",
+   "There's a dead animal near my house, it needs to go."
+  ],
+  "card": "Request type: Pick up Dead Animal\nCategory: Street Cleaning\nDepartment: Public Works\nExample case titles: Pick up Dead Animal\nDescription: Report a dead animal that needs to be removed from public property. This request is handled by the Public Works Department.\nResidents say: There's a dead raccoon on my street, can you help? / I saw a dead animal on the sidewalk, please pick it up. / Can someone remove a dead bird from the park? / There's a dead animal near my house, it needs to go."
+ },
+ {
+  "request_type": "Sidewalk Repair (Make Safe)",
+  "department": "PWDx",
+  "queue": "PWDx_Sidewalk Repair",
+  "description": "Request urgent repairs for sidewalks that are unsafe or damaged. This request is processed by the Public Works Department.",
+  "resident_phrases": [
+   "The sidewalk is cracked and dangerous, please fix it!",
+   "There's a raised brick on the sidewalk that needs attention.",
+   "Can you make the sidewalk safe near the school?",
+   "The sidewalk by my house is a tripping hazard."
+  ],
+  "card": "Request type: Sidewalk Repair (Make Safe)\nCategory: Highway Maintenance\nDepartment: Public Works\nExample case titles: Sidewalk Repair (Make Safe) | Sidewalk (Make Safe) | BRICKS\nDescription: Request urgent repairs for sidewalks that are unsafe or damaged. This request is processed by the Public Works Department.\nResidents say: The sidewalk is cracked and dangerous, please fix it! / There's a raised brick on the sidewalk that needs attention. / Can you make the sidewalk safe near the school? / The sidewalk by my house is a tripping hazard."
+ },
+ {
+  "request_type": "Sign Repair",
+  "department": "BTDT",
+  "queue": "BTDT_Sign Shop_Sign Installation",
+  "description": "Report damaged or missing traffic signs. This request is managed by the Transportation Department.",
+  "resident_phrases": [
+   "The stop sign at the corner is down, can you fix it?",
+   "There's a missing street sign on Maple Ave.",
+   "The bike lane sign is damaged, please repair it.",
+   "Can you check the traffic sign on Oak Street?"
+  ],
+  "card": "Request type: Sign Repair\nCategory: Signs & Signals\nDepartment: Transportation (parking & traffic)\nExample case titles: Sign Repair | Sign Repair**Bike lane delneator\nDescription: Report damaged or missing traffic signs. This request is managed by the Transportation Department.\nResidents say: The stop sign at the corner is down, can you fix it? / There's a missing street sign on Maple Ave. / The bike lane sign is damaged, please repair it. / Can you check the traffic sign on Oak Street?"
+ },
+ {
+  "request_type": "Abandoned Vehicles",
+  "department": "BTDT",
+  "queue": "BTDT_AVRS Interface Queue",
+  "description": "Report vehicles that appear to be abandoned on public streets. This request is handled by the Transportation Department.",
+  "resident_phrases": [
+   "There's a car that's been parked here for weeks, is it abandoned?",
+   "Can you check on that motorcycle that's been there too long?",
+   "I think there's an abandoned scooter on my street.",
+   "There's a van that hasn't moved in days, please investigate."
+  ],
+  "card": "Request type: Abandoned Vehicles\nCategory: Enforcement & Abandoned Vehicles\nDepartment: Transportation (parking & traffic)\nExample case titles: Abandoned Vehicles | Abandoned Vehicles: Scooter/Moped | Abandoned Vehicles: Motorcycle\nDescription: Report vehicles that appear to be abandoned on public streets. This request is handled by the Transportation Department.\nResidents say: There's a car that's been parked here for weeks, is it abandoned? / Can you check on that motorcycle that's been there too long? / I think there's an abandoned scooter on my street. / There's a van that hasn't moved in days, please investigate."
+ },
+ {
+  "request_type": "Rodent Activity",
+  "department": "ISD",
+  "queue": "ISD_Environmental Services (INTERNAL)",
+  "description": "Report sightings of rodents in your area. This request is processed by the Inspectional Services Department.",
+  "resident_phrases": [
+   "I've seen a lot of rats around my building, can you help?",
+   "There are mice in my backyard, what should I do?",
+   "I think there's a rodent problem in my neighborhood.",
+   "Can someone check on the rodent activity near my house?"
+  ],
+  "card": "Request type: Rodent Activity\nCategory: Environmental Services\nDepartment: Inspectional Services\nExample case titles: Rodent Activity | SCH2/1Rodent Activity | SCH2/6Rodent Activity\nDescription: Report sightings of rodents in your area. This request is processed by the Inspectional Services Department.\nResidents say: I've seen a lot of rats around my building, can you help? / There are mice in my backyard, what should I do? / I think there's a rodent problem in my neighborhood. / Can someone check on the rodent activity near my house?"
+ },
+ {
+  "request_type": "Recycling Cart Return",
+  "department": "PWDx",
+  "queue": "PWDx_Recycling Sent to Contractor",
+  "description": "Request the return of your recycling cart if it has not been delivered back after service. This request is managed by the Public Works Department.",
+  "resident_phrases": [
+   "My recycling cart hasn't been returned yet, can you check?",
+   "I need my recycling cart back, it's been too long.",
+   "Can you send someone to bring back my recycling cart?",
+   "Where's my recycling cart? It hasn't come back."
+  ],
+  "card": "Request type: Recycling Cart Return\nCategory: Recycling\nDepartment: Public Works\nExample case titles: Recycling Cart Return\nDescription: Request the return of your recycling cart if it has not been delivered back after service. This request is managed by the Public Works Department.\nResidents say: My recycling cart hasn't been returned yet, can you check? / I need my recycling cart back, it's been too long. / Can you send someone to bring back my recycling cart? / Where's my recycling cart? It hasn't come back."
+ },
+ {
+  "request_type": "Request for Recycling Cart",
+  "department": "PWDx",
+  "queue": "PWDx_Recycling Sent to Contractor",
+  "description": "Request a new recycling cart if you do not have one or need a replacement. This service is managed by the Public Works Department.",
+  "resident_phrases": [
+   "I need a recycling cart, can you send one?",
+   "Can I get a new recycling cart, mine is broken?",
+   "I don't have a recycling cart, how do I get one?",
+   "Please send me a recycling cart, I need it for my home."
+  ],
+  "card": "Request type: Request for Recycling Cart\nCategory: Recycling\nDepartment: Public Works\nExample case titles: Request for Recycling Cart\nDescription: Request a new recycling cart if you do not have one or need a replacement. This service is managed by the Public Works Department.\nResidents say: I need a recycling cart, can you send one? / Can I get a new recycling cart, mine is broken? / I don't have a recycling cart, how do I get one? / Please send me a recycling cart, I need it for my home."
+ },
+ {
+  "request_type": "Street Light Outages",
+  "department": "PWDx",
+  "queue": "PWDx_Street Light Outages",
+  "description": "Report street lights that are not functioning properly. This request is handled by the Public Works Department.",
+  "resident_phrases": [
+   "The street light on my block is out, can you fix it?",
+   "There's a dark spot on my street, the light is broken.",
+   "Can you check the street light at the intersection?",
+   "One of the street lights near my house isn't working."
+  ],
+  "card": "Request type: Street Light Outages\nCategory: Street Lights\nDepartment: Public Works\nExample case titles: Street Light Outages | Street Light Outage | Street Light Outages printed DP\nDescription: Report street lights that are not functioning properly. This request is handled by the Public Works Department.\nResidents say: The street light on my block is out, can you fix it? / There's a dark spot on my street, the light is broken. / Can you check the street light at the intersection? / One of the street lights near my house isn't working."
+ },
+ {
+  "request_type": "Traffic Signal Inspection",
+  "department": "BTDT",
+  "queue": "BTDT_Traffic Signal_Repair",
+  "description": "Report issues with traffic signals that may need inspection or repair. This request is handled by the Transportation department.",
+  "resident_phrases": [
+   "The traffic light at Main and 1st is acting weird.",
+   "Can someone check the signal at Elm Street? It's not changing.",
+   "The light at 5th and Oak is stuck on red.",
+   "Traffic signal near the park seems broken."
+  ],
+  "card": "Request type: Traffic Signal Inspection\nCategory: Signs & Signals\nDepartment: Transportation (parking & traffic)\nExample case titles: Traffic Signal Inspection\nDescription: Report issues with traffic signals that may need inspection or repair. This request is handled by the Transportation department.\nResidents say: The traffic light at Main and 1st is acting weird. / Can someone check the signal at Elm Street? It's not changing. / The light at 5th and Oak is stuck on red. / Traffic signal near the park seems broken."
+ },
+ {
+  "request_type": "Unshoveled Sidewalk",
+  "department": "PWDx",
+  "queue": "PWDx_Code Enforcement",
+  "description": "Notify the city about sidewalks that have not been cleared of snow or ice. This request is managed by Public Works for code enforcement.",
+  "resident_phrases": [
+   "The sidewalk on Maple Street is still covered in snow.",
+   "Can you send someone to clear the sidewalk on 3rd Avenue?",
+   "It's hard to walk on the unshoveled sidewalk by my house.",
+   "The sidewalk near the school is a mess, please help!"
+  ],
+  "card": "Request type: Unshoveled Sidewalk\nCategory: Code Enforcement\nDepartment: Public Works\nExample case titles: Unshoveled Sidewalk | CONE\nDescription: Notify the city about sidewalks that have not been cleared of snow or ice. This request is managed by Public Works for code enforcement.\nResidents say: The sidewalk on Maple Street is still covered in snow. / Can you send someone to clear the sidewalk on 3rd Avenue? / It's hard to walk on the unshoveled sidewalk by my house. / The sidewalk near the school is a mess, please help!"
+ },
+ {
+  "request_type": "Animal Generic Request",
+  "department": "INFO",
+  "queue": "INFO01_GenericeFormforOtherServiceRequestTypes",
+  "description": "Use this request for general inquiries or issues related to animals. This is a general information request handled by 311.",
+  "resident_phrases": [
+   "I saw a stray dog wandering around my neighborhood.",
+   "Can you help with a raccoon problem in my backyard?",
+   "There's a cat that seems lost on my street.",
+   "What should I do about a sick bird I found?"
+  ],
+  "card": "Request type: Animal Generic Request\nCategory: Animal Issues\nDepartment: 311 general information / referral form\nExample case titles: Animal Generic Request\nDescription: Use this request for general inquiries or issues related to animals. This is a general information request handled by 311.\nResidents say: I saw a stray dog wandering around my neighborhood. / Can you help with a raccoon problem in my backyard? / There's a cat that seems lost on my street. / What should I do about a sick bird I found?"
+ },
+ {
+  "request_type": "Ground Maintenance",
+  "department": "PARK",
+  "queue": "PARK_Maintenance_Region 1",
+  "description": "Request maintenance for parks and recreational areas, including landscaping and upkeep. This is managed by the Parks & Recreation department.",
+  "resident_phrases": [
+   "The grass at Ronan Park needs cutting.",
+   "Can someone fix the playground equipment at the park?",
+   "The flower beds in the park look neglected.",
+   "There are too many weeds in the community garden."
+  ],
+  "card": "Request type: Ground Maintenance\nCategory: Park Maintenance & Safety\nDepartment: Parks & Recreation\nExample case titles: Ground Maintenance | Ground Maintenance: --Not in list-- - BPRD | Ground Maintenance: Ronan Park - BPRD\nDescription: Request maintenance for parks and recreational areas, including landscaping and upkeep. This is managed by the Parks & Recreation department.\nResidents say: The grass at Ronan Park needs cutting. / Can someone fix the playground equipment at the park? / The flower beds in the park look neglected. / There are too many weeds in the community garden."
+ },
+ {
+  "request_type": "Illegal Dumping",
+  "department": "PWDx",
+  "queue": "PWDx_Code Enforcement",
+  "description": "Report instances of illegal dumping in public areas. This request is handled by Public Works for code enforcement.",
+  "resident_phrases": [
+   "There's a pile of trash dumped on my street.",
+   "I saw someone dumping garbage behind the store.",
+   "Can you check the alley? It's full of junk.",
+   "There's a mattress left on the curb, please remove it."
+  ],
+  "card": "Request type: Illegal Dumping\nCategory: Code Enforcement\nDepartment: Public Works\nExample case titles: Illegal Dumping\nDescription: Report instances of illegal dumping in public areas. This request is handled by Public Works for code enforcement.\nResidents say: There's a pile of trash dumped on my street. / I saw someone dumping garbage behind the store. / Can you check the alley? It's full of junk. / There's a mattress left on the curb, please remove it."
+ },
+ {
+  "request_type": "New Tree Requests",
+  "department": "PARK",
+  "queue": "PARK_New Tree Requests",
+  "description": "Request the planting of new trees in public spaces. This request is managed by the Parks & Recreation department.",
+  "resident_phrases": [
+   "Can we get a new tree planted on Oak Street?",
+   "I'd love to see more trees in our neighborhood.",
+   "Is it possible to request a tree for the park?",
+   "We need shade trees along the sidewalk here."
+  ],
+  "card": "Request type: New Tree Requests\nCategory: Trees\nDepartment: Parks & Recreation\nExample case titles: New Tree Requests | New Tree Request\nDescription: Request the planting of new trees in public spaces. This request is managed by the Parks & Recreation department.\nResidents say: Can we get a new tree planted on Oak Street? / I'd love to see more trees in our neighborhood. / Is it possible to request a tree for the park? / We need shade trees along the sidewalk here."
+ },
+ {
+  "request_type": "Graffiti Removal",
+  "department": "PROP",
+  "queue": "PROP_GRAF_GraffitiRemoval",
+  "description": "Report graffiti that needs to be removed from public or private property. This request is managed by Property Management.",
+  "resident_phrases": [
+   "There's graffiti on the wall by the bus stop.",
+   "Can you remove the tags on the playground equipment?",
+   "The fence near my house has some ugly graffiti.",
+   "Please clean up the graffiti on Main Street."
+  ],
+  "card": "Request type: Graffiti Removal\nCategory: Graffiti\nDepartment: Property Management (graffiti removal)\nExample case titles: Graffiti Removal | Graffiti: Ward 10 1002 Other | Graffiti: 10 1002 Other\nDescription: Report graffiti that needs to be removed from public or private property. This request is managed by Property Management.\nResidents say: There's graffiti on the wall by the bus stop. / Can you remove the tags on the playground equipment? / The fence near my house has some ugly graffiti. / Please clean up the graffiti on Main Street."
+ },
+ {
+  "request_type": "Sticker Request",
+  "department": "PWDx",
+  "queue": "PWDx_Sticker Request",
+  "description": "Request recycling stickers for bins. This request is handled by Public Works.",
+  "resident_phrases": [
+   "I need a recycling sticker for my bin.",
+   "Can I get a new sticker for my recycling container?",
+   "My recycling sticker is worn out, can I have a new one?",
+   "How do I get a sticker for my recycling bin?"
+  ],
+  "card": "Request type: Sticker Request\nCategory: Recycling\nDepartment: Public Works\nExample case titles: Sticker Request\nDescription: Request recycling stickers for bins. This request is handled by Public Works.\nResidents say: I need a recycling sticker for my bin. / Can I get a new sticker for my recycling container? / My recycling sticker is worn out, can I have a new one? / How do I get a sticker for my recycling bin?"
+ },
+ {
+  "request_type": "Unsatisfactory Living Conditions",
+  "department": "ISD",
+  "queue": "ISD_Housing (INTERNAL)",
+  "description": "Report issues related to unsatisfactory living conditions in housing. This request is for internal use by Inspectional Services.",
+  "resident_phrases": [
+   "My apartment has mold and it's getting worse.",
+   "The heating isn't working properly in my unit.",
+   "There are pests in my building, can someone check?",
+   "I'm having issues with my landlord about repairs."
+  ],
+  "card": "Request type: Unsatisfactory Living Conditions\nCategory: Housing\nDepartment: Inspectional Services\nExample case titles: Unsatisfactory Living Conditions | DISP Unsatisfactory Living Conditions | SCH 9/9 Unsatisfactory Living Conditions\nDescription: Report issues related to unsatisfactory living conditions in housing. This request is for internal use by Inspectional Services.\nResidents say: My apartment has mold and it's getting worse. / The heating isn't working properly in my unit. / There are pests in my building, can someone check? / I'm having issues with my landlord about repairs."
+ },
+ {
+  "request_type": "Equipment Repair",
+  "department": "PARK",
+  "queue": "PARK_Maintenance_Trades",
+  "description": "Request repairs for park equipment, such as benches, playgrounds, or sports facilities. This is managed by the Parks & Recreation department.",
+  "resident_phrases": [
+   "The swings at the park are broken, can they be fixed?",
+   "There's a damaged bench in the playground.",
+   "The basketball hoop needs repair, it's falling apart.",
+   "Can someone check the fountain? It's not working."
+  ],
+  "card": "Request type: Equipment Repair\nCategory: Park Maintenance & Safety\nDepartment: Parks & Recreation\nExample case titles: Equipment Repair | Park Equipment Repair | Equipment Repair: Boston Common - BPRD\nDescription: Request repairs for park equipment, such as benches, playgrounds, or sports facilities. This is managed by the Parks & Recreation department.\nResidents say: The swings at the park are broken, can they be fixed? / There's a damaged bench in the playground. / The basketball hoop needs repair, it's falling apart. / Can someone check the fountain? It's not working."
+ },
+ {
+  "request_type": "Empty Litter Basket",
+  "department": "PWDx",
+  "queue": "PWDx_District 1C: Downtown",
+  "description": "Report a litter basket that needs to be emptied. This helps keep our streets clean and tidy.",
+  "resident_phrases": [
+   "The litter basket on Main St is full!",
+   "Can someone empty the trash can by the park?",
+   "That litter basket downtown is overflowing!",
+   "Please empty the litter basket near the coffee shop."
+  ],
+  "card": "Request type: Empty Litter Basket\nCategory: Highway Maintenance\nDepartment: Public Works\nExample case titles: Empty Litter Basket | Missed Trash | Yard Waste (3 bags)\nDescription: Report a litter basket that needs to be emptied. This helps keep our streets clean and tidy.\nResidents say: The litter basket on Main St is full! / Can someone empty the trash can by the park? / That litter basket downtown is overflowing! / Please empty the litter basket near the coffee shop."
+ },
+ {
+  "request_type": "Pest Infestation - Residential",
+  "department": "ISD",
+  "queue": "ISD_Environmental Services (INTERNAL)",
+  "description": "Report a pest infestation in your home. This request is handled by Inspectional Services.",
+  "resident_phrases": [
+   "I've got a serious pest problem in my apartment.",
+   "There are bugs everywhere in my house!",
+   "Need help with a pest issue, it's getting out of hand.",
+   "Can someone check for pests in my unit?"
+  ],
+  "card": "Request type: Pest Infestation - Residential\nCategory: Housing\nDepartment: Inspectional Services\nExample case titles: Pest Infestation - Residential | DISP Pest Infestation - Residential | SCH3/19Pest Infestation - Residential\nDescription: Report a pest infestation in your home. This request is handled by Inspectional Services.\nResidents say: I've got a serious pest problem in my apartment. / There are bugs everywhere in my house! / Need help with a pest issue, it's getting out of hand. / Can someone check for pests in my unit?"
+ },
+ {
+  "request_type": "Contractor Complaints",
+  "department": "PWDx",
+  "queue": "PWDx_Contractor Complaints",
+  "description": "File a complaint about a contractor's work or behavior. This helps ensure quality service in our neighborhoods.",
+  "resident_phrases": [
+   "The contractor left a mess after their work.",
+   "I'm not happy with the work done by the contractor.",
+   "Can you look into a contractor issue I have?",
+   "There\u2019s a problem with the contractor on my street."
+  ],
+  "card": "Request type: Contractor Complaints\nCategory: Highway Maintenance\nDepartment: Public Works\nExample case titles: Contractor Complaints | Request for Street Cleaning\nDescription: File a complaint about a contractor's work or behavior. This helps ensure quality service in our neighborhoods.\nResidents say: The contractor left a mess after their work. / I'm not happy with the work done by the contractor. / Can you look into a contractor issue I have? / There\u2019s a problem with the contractor on my street."
+ },
+ {
+  "request_type": "New Sign  Crosswalk or Pavement Marking",
+  "department": "BTDT",
+  "queue": "BTDT_Engineering_New Sign and Pavement Marking Requests",
+  "description": "Request a new sign, crosswalk, or pavement marking to improve safety and navigation.",
+  "resident_phrases": [
+   "We need a crosswalk at the corner of 5th and Main.",
+   "Can we get a stop sign here?",
+   "There should be a new bike lane marking on Elm St.",
+   "Please add a crosswalk near the school."
+  ],
+  "card": "Request type: New Sign  Crosswalk or Pavement Marking\nCategory: Signs & Signals\nDepartment: Transportation (parking & traffic)\nExample case titles: New Sign Crosswalk or Pavement Marking\nDescription: Request a new sign, crosswalk, or pavement marking to improve safety and navigation.\nResidents say: We need a crosswalk at the corner of 5th and Main. / Can we get a stop sign here? / There should be a new bike lane marking on Elm St. / Please add a crosswalk near the school."
+ },
+ {
+  "request_type": "Abandoned Bicycle",
+  "department": "BTDT",
+  "queue": "BTDT_Abandoned Bicycle",
+  "description": "Report a bicycle that has been left abandoned in public space. This helps keep our streets clear.",
+  "resident_phrases": [
+   "There\u2019s an abandoned bike on my street.",
+   "Can you pick up the old bike by the bus stop?",
+   "I saw a bike that looks like it\u2019s been here forever.",
+   "There\u2019s a rusty bike just sitting on the sidewalk."
+  ],
+  "card": "Request type: Abandoned Bicycle\nCategory: Abandoned Bicycle\nDepartment: Transportation (parking & traffic)\nExample case titles: Abandoned Bicycle | Abandoned Bicycle: Scooter/Moped | Abandoned Bicycle: Motorcycle\nDescription: Report a bicycle that has been left abandoned in public space. This helps keep our streets clear.\nResidents say: There\u2019s an abandoned bike on my street. / Can you pick up the old bike by the bus stop? / I saw a bike that looks like it\u2019s been here forever. / There\u2019s a rusty bike just sitting on the sidewalk."
+ },
+ {
+  "request_type": "Work w/out Permit",
+  "department": "ISD",
+  "queue": "ISD_Building (INTERNAL)",
+  "description": "Report construction or work being done without the necessary permits. This request is handled by Inspectional Services.",
+  "resident_phrases": [
+   "I think someone is doing work without a permit.",
+   "There\u2019s construction happening here, but no permits posted.",
+   "Can you check if that work is permitted?",
+   "I saw some work going on that looks suspicious."
+  ],
+  "card": "Request type: Work w/out Permit\nCategory: Building\nDepartment: Inspectional Services\nExample case titles: Work w/out Permit\nDescription: Report construction or work being done without the necessary permits. This request is handled by Inspectional Services.\nResidents say: I think someone is doing work without a permit. / There\u2019s construction happening here, but no permits posted. / Can you check if that work is permitted? / I saw some work going on that looks suspicious."
+ },
+ {
+  "request_type": "Contractors Complaint",
+  "department": "ISD",
+  "queue": "ISD_Building (INTERNAL)",
+  "description": "File a complaint regarding a contractor's performance or conduct. This is an internal request for Inspectional Services.",
+  "resident_phrases": [
+   "The contractor didn\u2019t finish the job properly.",
+   "I have a complaint about the contractor's work.",
+   "Can you help with a contractor issue I\u2019m facing?",
+   "There\u2019s a problem with the contractor on my project."
+  ],
+  "card": "Request type: Contractors Complaint\nCategory: Building\nDepartment: Inspectional Services\nExample case titles: Contractors Complaint\nDescription: File a complaint regarding a contractor's performance or conduct. This is an internal request for Inspectional Services.\nResidents say: The contractor didn\u2019t finish the job properly. / I have a complaint about the contractor's work. / Can you help with a contractor issue I\u2019m facing? / There\u2019s a problem with the contractor on my project."
+ },
+ {
+  "request_type": "PWD Graffiti",
+  "department": "PWDx",
+  "queue": "PWDx_Graffiti",
+  "description": "Report graffiti that needs to be cleaned up. This helps maintain the appearance of our neighborhoods.",
+  "resident_phrases": [
+   "There\u2019s graffiti on the wall by the park.",
+   "Can you remove the graffiti on Main St?",
+   "I saw some graffiti that needs to be cleaned up.",
+   "There\u2019s a tag on the building that should be addressed."
+  ],
+  "card": "Request type: PWD Graffiti\nCategory: Highway Maintenance\nDepartment: Public Works\nExample case titles: PWD Graffiti | BLACK PAINT | POWER WASH\nDescription: Report graffiti that needs to be cleaned up. This helps maintain the appearance of our neighborhoods.\nResidents say: There\u2019s graffiti on the wall by the park. / Can you remove the graffiti on Main St? / I saw some graffiti that needs to be cleaned up. / There\u2019s a tag on the building that should be addressed."
+ },
+ {
+  "request_type": "Request for Snow Plowing",
+  "department": "PWDx",
+  "queue": "PWDx_District 07: South Dorchester",
+  "description": "Request snow plowing services for your street or area after a snowfall. This helps keep our roads safe and accessible.",
+  "resident_phrases": [
+   "My street needs to be plowed, it\u2019s really snowy!",
+   "Can you send someone to plow my road?",
+   "The snow is piling up, we need plowing here.",
+   "Please request snow plowing for our neighborhood."
+  ],
+  "card": "Request type: Request for Snow Plowing\nCategory: Street Cleaning\nDepartment: Public Works\nExample case titles: Request for Snow Plowing\nDescription: Request snow plowing services for your street or area after a snowfall. This helps keep our roads safe and accessible.\nResidents say: My street needs to be plowed, it\u2019s really snowy! / Can you send someone to plow my road? / The snow is piling up, we need plowing here. / Please request snow plowing for our neighborhood."
+ },
+ {
+  "request_type": "General Lighting Request",
+  "department": "PWDx",
+  "queue": "PWDx_Street Light_General Lighting Request",
+  "description": "Request improvements or repairs to street lighting. This helps enhance safety and visibility in our community.",
+  "resident_phrases": [
+   "The streetlight on my corner is out.",
+   "Can we get more lighting on this street?",
+   "There\u2019s a flickering light that needs fixing.",
+   "Please check the streetlights in our area, they\u2019re dim."
+  ],
+  "card": "Request type: General Lighting Request\nCategory: Street Lights\nDepartment: Public Works\nExample case titles: General Lighting Request | PRINTED : General Lighting Request -- N.M. | Printed - Break Out & Spin Post\nDescription: Request improvements or repairs to street lighting. This helps enhance safety and visibility in our community.\nResidents say: The streetlight on my corner is out. / Can we get more lighting on this street? / There\u2019s a flickering light that needs fixing. / Please check the streetlights in our area, they\u2019re dim."
+ },
+ {
+  "request_type": "Heat - Excessive  Insufficient",
+  "department": "ISD",
+  "queue": "ISD_Housing (INTERNAL)",
+  "description": "This request type is for reporting issues related to excessive or insufficient heating in residential buildings. It is handled by Inspectional Services and is intended for internal use only.",
+  "resident_phrases": [
+   "My apartment is freezing, can someone check the heat?",
+   "It's way too hot in here, help!",
+   "The heat isn't working at all, it's freezing!",
+   "Can someone come look at the heating issue in my building?"
+  ],
+  "card": "Request type: Heat - Excessive  Insufficient\nCategory: Housing\nDepartment: Inspectional Services\nExample case titles: Heat - Excessive Insufficient | DISP Heat - Excessive Insufficient | DISPHeat - Excessive Insufficient\nDescription: This request type is for reporting issues related to excessive or insufficient heating in residential buildings. It is handled by Inspectional Services and is intended for internal use only.\nResidents say: My apartment is freezing, can someone check the heat? / It's way too hot in here, help! / The heat isn't working at all, it's freezing! / Can someone come look at the heating issue in my building?"
+ },
+ {
+  "request_type": "Tree Emergencies",
+  "department": "PARK",
+  "queue": "PARK_Tree Emergencies",
+  "description": "This request type is for urgent issues related to trees, such as fallen branches or hazardous conditions. It is managed by the Parks & Recreation department.",
+  "resident_phrases": [
+   "There's a huge branch down in the street, can you send someone?",
+   "A tree fell in my yard, it's blocking the driveway!",
+   "I think a tree is about to fall, it's leaning dangerously!",
+   "Can you check on that tree that looks like it's dying?"
+  ],
+  "card": "Request type: Tree Emergencies\nCategory: Trees\nDepartment: Parks & Recreation\nExample case titles: Tree Emergencies\nDescription: This request type is for urgent issues related to trees, such as fallen branches or hazardous conditions. It is managed by the Parks & Recreation department.\nResidents say: There's a huge branch down in the street, can you send someone? / A tree fell in my yard, it's blocking the driveway! / I think a tree is about to fall, it's leaning dangerously! / Can you check on that tree that looks like it's dying?"
+ },
+ {
+  "request_type": "Loud Parties/Music/People",
+  "department": "INFO",
+  "queue": "INFO01_GenericeFormforOtherServiceRequestTypes",
+  "description": "This request type is for reporting noise disturbances from loud parties, music, or gatherings. It is processed through the 311 general information system.",
+  "resident_phrases": [
+   "There's a party next door and it's way too loud!",
+   "Can you do something about the music blaring from across the street?",
+   "I can't sleep because of the noise from the neighbors!",
+   "There's a lot of shouting outside, it's really disruptive."
+  ],
+  "card": "Request type: Loud Parties/Music/People\nCategory: Noise Disturbance\nDepartment: 311 general information / referral form\nExample case titles: Loud Parties/Music/People\nDescription: This request type is for reporting noise disturbances from loud parties, music, or gatherings. It is processed through the 311 general information system.\nResidents say: There's a party next door and it's way too loud! / Can you do something about the music blaring from across the street? / I can't sleep because of the noise from the neighbors! / There's a lot of shouting outside, it's really disruptive."
+ },
+ {
+  "request_type": "Requests for Traffic Signal Studies or Reviews",
+  "department": "BTDT",
+  "queue": "BTDT_Engineering_Request for Traffic Signal Study or Review",
+  "description": "This request type is for asking for studies or reviews of traffic signals in specific areas. It is handled by the Transportation department.",
+  "resident_phrases": [
+   "Can we get a traffic light at the intersection of Main and 1st?",
+   "That crosswalk needs a signal, it's dangerous!",
+   "Is there a way to review the timing of the lights on Elm Street?",
+   "I think we need a stop sign here, it's too busy!"
+  ],
+  "card": "Request type: Requests for Traffic Signal Studies or Reviews\nCategory: Traffic Management & Engineering\nDepartment: Transportation (parking & traffic)\nExample case titles: Requests for Traffic Signal Studies or Reviews\nDescription: This request type is for asking for studies or reviews of traffic signals in specific areas. It is handled by the Transportation department.\nResidents say: Can we get a traffic light at the intersection of Main and 1st? / That crosswalk needs a signal, it's dangerous! / Is there a way to review the timing of the lights on Elm Street? / I think we need a stop sign here, it's too busy!"
+ },
+ {
+  "request_type": "Maintenance Complaint - Residential",
+  "department": "ISD",
+  "queue": "ISD_Housing (INTERNAL)",
+  "description": "This request type is for reporting maintenance issues in residential buildings, such as plumbing or electrical problems. It is intended for internal use by Inspectional Services.",
+  "resident_phrases": [
+   "The sink is leaking, can someone fix it?",
+   "There's a problem with the heating in my apartment.",
+   "I need help with a broken window in my unit.",
+   "The lights keep flickering, it's really annoying!"
+  ],
+  "card": "Request type: Maintenance Complaint - Residential\nCategory: Housing\nDepartment: Inspectional Services\nExample case titles: Maintenance Complaint - Residential | DISP Maintenance Complaint - Residential | SCH 9/19 Maintenance Complaint - Residential\nDescription: This request type is for reporting maintenance issues in residential buildings, such as plumbing or electrical problems. It is intended for internal use by Inspectional Services.\nResidents say: The sink is leaking, can someone fix it? / There's a problem with the heating in my apartment. / I need help with a broken window in my unit. / The lights keep flickering, it's really annoying!"
+ },
+ {
+  "request_type": "Transportation General Request",
+  "department": "BTDT",
+  "queue": "BTDT_Administration",
+  "description": "This request type is for general inquiries or requests related to transportation services. It is managed by the Transportation department.",
+  "resident_phrases": [
+   "Can you tell me about the bus schedule?",
+   "I have a question about parking permits.",
+   "What's the process for getting a bike lane installed?",
+   "How do I report a pothole?"
+  ],
+  "card": "Request type: Transportation General Request\nCategory: Administrative & General Requests\nDepartment: Transportation (parking & traffic)\nExample case titles: Transportation General Request\nDescription: This request type is for general inquiries or requests related to transportation services. It is managed by the Transportation department.\nResidents say: Can you tell me about the bus schedule? / I have a question about parking permits. / What's the process for getting a bike lane installed? / How do I report a pothole?"
+ },
+ {
+  "request_type": "Working Beyond Hours",
+  "department": "ISD",
+  "queue": "ISD_Building (INTERNAL)",
+  "description": "This request type is for reporting construction or work being done outside of permitted hours. It is for internal use by Inspectional Services.",
+  "resident_phrases": [
+   "There's construction happening at night, it's so loud!",
+   "Why is there work going on at 2 AM?",
+   "Can someone check if they're allowed to work this late?",
+   "I can't believe they're still working at this hour!"
+  ],
+  "card": "Request type: Working Beyond Hours\nCategory: Building\nDepartment: Inspectional Services\nExample case titles: Working Beyond Hours\nDescription: This request type is for reporting construction or work being done outside of permitted hours. It is for internal use by Inspectional Services.\nResidents say: There's construction happening at night, it's so loud! / Why is there work going on at 2 AM? / Can someone check if they're allowed to work this late? / I can't believe they're still working at this hour!"
+ },
+ {
+  "request_type": "Public Works General Request",
+  "department": "PWDx",
+  "queue": "PWDx_Missed Trash\\Recycling\\Yard Waste\\Bulk Item",
+  "description": "This request type is for general requests related to public works, such as missed trash pickups or other maintenance issues. It is managed by the Public Works department.",
+  "resident_phrases": [
+   "My trash wasn't picked up this week, can you help?",
+   "There's a dead animal on the street, please send someone!",
+   "The park needs some cleaning up, it's a mess!",
+   "Can you send someone to fix the potholes on my street?"
+  ],
+  "card": "Request type: Public Works General Request\nCategory: Administrative & General Requests\nDepartment: Public Works\nExample case titles: Public Works General Request | Pick up Dead Animal | WEEDS\nDescription: This request type is for general requests related to public works, such as missed trash pickups or other maintenance issues. It is managed by the Public Works department.\nResidents say: My trash wasn't picked up this week, can you help? / There's a dead animal on the street, please send someone! / The park needs some cleaning up, it's a mess! / Can you send someone to fix the potholes on my street?"
+ },
+ {
+  "request_type": "Catchbasin",
+  "department": "BWSC",
+  "queue": "BWSC_All Cases",
+  "description": "This request type is for reporting issues with catchbasins, such as blockages or maintenance needs. It is handled by the Boston Water & Sewer Commission.",
+  "resident_phrases": [
+   "The catchbasin is clogged and causing flooding!",
+   "Can you check the catchbasin on my street?",
+   "There's a lot of debris in the catchbasin, it needs cleaning.",
+   "The catchbasin is overflowing, it's a mess!"
+  ],
+  "card": "Request type: Catchbasin\nCategory: Catchbasin\nDepartment: Boston Water & Sewer Commission\nExample case titles: Catchbasin\nDescription: This request type is for reporting issues with catchbasins, such as blockages or maintenance needs. It is handled by the Boston Water & Sewer Commission.\nResidents say: The catchbasin is clogged and causing flooding! / Can you check the catchbasin on my street? / There's a lot of debris in the catchbasin, it needs cleaning. / The catchbasin is overflowing, it's a mess!"
+ },
+ {
+  "request_type": "Unsanitary Conditions - Establishment",
+  "department": "ISD",
+  "queue": "ISD_Health (INTERNAL)",
+  "description": "This request type is for reporting unsanitary conditions in establishments, such as restaurants or stores. It is intended for internal use by Inspectional Services.",
+  "resident_phrases": [
+   "The restaurant I visited was really dirty, can you check it out?",
+   "I saw some unsanitary conditions at the store, it was gross!",
+   "There are health concerns at that cafe, can someone investigate?",
+   "The food truck looked really unclean, please look into it."
+  ],
+  "card": "Request type: Unsanitary Conditions - Establishment\nCategory: Health\nDepartment: Inspectional Services\nExample case titles: Unsanitary Conditions - Establishment | SCH3/20Unsanitary Conditions - Establishment | SCH 11/15 Unsanitary Conditions - Establishment\nDescription: This request type is for reporting unsanitary conditions in establishments, such as restaurants or stores. It is intended for internal use by Inspectional Services.\nResidents say: The restaurant I visited was really dirty, can you check it out? / I saw some unsanitary conditions at the store, it was gross! / There are health concerns at that cafe, can someone investigate? / The food truck looked really unclean, please look into it."
+ },
+ {
+  "request_type": "Building Inspection Request",
+  "department": "ISD",
+  "queue": "ISD_Building (INTERNAL)",
+  "description": "This request type is for residents to ask for a building inspection by the Inspectional Services Department. It is used internally by city staff to manage inspection requests.",
+  "resident_phrases": [
+   "Can someone check my building for safety?",
+   "I need an inspection for my property, please.",
+   "Requesting a building inspection at my address.",
+   "How do I get a building inspection scheduled?"
+  ],
+  "card": "Request type: Building Inspection Request\nCategory: Building\nDepartment: Inspectional Services\nExample case titles: Building Inspection Request | SCH1/31Building Inspection Request | SCH2/20Building Inspection Request\nDescription: This request type is for residents to ask for a building inspection by the Inspectional Services Department. It is used internally by city staff to manage inspection requests.\nResidents say: Can someone check my building for safety? / I need an inspection for my property, please. / Requesting a building inspection at my address. / How do I get a building inspection scheduled?"
+ },
+ {
+  "request_type": "Electrical",
+  "department": "ISD",
+  "queue": "ISD_Electrical",
+  "description": "This request type is for reporting electrical issues, such as power outages or electrical malfunctions, to the Inspectional Services Department.",
+  "resident_phrases": [
+   "There's no power in my apartment.",
+   "I think there's an electrical problem here.",
+   "Can someone come check my electricity?",
+   "My lights keep flickering, help!"
+  ],
+  "card": "Request type: Electrical\nCategory: Building\nDepartment: Inspectional Services\nExample case titles: Electrical | SCH4/2Electrical | No power/electricity\nDescription: This request type is for reporting electrical issues, such as power outages or electrical malfunctions, to the Inspectional Services Department.\nResidents say: There's no power in my apartment. / I think there's an electrical problem here. / Can someone come check my electricity? / My lights keep flickering, help!"
+ },
+ {
+  "request_type": "Unsafe Dangerous Conditions",
+  "department": "ISD",
+  "queue": "ISD_Building (INTERNAL)",
+  "description": "This request type is for reporting unsafe or dangerous conditions in buildings to the Inspectional Services Department. It is used internally by city staff for tracking these issues.",
+  "resident_phrases": [
+   "There's a dangerous situation in my building.",
+   "I feel unsafe in my apartment, can someone help?",
+   "Reporting unsafe conditions at my place.",
+   "Need urgent help with a dangerous issue here."
+  ],
+  "card": "Request type: Unsafe Dangerous Conditions\nCategory: Building\nDepartment: Inspectional Services\nExample case titles: Unsafe/Dangerous Conditions | SCH 5/28 Unsafe/Dangerous Conditions | DISP6/6Unsafe/Dangerous Conditions\nDescription: This request type is for reporting unsafe or dangerous conditions in buildings to the Inspectional Services Department. It is used internally by city staff for tracking these issues.\nResidents say: There's a dangerous situation in my building. / I feel unsafe in my apartment, can someone help? / Reporting unsafe conditions at my place. / Need urgent help with a dangerous issue here."
+ },
+ {
+  "request_type": "Roadway Repair",
+  "department": "PWDx",
+  "queue": "PWDx_Roadway Repair",
+  "description": "This request type is for residents to report issues with roadways that need repair, managed by the Public Works Department.",
+  "resident_phrases": [
+   "The road is full of potholes, can you fix it?",
+   "There's a big crack in the street near my house.",
+   "I saw a broken road sign that needs attention.",
+   "Can you repair the road by my neighborhood?"
+  ],
+  "card": "Request type: Roadway Repair\nCategory: Highway Maintenance\nDepartment: Public Works\nExample case titles: Roadway Repair | TESTING\nDescription: This request type is for residents to report issues with roadways that need repair, managed by the Public Works Department.\nResidents say: The road is full of potholes, can you fix it? / There's a big crack in the street near my house. / I saw a broken road sign that needs attention. / Can you repair the road by my neighborhood?"
+ },
+ {
+  "request_type": "General Comments For a Program or Policy",
+  "department": "BTDT",
+  "queue": "BTDT_General Comments",
+  "description": "This request type is for residents to provide comments, complaints, or compliments regarding transportation programs or policies. It is used internally by the Transportation Department.",
+  "resident_phrases": [
+   "I have some feedback about the parking policy.",
+   "Can I share a compliment about the new bike lanes?",
+   "I want to complain about the traffic lights.",
+   "Here's my suggestion for improving public transport."
+  ],
+  "card": "Request type: General Comments For a Program or Policy\nCategory: Employee & General Comments\nDepartment: Transportation (parking & traffic)\nExample case titles: BTDT: Complaint | BTDT: Comment | BTDT: Compliment\nDescription: This request type is for residents to provide comments, complaints, or compliments regarding transportation programs or policies. It is used internally by the Transportation Department.\nResidents say: I have some feedback about the parking policy. / Can I share a compliment about the new bike lanes? / I want to complain about the traffic lights. / Here's my suggestion for improving public transport."
+ },
+ {
+  "request_type": "Street Light Knock Downs",
+  "department": "PWDx",
+  "queue": "PWDx_Street Light Knock Downs",
+  "description": "This request type is for reporting knocked down street lights to the Public Works Department.",
+  "resident_phrases": [
+   "A street light got knocked down on my street.",
+   "There's a broken street light that needs fixing.",
+   "Can you replace the street light that fell?",
+   "I saw a street light down, please check it out."
+  ],
+  "card": "Request type: Street Light Knock Downs\nCategory: Street Lights\nDepartment: Public Works\nExample case titles: Street Light Knock Downs | Street Light Knock Down | PRINTED : Street light Knockdown -- N.M\nDescription: This request type is for reporting knocked down street lights to the Public Works Department.\nResidents say: A street light got knocked down on my street. / There's a broken street light that needs fixing. / Can you replace the street light that fell? / I saw a street light down, please check it out."
+ },
+ {
+  "request_type": "BWSC General Request",
+  "department": "BWSC",
+  "queue": "BWSC_All Cases",
+  "description": "This request type is for general inquiries or requests related to water and sewer services, managed by the Boston Water & Sewer Commission.",
+  "resident_phrases": [
+   "I have a question about my water bill.",
+   "Can you help me with a sewer issue?",
+   "I need information about water services.",
+   "What's the process for reporting a water leak?"
+  ],
+  "card": "Request type: BWSC General Request\nCategory: Administrative & General Requests\nDepartment: Boston Water & Sewer Commission\nExample case titles: General Request\nDescription: This request type is for general inquiries or requests related to water and sewer services, managed by the Boston Water & Sewer Commission.\nResidents say: I have a question about my water bill. / Can you help me with a sewer issue? / I need information about water services. / What's the process for reporting a water leak?"
+ },
+ {
+  "request_type": "Mice Infestation - Residential",
+  "department": "ISD",
+  "queue": "ISD_Housing (INTERNAL)",
+  "description": "This request type is for reporting residential mice infestations to the Inspectional Services Department. It is used internally by city staff for tracking these issues.",
+  "resident_phrases": [
+   "I've got a mice problem in my apartment.",
+   "Can someone help with a mouse infestation?",
+   "There are mice in my home, what should I do?",
+   "Need assistance with a rodent issue, please!"
+  ],
+  "card": "Request type: Mice Infestation - Residential\nCategory: Housing\nDepartment: Inspectional Services\nExample case titles: Mice Infestation - Residential | SCH 8/20 Mice Infestation - Residential | SCH1/17Mice Infestation - Residential\nDescription: This request type is for reporting residential mice infestations to the Inspectional Services Department. It is used internally by city staff for tracking these issues.\nResidents say: I've got a mice problem in my apartment. / Can someone help with a mouse infestation? / There are mice in my home, what should I do? / Need assistance with a rodent issue, please!"
+ },
+ {
+  "request_type": "Chronic Dampness/Mold",
+  "department": "ISD",
+  "queue": "ISD_Housing (INTERNAL)",
+  "description": "This request type is for reporting chronic dampness or mold issues in residential properties to the Inspectional Services Department. It is used internally by city staff for tracking these issues.",
+  "resident_phrases": [
+   "There's mold in my bathroom, can you help?",
+   "I have dampness issues in my home.",
+   "Need to report chronic mold in my apartment.",
+   "Can someone check for dampness in my unit?"
+  ],
+  "card": "Request type: Chronic Dampness/Mold\nCategory: Housing\nDepartment: Inspectional Services\nExample case titles: Chronic Dampness/Mold | SCH 9/6 Chronic Dampness/Mold | SCH 10/28 Chronic Dampness/Mold\nDescription: This request type is for reporting chronic dampness or mold issues in residential properties to the Inspectional Services Department. It is used internally by city staff for tracking these issues.\nResidents say: There's mold in my bathroom, can you help? / I have dampness issues in my home. / Need to report chronic mold in my apartment. / Can someone check for dampness in my unit?"
+ },
+ {
+  "request_type": "Missing Sign",
+  "department": "BTDT",
+  "queue": "BTDT_Sign Shop_Sign Installation",
+  "description": "This request type is for reporting missing signs to the Transportation Department for replacement or installation.",
+  "resident_phrases": [
+   "There's a missing stop sign on my street.",
+   "Can you replace the missing street sign?",
+   "I noticed a sign is gone, please fix it.",
+   "Need a new sign put up at this intersection."
+  ],
+  "card": "Request type: Missing Sign\nCategory: Signs & Signals\nDepartment: Transportation (parking & traffic)\nExample case titles: Missing Sign\nDescription: This request type is for reporting missing signs to the Transportation Department for replacement or installation.\nResidents say: There's a missing stop sign on my street. / Can you replace the missing street sign? / I noticed a sign is gone, please fix it. / Need a new sign put up at this intersection."
+ },
+ {
+  "request_type": "Short Term Rental",
+  "department": "ISD",
+  "queue": "ISD_Housing_ShortTermRental",
+  "description": "Report issues or concerns related to short term rentals in your neighborhood. This includes complaints about noise, safety, or property management.",
+  "resident_phrases": [
+   "There's a short term rental next door that's really loud.",
+   "Can someone check on that Airbnb down the street?",
+   "I think the short term rental is causing problems in the area.",
+   "There's a lot of traffic from that rental house nearby."
+  ],
+  "card": "Request type: Short Term Rental\nCategory: Housing\nDepartment: Inspectional Services\nExample case titles: Short Term Rental | Housing | SCH7/9Short Term Rental\nDescription: Report issues or concerns related to short term rentals in your neighborhood. This includes complaints about noise, safety, or property management.\nResidents say: There's a short term rental next door that's really loud. / Can someone check on that Airbnb down the street? / I think the short term rental is causing problems in the area. / There's a lot of traffic from that rental house nearby."
+ },
+ {
+  "request_type": "Fire Hydrant",
+  "department": "BWSC",
+  "queue": "BWSC_All Cases",
+  "description": "Notify the Boston Water & Sewer Commission about fire hydrants that are damaged, leaking, or obstructed. This is crucial for public safety.",
+  "resident_phrases": [
+   "The fire hydrant on my street is leaking water.",
+   "There's a fire hydrant that's blocked by a car.",
+   "Can you fix the broken fire hydrant on Main St?",
+   "I noticed a fire hydrant that looks damaged."
+  ],
+  "card": "Request type: Fire Hydrant\nCategory: Fire Hydrant\nDepartment: Boston Water & Sewer Commission\nExample case titles: Fire Hydrant\nDescription: Notify the Boston Water & Sewer Commission about fire hydrants that are damaged, leaking, or obstructed. This is crucial for public safety.\nResidents say: The fire hydrant on my street is leaking water. / There's a fire hydrant that's blocked by a car. / Can you fix the broken fire hydrant on Main St? / I noticed a fire hydrant that looks damaged."
+ },
+ {
+  "request_type": "Major System Failure",
+  "department": "PWDx",
+  "queue": "PWDx_Major System Failure",
+  "description": "Report significant failures in public infrastructure, such as street lights or gas leaks. This is important for maintaining safety and functionality in the city.",
+  "resident_phrases": [
+   "The street lights are out on my block.",
+   "There's a gas leak near my house, please send someone!",
+   "I think there's a major issue with the street lights.",
+   "Can you check the lights on Elm Street? They're all off."
+  ],
+  "card": "Request type: Major System Failure\nCategory: Street Lights\nDepartment: Public Works\nExample case titles: Major System Failure | Major System Failure printed | Major System Failure /Gas Leak\nDescription: Report significant failures in public infrastructure, such as street lights or gas leaks. This is important for maintaining safety and functionality in the city.\nResidents say: The street lights are out on my block. / There's a gas leak near my house, please send someone! / I think there's a major issue with the street lights. / Can you check the lights on Elm Street? They're all off."
+ },
+ {
+  "request_type": "Protection of Adjoining Property",
+  "department": "ISD",
+  "queue": "ISD_Building (INTERNAL)",
+  "description": "This request type is for internal use by city staff to address concerns about protecting neighboring properties during construction or other activities.",
+  "resident_phrases": [
+   "I\u2019m worried about the construction next door damaging my property.",
+   "Can someone ensure my neighbor's work won't affect my house?",
+   "Is there a way to protect my property during the renovations?",
+   "I need help with a construction issue affecting my home."
+  ],
+  "card": "Request type: Protection of Adjoining Property\nCategory: Building\nDepartment: Inspectional Services\nExample case titles: Protection of Adjoining Property\nDescription: This request type is for internal use by city staff to address concerns about protecting neighboring properties during construction or other activities.\nResidents say: I\u2019m worried about the construction next door damaging my property. / Can someone ensure my neighbor's work won't affect my house? / Is there a way to protect my property during the renovations? / I need help with a construction issue affecting my home."
+ },
+ {
+  "request_type": "Sidewalk Cover / Manhole",
+  "department": "BWSC",
+  "queue": "BWSC_All Cases",
+  "description": "Report issues with sidewalk covers or manholes that are damaged or pose a safety hazard. This helps keep our sidewalks safe for everyone.",
+  "resident_phrases": [
+   "There's a manhole cover that's loose on my street.",
+   "The sidewalk cover is broken and needs fixing.",
+   "Can you check the manhole on 5th Ave? It's dangerous.",
+   "I tripped over a loose sidewalk cover, please fix it."
+  ],
+  "card": "Request type: Sidewalk Cover / Manhole\nCategory: Sidewalk Cover / Manhole\nDepartment: Boston Water & Sewer Commission\nExample case titles: Sidewalk Cover / Manhole\nDescription: Report issues with sidewalk covers or manholes that are damaged or pose a safety hazard. This helps keep our sidewalks safe for everyone.\nResidents say: There's a manhole cover that's loose on my street. / The sidewalk cover is broken and needs fixing. / Can you check the manhole on 5th Ave? It's dangerous. / I tripped over a loose sidewalk cover, please fix it."
+ },
+ {
+  "request_type": "Food Alert - Confirmed",
+  "department": "ISD",
+  "queue": "ISD_Health (INTERNAL)",
+  "description": "This request type is for internal use by city staff to address confirmed food safety issues. Residents should report any concerns about food safety directly.",
+  "resident_phrases": [
+   "I saw some unsanitary conditions at a restaurant nearby.",
+   "There's a food safety issue at the cafe on the corner.",
+   "Can someone check on the food truck? It looks dirty.",
+   "I think there's a problem with the food at that diner."
+  ],
+  "card": "Request type: Food Alert - Confirmed\nCategory: Health\nDepartment: Inspectional Services\nExample case titles: Food Alert - Confirmed | Unsanitary Conditions-Employees\nDescription: This request type is for internal use by city staff to address confirmed food safety issues. Residents should report any concerns about food safety directly.\nResidents say: I saw some unsanitary conditions at a restaurant nearby. / There's a food safety issue at the cafe on the corner. / Can someone check on the food truck? It looks dirty. / I think there's a problem with the food at that diner."
+ },
+ {
+  "request_type": "Park Improvement Requests",
+  "department": "PARK",
+  "queue": "PARK_Park Improvement Requests",
+  "description": "Submit suggestions or requests for improvements in parks, including maintenance, safety, or new features. Help make our parks better for everyone!",
+  "resident_phrases": [
+   "Can we get more benches in the park?",
+   "The playground needs some repairs, it's falling apart.",
+   "I\u2019d love to see more flowers planted in the park.",
+   "Can we add a dog park to the area?"
+  ],
+  "card": "Request type: Park Improvement Requests\nCategory: Park Maintenance & Safety\nDepartment: Parks & Recreation\nExample case titles: Park Improvement Requests | Park Improvement: Boston Common - BPRD | Park Improvement: Ringer Playground - BPRD\nDescription: Submit suggestions or requests for improvements in parks, including maintenance, safety, or new features. Help make our parks better for everyone!\nResidents say: Can we get more benches in the park? / The playground needs some repairs, it's falling apart. / I\u2019d love to see more flowers planted in the park. / Can we add a dog park to the area?"
+ },
+ {
+  "request_type": "Unsanitary Conditions - Food",
+  "department": "ISD",
+  "queue": "ISD_Health (INTERNAL)",
+  "description": "This request type is for internal use by city staff to address unsanitary conditions related to food establishments. Residents should report any concerns directly.",
+  "resident_phrases": [
+   "The food truck by my office looks really dirty.",
+   "I saw some unsanitary practices at that restaurant.",
+   "Can someone check the kitchen at the diner?",
+   "There's a problem with cleanliness at the cafe."
+  ],
+  "card": "Request type: Unsanitary Conditions - Food\nCategory: Health\nDepartment: Inspectional Services\nExample case titles: Unsanitary Conditions - Food\nDescription: This request type is for internal use by city staff to address unsanitary conditions related to food establishments. Residents should report any concerns directly.\nResidents say: The food truck by my office looks really dirty. / I saw some unsanitary practices at that restaurant. / Can someone check the kitchen at the diner? / There's a problem with cleanliness at the cafe."
+ },
+ {
+  "request_type": "Illegal Vending",
+  "department": "PWDx",
+  "queue": "PWDx_Code Enforcement",
+  "description": "Report instances of illegal vending in public spaces. This helps maintain order and compliance with city regulations.",
+  "resident_phrases": [
+   "There's someone selling food on the sidewalk without a permit.",
+   "I saw a vendor on the street that doesn't seem legit.",
+   "Can you check on the illegal vending near the park?",
+   "There's a guy selling stuff on the corner, looks sketchy."
+  ],
+  "card": "Request type: Illegal Vending\nCategory: Code Enforcement\nDepartment: Public Works\nExample case titles: Illegal Vending\nDescription: Report instances of illegal vending in public spaces. This helps maintain order and compliance with city regulations.\nResidents say: There's someone selling food on the sidewalk without a permit. / I saw a vendor on the street that doesn't seem legit. / Can you check on the illegal vending near the park? / There's a guy selling stuff on the corner, looks sketchy."
+ },
+ {
+  "request_type": "Parks Lighting/Electrical Issues",
+  "department": "PWDx",
+  "queue": "PWDx_Street Light Outages",
+  "description": "Report issues with lighting or electrical problems in parks. This is important for safety and enjoyment of public spaces.",
+  "resident_phrases": [
+   "The lights in the park are out, it's really dark.",
+   "Can you fix the broken lights at the playground?",
+   "There's an electrical issue at the park, it's unsafe.",
+   "I noticed the lights aren't working at Brophy Park."
+  ],
+  "card": "Request type: Parks Lighting/Electrical Issues\nCategory: Park Maintenance & Safety\nDepartment: Public Works\nExample case titles: Parks Lighting/Electrical Issues | Parks Lighting Issue: Brophy Park - BPRD | Parks Lighting Issue: -\nDescription: Report issues with lighting or electrical problems in parks. This is important for safety and enjoyment of public spaces.\nResidents say: The lights in the park are out, it's really dark. / Can you fix the broken lights at the playground? / There's an electrical issue at the park, it's unsafe. / I noticed the lights aren't working at Brophy Park."
+ },
+ {
+  "request_type": "Unsatisfactory Utilities - Electrical  Plumbing",
+  "department": "ISD",
+  "queue": "ISD_Housing (INTERNAL)",
+  "description": "This request type is for reporting issues related to unsatisfactory electrical or plumbing utilities in residential properties. It is used internally by Inspectional Services to address concerns raised by residents.",
+  "resident_phrases": [
+   "My plumbing is acting up again, can someone check it out?",
+   "The lights keep flickering, it's really annoying!",
+   "I think there's a leak in my bathroom, help!",
+   "The water pressure is really low, what's going on?"
+  ],
+  "card": "Request type: Unsatisfactory Utilities - Electrical  Plumbing\nCategory: Housing\nDepartment: Inspectional Services\nExample case titles: Unsatisfactory Utilities - Electrical Plumbing | SCH6/20Unsatisfactory Utilities - Electrical Plumbing | DSP1/12Unsatisfactory Utilities - Electrical Plumbing\nDescription: This request type is for reporting issues related to unsatisfactory electrical or plumbing utilities in residential properties. It is used internally by Inspectional Services to address concerns raised by residents.\nResidents say: My plumbing is acting up again, can someone check it out? / The lights keep flickering, it's really annoying! / I think there's a leak in my bathroom, help! / The water pressure is really low, what's going on?"
+ },
+ {
+  "request_type": "Construction Debris",
+  "department": "PWDx",
+  "queue": "PWDx_Code Enforcement",
+  "description": "This request type is for reporting construction debris that may be left on public property or in neighborhoods. Public Works will investigate and take appropriate action to clean up the area.",
+  "resident_phrases": [
+   "There's a pile of construction debris on my street, can you remove it?",
+   "I saw some leftover materials from a construction site, it's a mess!",
+   "Can someone clean up the construction junk near my house?",
+   "There's debris from a building project blocking the sidewalk."
+  ],
+  "card": "Request type: Construction Debris\nCategory: Code Enforcement\nDepartment: Public Works\nExample case titles: Construction Debris\nDescription: This request type is for reporting construction debris that may be left on public property or in neighborhoods. Public Works will investigate and take appropriate action to clean up the area.\nResidents say: There's a pile of construction debris on my street, can you remove it? / I saw some leftover materials from a construction site, it's a mess! / Can someone clean up the construction junk near my house? / There's debris from a building project blocking the sidewalk."
+ },
+ {
+  "request_type": "General Comments For An Employee",
+  "department": "PWDx",
+  "queue": "PWDx_Missed Trash\\Recycling\\Yard Waste\\Bulk Item",
+  "description": "This request type is for residents to provide feedback, compliments, or complaints about Public Works employees. It helps the department improve services and recognize good work.",
+  "resident_phrases": [
+   "I just wanted to say thank you to the trash crew, they do a great job!",
+   "I had a bad experience with a worker today, can I report it?",
+   "One of your employees was super helpful, just wanted to let you know!",
+   "I think the service could be better, just some feedback."
+  ],
+  "card": "Request type: General Comments For An Employee\nCategory: Employee & General Comments\nDepartment: Public Works\nExample case titles: PublicWorks: Complaint | PublicWorks: Compliment | PublicWorks: Comment\nDescription: This request type is for residents to provide feedback, compliments, or complaints about Public Works employees. It helps the department improve services and recognize good work.\nResidents say: I just wanted to say thank you to the trash crew, they do a great job! / I had a bad experience with a worker today, can I report it? / One of your employees was super helpful, just wanted to let you know! / I think the service could be better, just some feedback."
+ },
+ {
+  "request_type": "Traffic Signal Repair",
+  "department": "BTDT",
+  "queue": "BTDT_Traffic Signal_Graffiti",
+  "description": "This request type is for reporting issues with traffic signals that may be malfunctioning or damaged. The Transportation department will address these concerns to ensure safety on the roads.",
+  "resident_phrases": [
+   "The traffic light at Main and 1st isn't working, can you fix it?",
+   "There's a signal out at the intersection, it's causing confusion!",
+   "Can someone check the traffic lights? One is blinking weirdly.",
+   "The light is stuck on red, it's been like that for a while."
+  ],
+  "card": "Request type: Traffic Signal Repair\nCategory: Signs & Signals\nDepartment: Transportation (parking & traffic)\nExample case titles: Illegal Graffiti | Traffic Signal Repair\nDescription: This request type is for reporting issues with traffic signals that may be malfunctioning or damaged. The Transportation department will address these concerns to ensure safety on the roads.\nResidents say: The traffic light at Main and 1st isn't working, can you fix it? / There's a signal out at the intersection, it's causing confusion! / Can someone check the traffic lights? One is blinking weirdly. / The light is stuck on red, it's been like that for a while."
+ },
+ {
+  "request_type": "Maintenance - Homeowner",
+  "department": "ISD",
+  "queue": "ISD_Building (INTERNAL)",
+  "description": "This request type is for homeowners to report maintenance issues related to their properties. It is used internally by Inspectional Services for tracking and addressing these concerns.",
+  "resident_phrases": [
+   "I need help with some maintenance issues at my house, who do I contact?",
+   "There's a problem with my roof, can someone come check it?",
+   "My windows are drafty, is there a way to get assistance?",
+   "I have some repairs needed, can you send someone?"
+  ],
+  "card": "Request type: Maintenance - Homeowner\nCategory: Building\nDepartment: Inspectional Services\nExample case titles: Maintenance - Homeowner | SCH 5/16 Maintenance - Homeowner | SCH 7/2 Maintenance - Homeowner\nDescription: This request type is for homeowners to report maintenance issues related to their properties. It is used internally by Inspectional Services for tracking and addressing these concerns.\nResidents say: I need help with some maintenance issues at my house, who do I contact? / There's a problem with my roof, can someone come check it? / My windows are drafty, is there a way to get assistance? / I have some repairs needed, can you send someone?"
+ },
+ {
+  "request_type": "Utility Casting Repair",
+  "department": "BWSC",
+  "queue": "BWSC_Pothole",
+  "description": "This request type is for reporting issues with utility castings, such as manholes or other utility covers that may be damaged or improperly placed. The Boston Water & Sewer Commission will handle these repairs.",
+  "resident_phrases": [
+   "There's a loose manhole cover on my street, can you fix it?",
+   "I think the utility casting is broken, it's a hazard!",
+   "Can someone check the manhole cover? It's making a weird noise.",
+   "The utility cover is uneven, it's causing a bump in the road."
+  ],
+  "card": "Request type: Utility Casting Repair\nCategory: Highway Maintenance\nDepartment: Boston Water & Sewer Commission\nExample case titles: Utility Casting Repair\nDescription: This request type is for reporting issues with utility castings, such as manholes or other utility covers that may be damaged or improperly placed. The Boston Water & Sewer Commission will handle these repairs.\nResidents say: There's a loose manhole cover on my street, can you fix it? / I think the utility casting is broken, it's a hazard! / Can someone check the manhole cover? It's making a weird noise. / The utility cover is uneven, it's causing a bump in the road."
+ },
+ {
+  "request_type": "General Traffic Engineering Request",
+  "department": "BTDT",
+  "queue": "BTDT_Engineering_New Sign and Pavement Marking Requests",
+  "description": "This request type is for residents to suggest new signs or pavement markings to improve traffic management. The Transportation department will review these requests for feasibility.",
+  "resident_phrases": [
+   "Can we get a stop sign at the corner of 5th and Elm?",
+   "I think we need more bike lanes in the area, can you look into it?",
+   "There's a need for better signage near the park, it's confusing!",
+   "Can you consider adding a crosswalk here? It's really busy."
+  ],
+  "card": "Request type: General Traffic Engineering Request\nCategory: Traffic Management & Engineering\nDepartment: Transportation (parking & traffic)\nExample case titles: General Traffic Engineering Request\nDescription: This request type is for residents to suggest new signs or pavement markings to improve traffic management. The Transportation department will review these requests for feasibility.\nResidents say: Can we get a stop sign at the corner of 5th and Elm? / I think we need more bike lanes in the area, can you look into it? / There's a need for better signage near the park, it's confusing! / Can you consider adding a crosswalk here? It's really busy."
+ },
+ {
+  "request_type": "Space Savers",
+  "department": "PWDx",
+  "queue": "PWDx_District 03: North Dorchester",
+  "description": "This request type is for reporting the use of space savers in parking areas, which are often used to reserve parking spots during winter months. Public Works will investigate these reports.",
+  "resident_phrases": [
+   "I saw someone using a space saver on my street, is that allowed?",
+   "Can you check on the space savers? They're taking up too much space!",
+   "There's a space saver blocking my driveway, can you do something?",
+   "I think it's unfair that people are saving spots with cones."
+  ],
+  "card": "Request type: Space Savers\nCategory: Sanitation\nDepartment: Public Works\nExample case titles: Space Savers\nDescription: This request type is for reporting the use of space savers in parking areas, which are often used to reserve parking spots during winter months. Public Works will investigate these reports.\nResidents say: I saw someone using a space saver on my street, is that allowed? / Can you check on the space savers? They're taking up too much space! / There's a space saver blocking my driveway, can you do something? / I think it's unfair that people are saving spots with cones."
+ },
+ {
+  "request_type": "Parking on Front/Back Yards (Illegal Parking)",
+  "department": "PWDx",
+  "queue": "PWDx_Code Enforcement",
+  "description": "This request type is for reporting illegal parking on front or back yards, which can damage property and create safety hazards. Public Works will address these violations.",
+  "resident_phrases": [
+   "Someone is parking on my lawn, can you send someone to check?",
+   "There's a car parked in my backyard, it's not allowed!",
+   "Can you do something about the cars on the grass? It's ruining it.",
+   "I keep seeing cars parked where they shouldn't be, it's frustrating!"
+  ],
+  "card": "Request type: Parking on Front/Back Yards (Illegal Parking)\nCategory: Code Enforcement\nDepartment: Public Works\nExample case titles: Parking on Front/Back Yards (Illegal Parking)\nDescription: This request type is for reporting illegal parking on front or back yards, which can damage property and create safety hazards. Public Works will address these violations.\nResidents say: Someone is parking on my lawn, can you send someone to check? / There's a car parked in my backyard, it's not allowed! / Can you do something about the cars on the grass? It's ruining it. / I keep seeing cars parked where they shouldn't be, it's frustrating!"
+ },
+ {
+  "request_type": "Work Hours-Loud Noise Complaints",
+  "department": "PWDx",
+  "queue": "PWDx_Work Hours-Loud Noise Complaints",
+  "description": "This request type is for residents to report loud noise complaints during work hours, typically related to construction or maintenance activities. Public Works will investigate these complaints.",
+  "resident_phrases": [
+   "There's a lot of noise from construction next door, it's too loud!",
+   "Can you check on the noise from the worksite? It's disruptive!",
+   "I can't concentrate with all the banging going on, can you help?",
+   "The noise from the renovations is unbearable, what can be done?"
+  ],
+  "card": "Request type: Work Hours-Loud Noise Complaints\nCategory: Highway Maintenance\nDepartment: Public Works\nExample case titles: Work Hours-Loud Noise Complaints\nDescription: This request type is for residents to report loud noise complaints during work hours, typically related to construction or maintenance activities. Public Works will investigate these complaints.\nResidents say: There's a lot of noise from construction next door, it's too loud! / Can you check on the noise from the worksite? It's disruptive! / I can't concentrate with all the banging going on, can you help? / The noise from the renovations is unbearable, what can be done?"
+ },
+ {
+  "request_type": "Food Alert - Unconfirmed",
+  "department": "ISD",
+  "queue": "ISD_Health (INTERNAL)",
+  "description": "Report potential food safety issues or unsanitary conditions at food establishments. This request type is for internal use by Inspectional Services to investigate unconfirmed food alerts.",
+  "resident_phrases": [
+   "I think there might be something wrong with the food at that restaurant.",
+   "I saw some unsanitary conditions at a food place nearby.",
+   "Can someone check on the cleanliness of that cafe?",
+   "There\u2019s a food place that looks a bit sketchy."
+  ],
+  "card": "Request type: Food Alert - Unconfirmed\nCategory: Health\nDepartment: Inspectional Services\nExample case titles: Food Alert - Unconfirmed | Unsanitary Conditions - Food | Unsanitary Condition Food\nDescription: Report potential food safety issues or unsanitary conditions at food establishments. This request type is for internal use by Inspectional Services to investigate unconfirmed food alerts.\nResidents say: I think there might be something wrong with the food at that restaurant. / I saw some unsanitary conditions at a food place nearby. / Can someone check on the cleanliness of that cafe? / There\u2019s a food place that looks a bit sketchy."
+ },
+ {
+  "request_type": "Pavement Marking Inspection",
+  "department": "BTDT",
+  "queue": "BTDT_Sign Shop_Sign Installation",
+  "description": "Request an inspection of pavement markings, such as crosswalks or lane markings, to ensure they are visible and properly maintained.",
+  "resident_phrases": [
+   "The crosswalk lines are fading, can someone take a look?",
+   "I noticed the lane markings are hard to see on Main Street.",
+   "Can we get an inspection for the parking lines in my area?",
+   "The road markings need some attention, they\u2019re barely visible."
+  ],
+  "card": "Request type: Pavement Marking Inspection\nCategory: Operations\nDepartment: Transportation (parking & traffic)\nExample case titles: Pavement Marking Inspection\nDescription: Request an inspection of pavement markings, such as crosswalks or lane markings, to ensure they are visible and properly maintained.\nResidents say: The crosswalk lines are fading, can someone take a look? / I noticed the lane markings are hard to see on Main Street. / Can we get an inspection for the parking lines in my area? / The road markings need some attention, they\u2019re barely visible."
+ },
+ {
+  "request_type": "Parks General Request",
+  "department": "PARK",
+  "queue": "PARK_Maintenance_Region 2",
+  "description": "Submit general requests related to parks, including maintenance, equipment repairs, or other park-related issues.",
+  "resident_phrases": [
+   "The playground equipment at the park needs fixing.",
+   "Can someone clean up the trash in the park?",
+   "I\u2019d like to report some broken benches in the park.",
+   "The grass in the park is getting too long, can it be mowed?"
+  ],
+  "card": "Request type: Parks General Request\nCategory: Administrative & General Requests\nDepartment: Parks & Recreation\nExample case titles: Parks General Request | Equipment Repair: Back Bay Fens - BPRD | Ground Maintenance: Ronan Park - BPRD\nDescription: Submit general requests related to parks, including maintenance, equipment repairs, or other park-related issues.\nResidents say: The playground equipment at the park needs fixing. / Can someone clean up the trash in the park? / I\u2019d like to report some broken benches in the park. / The grass in the park is getting too long, can it be mowed?"
+ },
+ {
+  "request_type": "Illegal Occupancy",
+  "department": "ISD",
+  "queue": "ISD_Building (INTERNAL)",
+  "description": "Report suspected illegal occupancy in residential buildings. This request type is for internal use by Inspectional Services.",
+  "resident_phrases": [
+   "I think someone is living in a building that shouldn\u2019t be occupied.",
+   "There\u2019s a house that seems to have too many people living in it.",
+   "Can you check if that apartment is being rented out illegally?",
+   "I suspect there\u2019s illegal occupancy in my neighborhood."
+  ],
+  "card": "Request type: Illegal Occupancy\nCategory: Building\nDepartment: Inspectional Services\nExample case titles: Illegal Occupancy\nDescription: Report suspected illegal occupancy in residential buildings. This request type is for internal use by Inspectional Services.\nResidents say: I think someone is living in a building that shouldn\u2019t be occupied. / There\u2019s a house that seems to have too many people living in it. / Can you check if that apartment is being rented out illegally? / I suspect there\u2019s illegal occupancy in my neighborhood."
+ },
+ {
+  "request_type": "Exceeding Terms of Permit",
+  "department": "ISD",
+  "queue": "ISD_Building (INTERNAL)",
+  "description": "Report situations where a property or business is exceeding the terms of their permit. This request type is for internal use by Inspectional Services.",
+  "resident_phrases": [
+   "I think that business is operating outside of its permit limits.",
+   "Can someone check if that construction site is following its permit?",
+   "There\u2019s a place that seems to be doing more than what their permit allows.",
+   "I\u2019ve noticed some activities that might be against their permit terms."
+  ],
+  "card": "Request type: Exceeding Terms of Permit\nCategory: Building\nDepartment: Inspectional Services\nExample case titles: Exceeding Terms of Permit\nDescription: Report situations where a property or business is exceeding the terms of their permit. This request type is for internal use by Inspectional Services.\nResidents say: I think that business is operating outside of its permit limits. / Can someone check if that construction site is following its permit? / There\u2019s a place that seems to be doing more than what their permit allows. / I\u2019ve noticed some activities that might be against their permit terms."
+ },
+ {
+  "request_type": "Illegal Posting of Signs",
+  "department": "PWDx",
+  "queue": "PWDx_Code Enforcement",
+  "description": "Report illegal postings of signs or advertisements on public property. This request type is for code enforcement by Public Works.",
+  "resident_phrases": [
+   "There are a bunch of flyers stuck on the lampposts around here.",
+   "I saw some signs that shouldn\u2019t be up in the neighborhood.",
+   "Can you remove those illegal signs on the street?",
+   "There\u2019s a sign posted that looks like it\u2019s against the rules."
+  ],
+  "card": "Request type: Illegal Posting of Signs\nCategory: Code Enforcement\nDepartment: Public Works\nExample case titles: Illegal Posting of Signs\nDescription: Report illegal postings of signs or advertisements on public property. This request type is for code enforcement by Public Works.\nResidents say: There are a bunch of flyers stuck on the lampposts around here. / I saw some signs that shouldn\u2019t be up in the neighborhood. / Can you remove those illegal signs on the street? / There\u2019s a sign posted that looks like it\u2019s against the rules."
+ },
+ {
+  "request_type": "Illegal Rooming House",
+  "department": "ISD",
+  "queue": "ISD_Building (INTERNAL)",
+  "description": "Report suspected illegal rooming houses that may not comply with housing regulations. This request type is for internal use by Inspectional Services.",
+  "resident_phrases": [
+   "I think there\u2019s an illegal rooming house on my street.",
+   "Can someone check if that house is being rented out illegally?",
+   "There are too many people living in that house, it seems suspicious.",
+   "I suspect that place is operating as an illegal rooming house."
+  ],
+  "card": "Request type: Illegal Rooming House\nCategory: Building\nDepartment: Inspectional Services\nExample case titles: Illegal Rooming House | SCH2/8Illegal Rooming House | SCH2/21Illegal Rooming House\nDescription: Report suspected illegal rooming houses that may not comply with housing regulations. This request type is for internal use by Inspectional Services.\nResidents say: I think there\u2019s an illegal rooming house on my street. / Can someone check if that house is being rented out illegally? / There are too many people living in that house, it seems suspicious. / I suspect that place is operating as an illegal rooming house."
+ },
+ {
+  "request_type": "Animal Noise Disturbances",
+  "department": "INFO",
+  "queue": "INFO01_GenericeFormforOtherServiceRequestTypes",
+  "description": "Report disturbances caused by excessive noise from animals, such as barking dogs. This request type is for general information and referral.",
+  "resident_phrases": [
+   "My neighbor\u2019s dog won\u2019t stop barking all night.",
+   "There\u2019s a loud animal making noise in my area.",
+   "Can someone help with the noise from that barking dog?",
+   "I\u2019m having trouble with a noisy pet next door."
+  ],
+  "card": "Request type: Animal Noise Disturbances\nCategory: Animal Issues\nDepartment: 311 general information / referral form\nExample case titles: Animal Noise Disturbances\nDescription: Report disturbances caused by excessive noise from animals, such as barking dogs. This request type is for general information and referral.\nResidents say: My neighbor\u2019s dog won\u2019t stop barking all night. / There\u2019s a loud animal making noise in my area. / Can someone help with the noise from that barking dog? / I\u2019m having trouble with a noisy pet next door."
+ },
+ {
+  "request_type": "Illegal Auto Body Shop",
+  "department": "PWDx",
+  "queue": "PWDx_Code Enforcement",
+  "description": "Report illegal auto body shops operating without proper permits or in residential areas. This request type is for code enforcement by Public Works.",
+  "resident_phrases": [
+   "There\u2019s a car repair shop in my neighborhood that looks illegal.",
+   "I think that auto body shop is operating without a permit.",
+   "Can someone check if that garage is allowed to do repairs?",
+   "I\u2019ve seen too many cars being worked on in that residential area."
+  ],
+  "card": "Request type: Illegal Auto Body Shop\nCategory: Environmental Services\nDepartment: Public Works\nExample case titles: Illegal Auto Body Shop\nDescription: Report illegal auto body shops operating without proper permits or in residential areas. This request type is for code enforcement by Public Works.\nResidents say: There\u2019s a car repair shop in my neighborhood that looks illegal. / I think that auto body shop is operating without a permit. / Can someone check if that garage is allowed to do repairs? / I\u2019ve seen too many cars being worked on in that residential area."
+ },
+ {
+  "request_type": "Cross Metering - Sub-Metering",
+  "department": "ISD",
+  "queue": "ISD_Housing (INTERNAL)",
+  "description": "Report issues related to cross metering or sub-metering in residential buildings. This request type is for internal use by Inspectional Services.",
+  "resident_phrases": [
+   "I think there\u2019s a problem with the water meters in my building.",
+   "Can someone check if the sub-metering is being done correctly?",
+   "I suspect there\u2019s cross metering happening in my apartment.",
+   "There\u2019s an issue with how the utilities are being measured here."
+  ],
+  "card": "Request type: Cross Metering - Sub-Metering\nCategory: Housing\nDepartment: Inspectional Services\nExample case titles: Cross Metering - Sub-Metering | SCH1/19Cross Metering - Sub-Metering | SCH 3/15 Cross Metering - Sub-Metering\nDescription: Report issues related to cross metering or sub-metering in residential buildings. This request type is for internal use by Inspectional Services.\nResidents say: I think there\u2019s a problem with the water meters in my building. / Can someone check if the sub-metering is being done correctly? / I suspect there\u2019s cross metering happening in my apartment. / There\u2019s an issue with how the utilities are being measured here."
+ },
+ {
+  "request_type": "Request for Litter Basket Installation",
+  "department": "PWDx",
+  "queue": "PWDx_Request for Litter Basket Installation",
+  "description": "This request is for the installation of new litter baskets in public areas to help keep the streets clean. Residents can submit requests for locations where they feel additional litter baskets are needed.",
+  "resident_phrases": [
+   "Can we get a litter basket on Main Street?",
+   "There\u2019s a lot of trash around here, we need more bins!",
+   "I noticed there\u2019s no litter basket near the park, can we add one?",
+   "Please install a litter basket at the corner of 5th and Elm."
+  ],
+  "card": "Request type: Request for Litter Basket Installation\nCategory: Street Cleaning\nDepartment: Public Works\nExample case titles: Request for Litter Basket Installation\nDescription: This request is for the installation of new litter baskets in public areas to help keep the streets clean. Residents can submit requests for locations where they feel additional litter baskets are needed.\nResidents say: Can we get a litter basket on Main Street? / There\u2019s a lot of trash around here, we need more bins! / I noticed there\u2019s no litter basket near the park, can we add one? / Please install a litter basket at the corner of 5th and Elm."
+ },
+ {
+  "request_type": "Knockdown Replacement",
+  "department": "PWDx",
+  "queue": "PWDx_Street Light Knockdown Replacement",
+  "description": "This request is for replacing street lights that have been knocked down or damaged. Residents can report issues with street lights that need to be fixed for safety and visibility.",
+  "resident_phrases": [
+   "The street light at 3rd and Oak is down, can you fix it?",
+   "There\u2019s a knocked down street light on Maple Ave, it\u2019s really dark!",
+   "Can you replace the broken street light on my street?",
+   "I saw a street light that\u2019s been knocked over, please send someone to replace it."
+  ],
+  "card": "Request type: Knockdown Replacement\nCategory: Street Lights\nDepartment: Public Works\nExample case titles: Knockdown Replacement | PRINTED : Knockdown Replacement -- N.M. | Knockdown Replacement//PRINTED//\nDescription: This request is for replacing street lights that have been knocked down or damaged. Residents can report issues with street lights that need to be fixed for safety and visibility.\nResidents say: The street light at 3rd and Oak is down, can you fix it? / There\u2019s a knocked down street light on Maple Ave, it\u2019s really dark! / Can you replace the broken street light on my street? / I saw a street light that\u2019s been knocked over, please send someone to replace it."
+ },
+ {
+  "request_type": "Automotive Noise Disturbance",
+  "department": "INFO",
+  "queue": "INFO01_GenericeFormforOtherServiceRequestTypes",
+  "description": "This request is for reporting excessive noise from vehicles, such as loud engines or music. Residents can submit complaints about disturbances that affect their peace.",
+  "resident_phrases": [
+   "There\u2019s a car making a ton of noise outside my window!",
+   "I can\u2019t sleep because of the loud cars on my street.",
+   "Can you do something about the noisy vehicles around here?",
+   "There\u2019s a lot of automotive noise at night, it\u2019s really bothering me."
+  ],
+  "card": "Request type: Automotive Noise Disturbance\nCategory: Noise Disturbance\nDepartment: 311 general information / referral form\nExample case titles: Automotive Noise Disturbance\nDescription: This request is for reporting excessive noise from vehicles, such as loud engines or music. Residents can submit complaints about disturbances that affect their peace.\nResidents say: There\u2019s a car making a ton of noise outside my window! / I can\u2019t sleep because of the loud cars on my street. / Can you do something about the noisy vehicles around here? / There\u2019s a lot of automotive noise at night, it\u2019s really bothering me."
+ },
+ {
+  "request_type": "Student Move-in Issues",
+  "department": "PWDx",
+  "queue": "PWDx_Code Enforcement",
+  "description": "This request addresses issues related to student move-ins, such as parking problems or trash left behind. Residents can report concerns that arise during the busy move-in season.",
+  "resident_phrases": [
+   "Students are blocking the street while moving in, can you help?",
+   "There\u2019s a lot of trash from move-ins on my block, it\u2019s a mess!",
+   "Can someone check on the parking situation during student move-ins?",
+   "I\u2019m having issues with students moving in next door, it\u2019s chaotic!"
+  ],
+  "card": "Request type: Student Move-in Issues\nCategory: General Request\nDepartment: Public Works\nExample case titles: Student Move-in Issues\nDescription: This request addresses issues related to student move-ins, such as parking problems or trash left behind. Residents can report concerns that arise during the busy move-in season.\nResidents say: Students are blocking the street while moving in, can you help? / There\u2019s a lot of trash from move-ins on my block, it\u2019s a mess! / Can someone check on the parking situation during student move-ins? / I\u2019m having issues with students moving in next door, it\u2019s chaotic!"
+ },
+ {
+  "request_type": "BWSC Pothole",
+  "department": "BWSC",
+  "queue": "BWSC_Pothole",
+  "description": "This request is for reporting potholes that need to be repaired by the Boston Water & Sewer Commission. Residents can submit requests for potholes that pose a hazard to vehicles and pedestrians.",
+  "resident_phrases": [
+   "There\u2019s a huge pothole on my street, can you fix it?",
+   "I hit a pothole on Elm Street, it\u2019s really bad!",
+   "Can you send someone to repair the pothole at 2nd and Pine?",
+   "There\u2019s a pothole that\u2019s causing problems for drivers, please address it."
+  ],
+  "card": "Request type: BWSC Pothole\nCategory: Pothole\nDepartment: Boston Water & Sewer Commission\nExample case titles: BWSC Pothole\nDescription: This request is for reporting potholes that need to be repaired by the Boston Water & Sewer Commission. Residents can submit requests for potholes that pose a hazard to vehicles and pedestrians.\nResidents say: There\u2019s a huge pothole on my street, can you fix it? / I hit a pothole on Elm Street, it\u2019s really bad! / Can you send someone to repair the pothole at 2nd and Pine? / There\u2019s a pothole that\u2019s causing problems for drivers, please address it."
+ },
+ {
+  "request_type": "Bed Bugs",
+  "department": "ISD",
+  "queue": "ISD_Housing (INTERNAL)",
+  "description": "This request is for reporting bed bug infestations in residential properties. Residents can submit complaints to the Inspectional Services Department for assistance with pest control.",
+  "resident_phrases": [
+   "I think I have bed bugs in my apartment, what should I do?",
+   "There are bed bugs in my building, can someone help?",
+   "I need assistance with a bed bug problem in my unit.",
+   "Can you send someone to check for bed bugs in my place?"
+  ],
+  "card": "Request type: Bed Bugs\nCategory: Housing\nDepartment: Inspectional Services\nExample case titles: Bed Bugs | SCH3/19Bed Bugs | SCH3/15Bed Bugs\nDescription: This request is for reporting bed bug infestations in residential properties. Residents can submit complaints to the Inspectional Services Department for assistance with pest control.\nResidents say: I think I have bed bugs in my apartment, what should I do? / There are bed bugs in my building, can someone help? / I need assistance with a bed bug problem in my unit. / Can you send someone to check for bed bugs in my place?"
+ },
+ {
+  "request_type": "Egress",
+  "department": "ISD",
+  "queue": "ISD_Building (INTERNAL)",
+  "description": "This request is for reporting issues related to building egress, such as blocked exits or unsafe conditions. This is an internal request for the Inspectional Services Department.",
+  "resident_phrases": [
+   "The exit in my building is blocked, it\u2019s unsafe!",
+   "Can someone check the egress situation in my apartment complex?",
+   "There\u2019s a problem with the emergency exit in my building.",
+   "I\u2019m concerned about the egress in my building, it needs attention."
+  ],
+  "card": "Request type: Egress\nCategory: Building\nDepartment: Inspectional Services\nExample case titles: Egress\nDescription: This request is for reporting issues related to building egress, such as blocked exits or unsafe conditions. This is an internal request for the Inspectional Services Department.\nResidents say: The exit in my building is blocked, it\u2019s unsafe! / Can someone check the egress situation in my apartment complex? / There\u2019s a problem with the emergency exit in my building. / I\u2019m concerned about the egress in my building, it needs attention."
+ },
+ {
+  "request_type": "Litter Basket Maintenance",
+  "department": "PWDx",
+  "queue": "PWDx_Litter Basket Maintenance",
+  "description": "This request is for the maintenance of existing litter baskets, including emptying and repairs. Residents can report when litter baskets are full or damaged.",
+  "resident_phrases": [
+   "The litter basket on my street is overflowing, can you empty it?",
+   "There\u2019s a broken litter basket near the park, please fix it!",
+   "Can someone come and check the litter basket on 4th Street?",
+   "The litter basket by my house hasn\u2019t been emptied in days!"
+  ],
+  "card": "Request type: Litter Basket Maintenance\nCategory: Highway Maintenance\nDepartment: Public Works\nExample case titles: Litter Basket Maintenance\nDescription: This request is for the maintenance of existing litter baskets, including emptying and repairs. Residents can report when litter baskets are full or damaged.\nResidents say: The litter basket on my street is overflowing, can you empty it? / There\u2019s a broken litter basket near the park, please fix it! / Can someone come and check the litter basket on 4th Street? / The litter basket by my house hasn\u2019t been emptied in days!"
+ },
+ {
+  "request_type": "Squalid Living Conditions",
+  "department": "ISD",
+  "queue": "ISD_Housing (INTERNAL)",
+  "description": "This request is for reporting extremely poor living conditions in residential properties. This is an internal request for the Inspectional Services Department.",
+  "resident_phrases": [
+   "My apartment is in terrible condition, can someone help?",
+   "I\u2019m living in squalid conditions, it\u2019s unacceptable!",
+   "There are serious issues in my building, it\u2019s not livable.",
+   "Can you send someone to inspect my place? It\u2019s really bad."
+  ],
+  "card": "Request type: Squalid Living Conditions\nCategory: Housing\nDepartment: Inspectional Services\nExample case titles: Squalid Living Conditions | SCH2/13Squalid Living Conditions | SCH2/21Squalid Living Conditions\nDescription: This request is for reporting extremely poor living conditions in residential properties. This is an internal request for the Inspectional Services Department.\nResidents say: My apartment is in terrible condition, can someone help? / I\u2019m living in squalid conditions, it\u2019s unacceptable! / There are serious issues in my building, it\u2019s not livable. / Can you send someone to inspect my place? It\u2019s really bad."
+ },
+ {
+  "request_type": "No Utilities Residential - Water",
+  "department": "ISD",
+  "queue": "ISD_Housing (INTERNAL)",
+  "description": "This request is for reporting residential properties without water utilities. This is an internal request for the Inspectional Services Department.",
+  "resident_phrases": [
+   "I don\u2019t have water in my apartment, can you help?",
+   "There\u2019s no water in my building, it\u2019s an emergency!",
+   "Can someone check on the water situation in my unit?",
+   "I\u2019m without water, please send someone to assist."
+  ],
+  "card": "Request type: No Utilities Residential - Water\nCategory: Housing\nDepartment: Inspectional Services\nExample case titles: No Utilities Residential - Water | DSP3/14No Utilities Residential - Water | SCH1/23No Utilities Residential - Water\nDescription: This request is for reporting residential properties without water utilities. This is an internal request for the Inspectional Services Department.\nResidents say: I don\u2019t have water in my apartment, can you help? / There\u2019s no water in my building, it\u2019s an emergency! / Can someone check on the water situation in my unit? / I\u2019m without water, please send someone to assist."
+ },
+ {
+  "request_type": "Overflowing or Un-kept Dumpster",
+  "department": "PWDx",
+  "queue": "PWDx_Code Enforcement",
+  "description": "This request type is for reporting dumpsters that are overflowing or not being maintained properly. Public Works will investigate and address the issue to keep our neighborhoods clean.",
+  "resident_phrases": [
+   "The dumpster on my street is overflowing again!",
+   "Can someone please check the dumpster? It's a mess.",
+   "There's trash spilling out of the dumpster nearby.",
+   "That dumpster hasn't been emptied in ages!"
+  ],
+  "card": "Request type: Overflowing or Un-kept Dumpster\nCategory: Environmental Services\nDepartment: Public Works\nExample case titles: Overflowing or Un-kept Dumpster\nDescription: This request type is for reporting dumpsters that are overflowing or not being maintained properly. Public Works will investigate and address the issue to keep our neighborhoods clean.\nResidents say: The dumpster on my street is overflowing again! / Can someone please check the dumpster? It's a mess. / There's trash spilling out of the dumpster nearby. / That dumpster hasn't been emptied in ages!"
+ },
+ {
+  "request_type": "Abandoned Building",
+  "department": "ISD",
+  "queue": "ISD_Building (INTERNAL)",
+  "description": "This request type is for reporting buildings that appear to be abandoned. Inspectional Services will look into the situation to ensure safety and compliance with city regulations.",
+  "resident_phrases": [
+   "There's an abandoned building down the block, it's concerning.",
+   "Can someone do something about that empty building?",
+   "That old house has been vacant for too long!",
+   "I think there's an abandoned property nearby."
+  ],
+  "card": "Request type: Abandoned Building\nCategory: Environmental Services\nDepartment: Inspectional Services\nExample case titles: Abandoned Building | DSP2/20Abandoned Building\nDescription: This request type is for reporting buildings that appear to be abandoned. Inspectional Services will look into the situation to ensure safety and compliance with city regulations.\nResidents say: There's an abandoned building down the block, it's concerning. / Can someone do something about that empty building? / That old house has been vacant for too long! / I think there's an abandoned property nearby."
+ },
+ {
+  "request_type": "Undefined Noise Disturbance",
+  "department": "INFO",
+  "queue": "INFO01_GenericeFormforOtherServiceRequestTypes",
+  "description": "This request type is for reporting noise disturbances that are not clearly defined. The 311 team will gather information to help address the issue.",
+  "resident_phrases": [
+   "There's a weird noise coming from somewhere, can you check it out?",
+   "I can't figure out where that loud noise is coming from!",
+   "Something's making a lot of noise, but I can't see what it is.",
+   "There's a disturbance outside, but I can't tell what's causing it."
+  ],
+  "card": "Request type: Undefined Noise Disturbance\nCategory: Generic Noise Disturbance\nDepartment: 311 general information / referral form\nExample case titles: Generic Noise Disturbance\nDescription: This request type is for reporting noise disturbances that are not clearly defined. The 311 team will gather information to help address the issue.\nResidents say: There's a weird noise coming from somewhere, can you check it out? / I can't figure out where that loud noise is coming from! / Something's making a lot of noise, but I can't see what it is. / There's a disturbance outside, but I can't tell what's causing it."
+ },
+ {
+  "request_type": "Plumbing",
+  "department": "ISD",
+  "queue": "ISD_Plumbing",
+  "description": "This request type is for plumbing issues that need inspection or repair. Inspectional Services will respond to ensure proper plumbing standards are met.",
+  "resident_phrases": [
+   "I have a plumbing issue that needs attention.",
+   "There's a leak in my building, can someone help?",
+   "My sink is clogged and I need assistance.",
+   "Can you send someone to check the plumbing in my apartment?"
+  ],
+  "card": "Request type: Plumbing\nCategory: Building\nDepartment: Inspectional Services\nExample case titles: Plumbing | DISP6/27Plumbing\nDescription: This request type is for plumbing issues that need inspection or repair. Inspectional Services will respond to ensure proper plumbing standards are met.\nResidents say: I have a plumbing issue that needs attention. / There's a leak in my building, can someone help? / My sink is clogged and I need assistance. / Can you send someone to check the plumbing in my apartment?"
+ },
+ {
+  "request_type": "Tree in Park",
+  "department": "PARK",
+  "queue": "PARK_Tree in Park",
+  "description": "This request type is for reporting issues related to trees in parks. Parks & Recreation will assess the situation and take necessary action.",
+  "resident_phrases": [
+   "There's a tree in the park that looks unhealthy.",
+   "Can someone check on that fallen tree in the playground?",
+   "The trees in the park need some care, they're looking rough.",
+   "I noticed a tree in the park that might be dangerous."
+  ],
+  "card": "Request type: Tree in Park\nCategory: Trees\nDepartment: Parks & Recreation\nExample case titles: Tree in Park | Tree In Park: Ringer Playground; Allston / Brighton | Tree In Park: Byrne Playground; Dorchester\nDescription: This request type is for reporting issues related to trees in parks. Parks & Recreation will assess the situation and take necessary action.\nResidents say: There's a tree in the park that looks unhealthy. / Can someone check on that fallen tree in the playground? / The trees in the park need some care, they're looking rough. / I noticed a tree in the park that might be dangerous."
+ },
+ {
+  "request_type": "No Utilities Residential - Electricity",
+  "department": "ISD",
+  "queue": "ISD_Housing (INTERNAL)",
+  "description": "This request type is for reporting residential properties without electricity. Inspectional Services will investigate the situation to ensure residents have access to utilities.",
+  "resident_phrases": [
+   "My neighbor hasn't had electricity for days, can you help?",
+   "There's a house nearby with no power, what's going on?",
+   "I think someone is living without electricity, can you check?",
+   "Can you send someone to look into the electricity issue on my street?"
+  ],
+  "card": "Request type: No Utilities Residential - Electricity\nCategory: Housing\nDepartment: Inspectional Services\nExample case titles: No Utilities Residential - Electricity | SCH 5/22 No Utilities Residential - Electricity | DSP1/8No Utilities Residential - Electricity\nDescription: This request type is for reporting residential properties without electricity. Inspectional Services will investigate the situation to ensure residents have access to utilities.\nResidents say: My neighbor hasn't had electricity for days, can you help? / There's a house nearby with no power, what's going on? / I think someone is living without electricity, can you check? / Can you send someone to look into the electricity issue on my street?"
+ },
+ {
+  "request_type": "Trash on Vacant Lot",
+  "department": "PWDx",
+  "queue": "PWDx_Code Enforcement",
+  "description": "This request type is for reporting trash accumulation on vacant lots. Public Works will address the litter to maintain community cleanliness.",
+  "resident_phrases": [
+   "There's a lot of trash piling up on that vacant lot.",
+   "Can someone clean up the garbage on the empty lot?",
+   "That vacant lot is a mess, can you send someone?",
+   "There's trash everywhere on that lot, it's really bad."
+  ],
+  "card": "Request type: Trash on Vacant Lot\nCategory: Environmental Services\nDepartment: Public Works\nExample case titles: Trash on Vacant Lot\nDescription: This request type is for reporting trash accumulation on vacant lots. Public Works will address the litter to maintain community cleanliness.\nResidents say: There's a lot of trash piling up on that vacant lot. / Can someone clean up the garbage on the empty lot? / That vacant lot is a mess, can you send someone? / There's trash everywhere on that lot, it's really bad."
+ },
+ {
+  "request_type": "No-Tow Complaint Confirmation",
+  "department": "PWDx",
+  "queue": "PWDx_District 10B: Roxbury",
+  "description": "This request type is for confirming no-tow complaints. This is an administrative request used by city staff to manage towing issues.",
+  "resident_phrases": [
+   "I need confirmation about my no-tow complaint.",
+   "Can you let me know if my no-tow request went through?",
+   "Did my no-tow complaint get processed?",
+   "I want to check the status of my no-tow complaint."
+  ],
+  "card": "Request type: No-Tow Complaint Confirmation\nCategory: Administrative & General Requests\nDepartment: Public Works\nExample case titles: No-Tow Complaint Confirmation\nDescription: This request type is for confirming no-tow complaints. This is an administrative request used by city staff to manage towing issues.\nResidents say: I need confirmation about my no-tow complaint. / Can you let me know if my no-tow request went through? / Did my no-tow complaint get processed? / I want to check the status of my no-tow complaint."
+ },
+ {
+  "request_type": "Unsanitary Conditions - Employees",
+  "department": "ISD",
+  "queue": "ISD_Health (INTERNAL)",
+  "description": "This request type is for reporting unsanitary conditions affecting employees. Inspectional Services will investigate to ensure health standards are met.",
+  "resident_phrases": [
+   "The workplace conditions are really unsanitary, can someone look into it?",
+   "I think there are health issues at my workplace, it's not clean.",
+   "Can you send someone to check the sanitation at my job?",
+   "There are some serious cleanliness issues at my office."
+  ],
+  "card": "Request type: Unsanitary Conditions - Employees\nCategory: Health\nDepartment: Inspectional Services\nExample case titles: Unsanitary Conditions - Employees\nDescription: This request type is for reporting unsanitary conditions affecting employees. Inspectional Services will investigate to ensure health standards are met.\nResidents say: The workplace conditions are really unsanitary, can someone look into it? / I think there are health issues at my workplace, it's not clean. / Can you send someone to check the sanitation at my job? / There are some serious cleanliness issues at my office."
+ },
+ {
+  "request_type": "Notification",
+  "department": "ISD",
+  "queue": "ISD_Housing (INTERNAL)",
+  "description": "This request type is for internal notifications regarding various city services. It is used by city staff to communicate important updates.",
+  "resident_phrases": [
+   "I heard there was a water main break, can you confirm?",
+   "Is there a notification about the sewer overflow?",
+   "Can you update me on the water main shutoff?",
+   "I want to know if there are any alerts about city services."
+  ],
+  "card": "Request type: Notification\nCategory: Notification\nDepartment: Inspectional Services\nExample case titles: BWSC: Sanitary Sewer Overflow (SSO) | BWSC: Water Main Break | BWSC: Water Main Shutoff\nDescription: This request type is for internal notifications regarding various city services. It is used by city staff to communicate important updates.\nResidents say: I heard there was a water main break, can you confirm? / Is there a notification about the sewer overflow? / Can you update me on the water main shutoff? / I want to know if there are any alerts about city services."
+ },
+ {
+  "request_type": "StreetLight Pole WO",
+  "department": "PWDx",
+  "queue": "PWDx_Highway Construction General",
+  "description": "This request type is for reporting issues related to street light poles, such as damage or maintenance needs. It is handled by the Public Works Department.",
+  "resident_phrases": [
+   "The street light on my corner is broken.",
+   "Can someone fix the light pole on Main Street?",
+   "There's a damaged street light near my house.",
+   "The street light is flickering and needs attention."
+  ],
+  "card": "Request type: StreetLight Pole WO\nCategory: Highway Maintenance\nDepartment: Public Works\nExample case titles: CONCRETE | Street Light Pole WO | PRINTED // Street Light Pole WO -- N.M.\nDescription: This request type is for reporting issues related to street light poles, such as damage or maintenance needs. It is handled by the Public Works Department.\nResidents say: The street light on my corner is broken. / Can someone fix the light pole on Main Street? / There's a damaged street light near my house. / The street light is flickering and needs attention."
+ },
+ {
+  "request_type": "Sewage/Septic Back-Up",
+  "department": "ISD",
+  "queue": "ISD_Housing (INTERNAL)",
+  "description": "This request type is for reporting sewage or septic system backups. It is an internal request handled by Inspectional Services.",
+  "resident_phrases": [
+   "There's sewage backing up in my basement!",
+   "Help! My septic system is overflowing.",
+   "I have a sewage issue that needs urgent attention.",
+   "My toilet won't flush and there's a backup."
+  ],
+  "card": "Request type: Sewage/Septic Back-Up\nCategory: Housing\nDepartment: Inspectional Services\nExample case titles: Sewage/Septic Back-Up | DSP1/30Sewage/Septic Back-Up | DSP Sewage/Septic Back-Up\nDescription: This request type is for reporting sewage or septic system backups. It is an internal request handled by Inspectional Services.\nResidents say: There's sewage backing up in my basement! / Help! My septic system is overflowing. / I have a sewage issue that needs urgent attention. / My toilet won't flush and there's a backup."
+ },
+ {
+  "request_type": "Bicycle Issues",
+  "department": "BTDT",
+  "queue": "BTDT_BostonBikes",
+  "description": "This request type is for reporting issues related to bicycles, including complaints about bike lanes or theft. It is managed by the Transportation Department.",
+  "resident_phrases": [
+   "The bike lane on Elm Street is blocked.",
+   "Someone stole my bike from the rack!",
+   "Can you fix the pothole in the bike lane?",
+   "There's a bike parked in a no-parking zone."
+  ],
+  "card": "Request type: Bicycle Issues\nCategory: Boston Bikes\nDepartment: Transportation (parking & traffic)\nExample case titles: Boston Bikes: Bikes - General; Complaint | Boston Bikes | Boston Bikes: Bikes - General; Crime\nDescription: This request type is for reporting issues related to bicycles, including complaints about bike lanes or theft. It is managed by the Transportation Department.\nResidents say: The bike lane on Elm Street is blocked. / Someone stole my bike from the rack! / Can you fix the pothole in the bike lane? / There's a bike parked in a no-parking zone."
+ },
+ {
+  "request_type": "Fire in Food Establishment",
+  "department": "ISD",
+  "queue": "ISD_Health (INTERNAL)",
+  "description": "This request type is for reporting fires in food establishments. It is an internal request handled by Inspectional Services.",
+  "resident_phrases": [
+   "There's a fire at the restaurant on 5th Ave!",
+   "I see smoke coming from the cafe down the street.",
+   "Help! The kitchen at the diner is on fire!",
+   "There's a fire alarm going off at the food truck."
+  ],
+  "card": "Request type: Fire in Food Establishment\nCategory: Health\nDepartment: Inspectional Services\nExample case titles: Fire in Food Establishment\nDescription: This request type is for reporting fires in food establishments. It is an internal request handled by Inspectional Services.\nResidents say: There's a fire at the restaurant on 5th Ave! / I see smoke coming from the cafe down the street. / Help! The kitchen at the diner is on fire! / There's a fire alarm going off at the food truck."
+ },
+ {
+  "request_type": "Cemetery Maintenance Request",
+  "department": "PARK",
+  "queue": "PARK_Cemetery Maintenance Request",
+  "description": "This request type is for requesting maintenance services at cemeteries, such as landscaping or repairs. It is managed by the Parks & Recreation Department.",
+  "resident_phrases": [
+   "The grass at the cemetery needs cutting.",
+   "Can someone clean up the flowers at the grave?",
+   "There's a fallen branch in the cemetery.",
+   "The headstone needs some cleaning."
+  ],
+  "card": "Request type: Cemetery Maintenance Request\nCategory: Cemetery\nDepartment: Parks & Recreation\nExample case titles: Cemetery Maintenance Request\nDescription: This request type is for requesting maintenance services at cemeteries, such as landscaping or repairs. It is managed by the Parks & Recreation Department.\nResidents say: The grass at the cemetery needs cutting. / Can someone clean up the flowers at the grave? / There's a fallen branch in the cemetery. / The headstone needs some cleaning."
+ },
+ {
+  "request_type": "Pole Compliance",
+  "department": "PWDx",
+  "queue": "PWDx_STRL Pole Compliance",
+  "description": "This request type is for reporting compliance issues related to street light poles. It is handled by the Public Works Department.",
+  "resident_phrases": [
+   "Is the street light pole up to code?",
+   "Can you check if the pole is compliant?",
+   "There's a compliance issue with the light pole.",
+   "The pole doesn't seem safe, can someone look at it?"
+  ],
+  "card": "Request type: Pole Compliance\nCategory: Street Lights\nDepartment: Public Works\nExample case titles: Pole Compliance\nDescription: This request type is for reporting compliance issues related to street light poles. It is handled by the Public Works Department.\nResidents say: Is the street light pole up to code? / Can you check if the pole is compliant? / There's a compliance issue with the light pole. / The pole doesn't seem safe, can someone look at it?"
+ },
+ {
+  "request_type": "Request for Snow Plowing (Emergency Responder)",
+  "department": "PWDx",
+  "queue": "PWDx_District 03: North Dorchester",
+  "description": "This request type is for emergency snow plowing requests, typically for first responders. It is managed by the Public Works Department.",
+  "resident_phrases": [
+   "We need snow plowing on our street ASAP!",
+   "There's too much snow for emergency vehicles to pass.",
+   "Can you send a plow to our area?",
+   "The roads are impassable, please help!"
+  ],
+  "card": "Request type: Request for Snow Plowing (Emergency Responder)\nCategory: Street Cleaning\nDepartment: Public Works\nExample case titles: Request for Snow Plowing (Emergency Responder)\nDescription: This request type is for emergency snow plowing requests, typically for first responders. It is managed by the Public Works Department.\nResidents say: We need snow plowing on our street ASAP! / There's too much snow for emergency vehicles to pass. / Can you send a plow to our area? / The roads are impassable, please help!"
+ },
+ {
+  "request_type": "Zoning",
+  "department": "ISD",
+  "queue": "ISD_Building (INTERNAL)",
+  "description": "This request type is for zoning inquiries and issues. It is an internal request handled by Inspectional Services.",
+  "resident_phrases": [
+   "What are the zoning regulations for my property?",
+   "I have a question about zoning for my business.",
+   "Can you clarify the zoning laws in my neighborhood?",
+   "Is my property compliant with current zoning?"
+  ],
+  "card": "Request type: Zoning\nCategory: Building\nDepartment: Inspectional Services\nExample case titles: Zoning\nDescription: This request type is for zoning inquiries and issues. It is an internal request handled by Inspectional Services.\nResidents say: What are the zoning regulations for my property? / I have a question about zoning for my business. / Can you clarify the zoning laws in my neighborhood? / Is my property compliant with current zoning?"
+ },
+ {
+  "request_type": "Parking Meter Repairs",
+  "department": "BTDT",
+  "queue": "BTDT_Broken Meter Complaints",
+  "description": "This request type is for reporting broken parking meters. It is managed by the Transportation Department.",
+  "resident_phrases": [
+   "The parking meter on my street is broken.",
+   "Can you fix the meter at the corner of 2nd and Main?",
+   "The meter isn't accepting coins.",
+   "There's a problem with the parking meter near the park."
+  ],
+  "card": "Request type: Parking Meter Repairs\nCategory: Operations\nDepartment: Transportation (parking & traffic)\nExample case titles: Parking Meter Repairs\nDescription: This request type is for reporting broken parking meters. It is managed by the Transportation Department.\nResidents say: The parking meter on my street is broken. / Can you fix the meter at the corner of 2nd and Main? / The meter isn't accepting coins. / There's a problem with the parking meter near the park."
+ },
+ {
+  "request_type": "Upgrade Existing Lighting",
+  "department": "PWDx",
+  "queue": "PWDx_Street Light_Upgrade Existing Lighting",
+  "description": "This request type is for requesting upgrades to existing street lighting, such as brighter lights. It is handled by the Public Works Department.",
+  "resident_phrases": [
+   "Can we get brighter lights on my street?",
+   "The lighting here is too dim, please upgrade it.",
+   "I\u2019d like to request an upgrade for the street lights.",
+   "The current lights aren't bright enough for safety."
+  ],
+  "card": "Request type: Upgrade Existing Lighting\nCategory: Street Lights\nDepartment: Public Works\nExample case titles: Upgrade Existing Lighting | Upgrade Existing Lighting//gas sent to gas queue// | Upgrade Existing Lighting//requesting brighter lighting//\nDescription: This request type is for requesting upgrades to existing street lighting, such as brighter lights. It is handled by the Public Works Department.\nResidents say: Can we get brighter lights on my street? / The lighting here is too dim, please upgrade it. / I\u2019d like to request an upgrade for the street lights. / The current lights aren't bright enough for safety."
+ },
+ {
+  "request_type": "Rooftop & Mechanical Disturbances",
+  "department": "INFO",
+  "queue": "INFO01_GenericeFormforOtherServiceRequestTypes",
+  "description": "This request type is for reporting disturbances caused by rooftop equipment or mechanical systems that may affect air quality or noise levels. It is handled by the 311 general information department.",
+  "resident_phrases": [
+   "There's a weird noise coming from the roof of my building.",
+   "Can someone check out the mechanical sounds at my place?",
+   "My neighbor's rooftop unit is really loud, it's bothering me.",
+   "I think there's an issue with the HVAC on my roof."
+  ],
+  "card": "Request type: Rooftop & Mechanical Disturbances\nCategory: Air Pollution Control\nDepartment: 311 general information / referral form\nExample case titles: Rooftop & Mechanical Disturbances\nDescription: This request type is for reporting disturbances caused by rooftop equipment or mechanical systems that may affect air quality or noise levels. It is handled by the 311 general information department.\nResidents say: There's a weird noise coming from the roof of my building. / Can someone check out the mechanical sounds at my place? / My neighbor's rooftop unit is really loud, it's bothering me. / I think there's an issue with the HVAC on my roof."
+ },
+ {
+  "request_type": "Rat Bite",
+  "department": "ISD",
+  "queue": "ISD_Environmental Services (INTERNAL)",
+  "description": "This request type is for reporting incidents of rat bites. It is managed by Inspectional Services and is intended for internal use only.",
+  "resident_phrases": [
+   "I just got bitten by a rat, what should I do?",
+   "I need help, I was bitten by a rat!",
+   "Can someone assist me? I was attacked by a rat.",
+   "I think I need medical help after a rat bite."
+  ],
+  "card": "Request type: Rat Bite\nCategory: Environmental Services\nDepartment: Inspectional Services\nExample case titles: Rat Bite\nDescription: This request type is for reporting incidents of rat bites. It is managed by Inspectional Services and is intended for internal use only.\nResidents say: I just got bitten by a rat, what should I do? / I need help, I was bitten by a rat! / Can someone assist me? I was attacked by a rat. / I think I need medical help after a rat bite."
+ },
+ {
+  "request_type": "Overcrowding",
+  "department": "ISD",
+  "queue": "ISD_Housing (INTERNAL)",
+  "description": "This request type is for reporting overcrowding issues in housing situations. It is managed by Inspectional Services and is intended for internal use only.",
+  "resident_phrases": [
+   "My apartment feels way too crowded, can someone help?",
+   "There are too many people living in my building.",
+   "I think my place is overcrowded, what can I do?",
+   "Can someone check on the overcrowding in my unit?"
+  ],
+  "card": "Request type: Overcrowding\nCategory: Housing\nDepartment: Inspectional Services\nExample case titles: Overcrowding | SCH 9/19 Overcrowding | SCH2/8Overcrowding\nDescription: This request type is for reporting overcrowding issues in housing situations. It is managed by Inspectional Services and is intended for internal use only.\nResidents say: My apartment feels way too crowded, can someone help? / There are too many people living in my building. / I think my place is overcrowded, what can I do? / Can someone check on the overcrowding in my unit?"
+ },
+ {
+  "request_type": "Sidewalk Repair",
+  "department": "PWDx",
+  "queue": "PWDx_Highway Construction",
+  "description": "This request type is for reporting damaged or unsafe sidewalks that need repair. It is handled by the Public Works department.",
+  "resident_phrases": [
+   "The sidewalk outside my house is cracked and uneven.",
+   "There's a big hole in the sidewalk near my street.",
+   "Can you fix the sidewalk? It's really dangerous.",
+   "I tripped on the sidewalk, it needs repair!"
+  ],
+  "card": "Request type: Sidewalk Repair\nCategory: Highway Maintenance\nDepartment: Public Works\nExample case titles: Sidewalk Repair\nDescription: This request type is for reporting damaged or unsafe sidewalks that need repair. It is handled by the Public Works department.\nResidents say: The sidewalk outside my house is cracked and uneven. / There's a big hole in the sidewalk near my street. / Can you fix the sidewalk? It's really dangerous. / I tripped on the sidewalk, it needs repair!"
+ },
+ {
+  "request_type": "Install New Lighting",
+  "department": "PWDx",
+  "queue": "PWDx_Street Light_Install New Lighting",
+  "description": "This request type is for requesting the installation of new street lighting. It is managed by the Public Works department.",
+  "resident_phrases": [
+   "It's really dark on my street, can we get some new lights?",
+   "We need better lighting in our neighborhood.",
+   "Can you install new street lights near my house?",
+   "The lights on my street are too dim, can they be replaced?"
+  ],
+  "card": "Request type: Install New Lighting\nCategory: Street Lights\nDepartment: Public Works\nExample case titles: Install New Lighting | PRINTED | Install New Lighting//pole replacement printed out for JH//\nDescription: This request type is for requesting the installation of new street lighting. It is managed by the Public Works department.\nResidents say: It's really dark on my street, can we get some new lights? / We need better lighting in our neighborhood. / Can you install new street lights near my house? / The lights on my street are too dim, can they be replaced?"
+ },
+ {
+  "request_type": "Poor Ventilation",
+  "department": "ISD",
+  "queue": "ISD_Housing (INTERNAL)",
+  "description": "This request type is for reporting issues with poor ventilation in housing situations. It is managed by Inspectional Services and is intended for internal use only.",
+  "resident_phrases": [
+   "My apartment is stuffy and needs better airflow.",
+   "The ventilation in my place is terrible, can someone check it?",
+   "It's too hot in my apartment, I think the ventilation is off.",
+   "I can't breathe well in my unit, the ventilation is poor."
+  ],
+  "card": "Request type: Poor Ventilation\nCategory: Housing\nDepartment: Inspectional Services\nExample case titles: Poor Ventilation | SCH 5/22/2024 Poor Ventilation | SCH 09/26 Poor Ventilation\nDescription: This request type is for reporting issues with poor ventilation in housing situations. It is managed by Inspectional Services and is intended for internal use only.\nResidents say: My apartment is stuffy and needs better airflow. / The ventilation in my place is terrible, can someone check it? / It's too hot in my apartment, I think the ventilation is off. / I can't breathe well in my unit, the ventilation is poor."
+ },
+ {
+  "request_type": "Roadway Flooding",
+  "department": "BWSC",
+  "queue": "BWSC_All Cases",
+  "description": "This request type is for reporting flooding on roadways, typically due to drainage issues. It is handled by the Boston Water & Sewer Commission.",
+  "resident_phrases": [
+   "There's a flood on my street, it's getting worse!",
+   "The road is completely flooded, can someone help?",
+   "I can't drive through the water on my street, it's too deep.",
+   "Can you send someone to check the flooding on my road?"
+  ],
+  "card": "Request type: Roadway Flooding\nCategory: Catchbasin\nDepartment: Boston Water & Sewer Commission\nExample case titles: Roadway Flooding\nDescription: This request type is for reporting flooding on roadways, typically due to drainage issues. It is handled by the Boston Water & Sewer Commission.\nResidents say: There's a flood on my street, it's getting worse! / The road is completely flooded, can someone help? / I can't drive through the water on my street, it's too deep. / Can you send someone to check the flooding on my road?"
+ },
+ {
+  "request_type": "Dumpster & Loading Noise Disturbances",
+  "department": "INFO",
+  "queue": "INFO01_GenericeFormforOtherServiceRequestTypes",
+  "description": "This request type is for reporting noise disturbances caused by dumpsters or loading activities. It is handled by the 311 general information department.",
+  "resident_phrases": [
+   "The dumpster outside is making too much noise at night.",
+   "Can someone do something about the loading noise near my apartment?",
+   "It's too loud with all the dumpster activity, can you help?",
+   "There's a lot of noise from the loading dock, it's bothering me."
+  ],
+  "card": "Request type: Dumpster & Loading Noise Disturbances\nCategory: Neighborhood Services Issues\nDepartment: 311 general information / referral form\nExample case titles: Dumpster & Loading Noise Disturbances\nDescription: This request type is for reporting noise disturbances caused by dumpsters or loading activities. It is handled by the 311 general information department.\nResidents say: The dumpster outside is making too much noise at night. / Can someone do something about the loading noise near my apartment? / It's too loud with all the dumpster activity, can you help? / There's a lot of noise from the loading dock, it's bothering me."
+ },
+ {
+  "request_type": "Scanning Overcharge",
+  "department": "ISD",
+  "queue": "ISD_Weights and Measures (INTERNAL)",
+  "description": "This request type is for reporting issues related to scanning overcharges at businesses. It is managed by Inspectional Services and is intended for internal use only.",
+  "resident_phrases": [
+   "I think I was overcharged at the store, can someone check?",
+   "I noticed a scanning error at the register, what should I do?",
+   "Can you investigate a possible overcharge I experienced?",
+   "I was charged more than the price tag, can you help?"
+  ],
+  "card": "Request type: Scanning Overcharge\nCategory: Weights and Measures\nDepartment: Inspectional Services\nExample case titles: Scanning Overcharge\nDescription: This request type is for reporting issues related to scanning overcharges at businesses. It is managed by Inspectional Services and is intended for internal use only.\nResidents say: I think I was overcharged at the store, can someone check? / I noticed a scanning error at the register, what should I do? / Can you investigate a possible overcharge I experienced? / I was charged more than the price tag, can you help?"
+ },
+ {
+  "request_type": "City/State Snow Issues",
+  "department": "INFO",
+  "queue": "INFO01_GenericeFormforOtherServiceRequestTypes",
+  "description": "This request type is for reporting issues related to snow removal and management by the city or state. It is handled by the 311 general information department.",
+  "resident_phrases": [
+   "The snow hasn't been cleared on my street, it's a mess!",
+   "Can someone come and plow my road?",
+   "There's too much snow in my area, can you send help?",
+   "My sidewalk is still covered in snow, can you do something about it?"
+  ],
+  "card": "Request type: City/State Snow Issues\nCategory: Programs\nDepartment: 311 general information / referral form\nExample case titles: City/State Snow Issues\nDescription: This request type is for reporting issues related to snow removal and management by the city or state. It is handled by the 311 general information department.\nResidents say: The snow hasn't been cleared on my street, it's a mess! / Can someone come and plow my road? / There's too much snow in my area, can you send help? / My sidewalk is still covered in snow, can you do something about it?"
+ },
+ {
+  "request_type": "Misc. Snow Complaint",
+  "department": "PWDx",
+  "queue": "PWDx_Snow Cases",
+  "description": "This request type is for general complaints related to snow issues in the city, such as snow removal or accumulation problems. It is used internally by Public Works staff to track and address these concerns.",
+  "resident_phrases": [
+   "There's too much snow on my street!",
+   "Can someone clear the snow from the sidewalks?",
+   "The snow plow missed our block again!",
+   "I can't get out of my driveway because of the snow."
+  ],
+  "card": "Request type: Misc. Snow Complaint\nCategory: Administrative & General Requests\nDepartment: Public Works\nExample case titles: Misc. Snow Complaint\nDescription: This request type is for general complaints related to snow issues in the city, such as snow removal or accumulation problems. It is used internally by Public Works staff to track and address these concerns.\nResidents say: There's too much snow on my street! / Can someone clear the snow from the sidewalks? / The snow plow missed our block again! / I can't get out of my driveway because of the snow."
+ },
+ {
+  "request_type": "Municipal Parking Lot Complaints",
+  "department": "BTDT",
+  "queue": "BTDT_Parking Lot_Municipal Parking Lot Complaints",
+  "description": "This request type is for complaints regarding municipal parking lots, including issues like maintenance, cleanliness, or safety concerns. It helps the Transportation department address parking-related problems.",
+  "resident_phrases": [
+   "The parking lot is a mess, can it be cleaned?",
+   "There are too many potholes in the municipal lot!",
+   "Is there a way to improve the lighting in the parking area?",
+   "I saw some suspicious activity in the parking lot last night."
+  ],
+  "card": "Request type: Municipal Parking Lot Complaints\nCategory: Parking Complaints\nDepartment: Transportation (parking & traffic)\nExample case titles: Municipal Parking Lot Complaints\nDescription: This request type is for complaints regarding municipal parking lots, including issues like maintenance, cleanliness, or safety concerns. It helps the Transportation department address parking-related problems.\nResidents say: The parking lot is a mess, can it be cleaned? / There are too many potholes in the municipal lot! / Is there a way to improve the lighting in the parking area? / I saw some suspicious activity in the parking lot last night."
+ },
+ {
+  "request_type": "No Utilities Residential - Gas",
+  "department": "ISD",
+  "queue": "ISD_Housing (INTERNAL)",
+  "description": "This request type is for reporting residential properties that do not have gas utilities. It is used internally by Inspectional Services to manage housing-related utility issues.",
+  "resident_phrases": [
+   "My gas is out and I need help!",
+   "I don't have gas service at my home, what should I do?",
+   "Can someone check on the gas utilities in my building?",
+   "There's no gas in my apartment, it's freezing!"
+  ],
+  "card": "Request type: No Utilities Residential - Gas\nCategory: Housing\nDepartment: Inspectional Services\nExample case titles: No Utilities Residential - Gas | DSP1/18No Utilities Residential - Gas | DISP1/29No Utilities Residential - Gas\nDescription: This request type is for reporting residential properties that do not have gas utilities. It is used internally by Inspectional Services to manage housing-related utility issues.\nResidents say: My gas is out and I need help! / I don't have gas service at my home, what should I do? / Can someone check on the gas utilities in my building? / There's no gas in my apartment, it's freezing!"
+ },
+ {
+  "request_type": "Billing Complaint",
+  "department": "BWSC",
+  "queue": "BWSC_All Cases",
+  "description": "This request type is for complaints related to billing issues from the Boston Water & Sewer Commission. It allows residents to report discrepancies or problems with their water and sewer bills.",
+  "resident_phrases": [
+   "I think my water bill is too high this month.",
+   "I received a bill but I don't understand the charges.",
+   "Can you help me with a billing error on my account?",
+   "My sewer bill seems incorrect, can someone look into it?"
+  ],
+  "card": "Request type: Billing Complaint\nCategory: Billing\nDepartment: Boston Water & Sewer Commission\nExample case titles: Billing Complaint\nDescription: This request type is for complaints related to billing issues from the Boston Water & Sewer Commission. It allows residents to report discrepancies or problems with their water and sewer bills.\nResidents say: I think my water bill is too high this month. / I received a bill but I don't understand the charges. / Can you help me with a billing error on my account? / My sewer bill seems incorrect, can someone look into it?"
+ },
+ {
+  "request_type": "Bridge Maintenance",
+  "department": "PWDx",
+  "queue": "PWDx_Bridge Maintenance",
+  "description": "This request type is for reporting maintenance issues related to bridges in the city. It helps Public Works track and address necessary repairs or inspections.",
+  "resident_phrases": [
+   "The bridge on Main Street needs repairs!",
+   "There are some cracks on the bridge, can it be fixed?",
+   "Is the bridge safe to cross?",
+   "I noticed some loose debris on the bridge, please check it out."
+  ],
+  "card": "Request type: Bridge Maintenance\nCategory: Bridge Maintenance\nDepartment: Public Works\nExample case titles: Bridge Maintenance\nDescription: This request type is for reporting maintenance issues related to bridges in the city. It helps Public Works track and address necessary repairs or inspections.\nResidents say: The bridge on Main Street needs repairs! / There are some cracks on the bridge, can it be fixed? / Is the bridge safe to cross? / I noticed some loose debris on the bridge, please check it out."
+ },
+ {
+  "request_type": "Rental Unit Delivery Conditions",
+  "department": "ISD",
+  "queue": "ISD_Housing (INTERNAL)",
+  "description": "This request type is for reporting issues related to the delivery conditions of rental units. It is used internally by Inspectional Services to manage housing quality concerns.",
+  "resident_phrases": [
+   "The delivery conditions in my rental are terrible!",
+   "I had issues with my move-in, can someone help?",
+   "My apartment wasn't ready when I moved in, what's going on?",
+   "There were problems with the utilities when I arrived at my rental."
+  ],
+  "card": "Request type: Rental Unit Delivery Conditions\nCategory: Housing\nDepartment: Inspectional Services\nExample case titles: Rental Unit Delivery Conditions | SCH2/22Rental Unit Delivery Conditions | SCH 8/27 Rental Unit Delivery Conditions\nDescription: This request type is for reporting issues related to the delivery conditions of rental units. It is used internally by Inspectional Services to manage housing quality concerns.\nResidents say: The delivery conditions in my rental are terrible! / I had issues with my move-in, can someone help? / My apartment wasn't ready when I moved in, what's going on? / There were problems with the utilities when I arrived at my rental."
+ },
+ {
+  "request_type": "Aircraft Noise Disturbance",
+  "department": "INFO",
+  "queue": "INFO01_GenericeFormforOtherServiceRequestTypes",
+  "description": "This request type is for reporting disturbances caused by aircraft noise. It helps the 311 service track and address noise complaints related to air traffic.",
+  "resident_phrases": [
+   "The airplane noise is really bothering me!",
+   "Can someone do something about the loud planes overhead?",
+   "I can't sleep because of the aircraft noise at night.",
+   "Is there a way to reduce the noise from the airport?"
+  ],
+  "card": "Request type: Aircraft Noise Disturbance\nCategory: Massport\nDepartment: 311 general information / referral form\nExample case titles: Aircraft Noise Disturbance\nDescription: This request type is for reporting disturbances caused by aircraft noise. It helps the 311 service track and address noise complaints related to air traffic.\nResidents say: The airplane noise is really bothering me! / Can someone do something about the loud planes overhead? / I can't sleep because of the aircraft noise at night. / Is there a way to reduce the noise from the airport?"
+ },
+ {
+  "request_type": "Pigeon Infestation",
+  "department": "INFO",
+  "queue": "INFO_BPHC",
+  "description": "This request type is for reporting issues related to pigeon infestations in public or residential areas. It helps the Environmental Services department address health and safety concerns.",
+  "resident_phrases": [
+   "There are too many pigeons in my area, it's a mess!",
+   "Can someone help with the pigeon problem outside my building?",
+   "I\u2019m worried about the health risks from the pigeons around here.",
+   "The pigeons are everywhere, can we do something about it?"
+  ],
+  "card": "Request type: Pigeon Infestation\nCategory: Environmental Services\nDepartment: 311 general information / referral form\nExample case titles: Pigeon Infestation\nDescription: This request type is for reporting issues related to pigeon infestations in public or residential areas. It helps the Environmental Services department address health and safety concerns.\nResidents say: There are too many pigeons in my area, it's a mess! / Can someone help with the pigeon problem outside my building? / I\u2019m worried about the health risks from the pigeons around here. / The pigeons are everywhere, can we do something about it?"
+ },
+ {
+  "request_type": "Planting",
+  "department": "PARK",
+  "queue": "PARK_Maintenance_Horticulture",
+  "description": "This request type is for requesting planting services or reporting issues related to planting in parks and public spaces. It helps the Parks & Recreation department manage horticultural needs.",
+  "resident_phrases": [
+   "Can we get some new trees planted in the park?",
+   "The flowers in the garden need some attention!",
+   "I\u2019d love to see more plants in our neighborhood.",
+   "Is there a way to request new plants for the playground?"
+  ],
+  "card": "Request type: Planting\nCategory: Park Maintenance & Safety\nDepartment: Parks & Recreation\nExample case titles: Planting: - | Planting | Planting: Healy Playground - BPRD\nDescription: This request type is for requesting planting services or reporting issues related to planting in parks and public spaces. It helps the Parks & Recreation department manage horticultural needs.\nResidents say: Can we get some new trees planted in the park? / The flowers in the garden need some attention! / I\u2019d love to see more plants in our neighborhood. / Is there a way to request new plants for the playground?"
+ },
+ {
+  "request_type": "Occupying W/Out A Valid CO/CI",
+  "department": "ISD",
+  "queue": "ISD_Building (INTERNAL)",
+  "description": "This request type is for reporting properties that are occupied without a valid Certificate of Occupancy or Certificate of Inspection. It is used internally by Inspectional Services to manage building compliance issues.",
+  "resident_phrases": [
+   "I think someone is living in a building without proper permits.",
+   "Can you check if this place has a valid occupancy certificate?",
+   "There are people in that unit, but I don't think it's legal.",
+   "I saw someone moving into a place that looks suspicious."
+  ],
+  "card": "Request type: Occupying W/Out A Valid CO/CI\nCategory: Building\nDepartment: Inspectional Services\nExample case titles: Occupying W/Out A Valid CO/CI\nDescription: This request type is for reporting properties that are occupied without a valid Certificate of Occupancy or Certificate of Inspection. It is used internally by Inspectional Services to manage building compliance issues.\nResidents say: I think someone is living in a building without proper permits. / Can you check if this place has a valid occupancy certificate? / There are people in that unit, but I don't think it's legal. / I saw someone moving into a place that looks suspicious."
+ },
+ {
+  "request_type": "Mechanical",
+  "department": "ISD",
+  "queue": "ISD_Building (INTERNAL)",
+  "description": "This request type is for internal use by Inspectional Services staff to address mechanical issues related to buildings. Residents should not use this for direct inquiries.",
+  "resident_phrases": [
+   "Is there a problem with the building's mechanical systems?",
+   "I heard there might be some mechanical issues.",
+   "Can someone check the mechanical setup?",
+   "What\u2019s going on with the building mechanics?"
+  ],
+  "card": "Request type: Mechanical\nCategory: Building\nDepartment: Inspectional Services\nExample case titles: Mechanical\nDescription: This request type is for internal use by Inspectional Services staff to address mechanical issues related to buildings. Residents should not use this for direct inquiries.\nResidents say: Is there a problem with the building's mechanical systems? / I heard there might be some mechanical issues. / Can someone check the mechanical setup? / What\u2019s going on with the building mechanics?"
+ },
+ {
+  "request_type": "Phone Bank Service Inquiry",
+  "department": "BTDT",
+  "queue": "BTDT_OPC_Phone Bank Service",
+  "description": "This request type is for inquiries related to the phone bank services provided by the Office of The Parking Clerk. Residents can use this to ask questions or get information.",
+  "resident_phrases": [
+   "How do I reach the phone bank for parking questions?",
+   "What services does the phone bank offer?",
+   "Can I get help with parking through the phone bank?",
+   "Is the phone bank open for inquiries?"
+  ],
+  "card": "Request type: Phone Bank Service Inquiry\nCategory: Office of The Parking Clerk\nDepartment: Transportation (parking & traffic)\nExample case titles: Phone Bank Service Inquiry\nDescription: This request type is for inquiries related to the phone bank services provided by the Office of The Parking Clerk. Residents can use this to ask questions or get information.\nResidents say: How do I reach the phone bank for parking questions? / What services does the phone bank offer? / Can I get help with parking through the phone bank? / Is the phone bank open for inquiries?"
+ },
+ {
+  "request_type": "Valet Parking Problems",
+  "department": "BTDT",
+  "queue": "BTDT_Parking Lot_Valet Parking Problems",
+  "description": "This request type is for reporting issues related to valet parking services. Residents can use this to address problems they encounter with valet services.",
+  "resident_phrases": [
+   "The valet service was really slow today.",
+   "I had an issue with my car when I picked it up from valet.",
+   "Can someone look into the valet parking situation?",
+   "The valet lost my keys, what should I do?"
+  ],
+  "card": "Request type: Valet Parking Problems\nCategory: Valet\nDepartment: Transportation (parking & traffic)\nExample case titles: Valet Parking Problems\nDescription: This request type is for reporting issues related to valet parking services. Residents can use this to address problems they encounter with valet services.\nResidents say: The valet service was really slow today. / I had an issue with my car when I picked it up from valet. / Can someone look into the valet parking situation? / The valet lost my keys, what should I do?"
+ },
+ {
+  "request_type": "Item Price Missing",
+  "department": "ISD",
+  "queue": "ISD_Weights and Measures (INTERNAL)",
+  "description": "This request type is for internal use by Inspectional Services staff to address missing price information on items. Residents should not use this for direct inquiries.",
+  "resident_phrases": [
+   "I noticed some items don\u2019t have prices listed.",
+   "Why are there missing prices on the shelves?",
+   "Can someone check the pricing on these items?",
+   "There\u2019s a price tag missing here."
+  ],
+  "card": "Request type: Item Price Missing\nCategory: Weights and Measures\nDepartment: Inspectional Services\nExample case titles: Item Price Missing\nDescription: This request type is for internal use by Inspectional Services staff to address missing price information on items. Residents should not use this for direct inquiries.\nResidents say: I noticed some items don\u2019t have prices listed. / Why are there missing prices on the shelves? / Can someone check the pricing on these items? / There\u2019s a price tag missing here."
+ },
+ {
+  "request_type": "Mosquitoes (West Nile)",
+  "department": "INFO",
+  "queue": "INFO_BPHC",
+  "description": "This request type is for reporting concerns about mosquitoes, particularly in relation to West Nile virus. Residents can use this to seek information or report sightings.",
+  "resident_phrases": [
+   "I\u2019ve seen a lot of mosquitoes around lately.",
+   "Are there any updates on West Nile precautions?",
+   "What should I do about the mosquito problem?",
+   "Can someone check the mosquito situation in my area?"
+  ],
+  "card": "Request type: Mosquitoes (West Nile)\nCategory: Environmental Services\nDepartment: 311 general information / referral form\nExample case titles: Mosquitoes (West Nile)\nDescription: This request type is for reporting concerns about mosquitoes, particularly in relation to West Nile virus. Residents can use this to seek information or report sightings.\nResidents say: I\u2019ve seen a lot of mosquitoes around lately. / Are there any updates on West Nile precautions? / What should I do about the mosquito problem? / Can someone check the mosquito situation in my area?"
+ },
+ {
+  "request_type": "No Utilities - Food Establishment - Water",
+  "department": "ISD",
+  "queue": "ISD_Health (INTERNAL)",
+  "description": "This request type is for internal use by Inspectional Services staff to address water utility issues in food establishments. Residents should not use this for direct inquiries.",
+  "resident_phrases": [
+   "Is there a water issue at the restaurant?",
+   "I heard the food place has no water, is that true?",
+   "Can someone check on the water supply for food places?",
+   "What happens if a restaurant has no water?"
+  ],
+  "card": "Request type: No Utilities - Food Establishment - Water\nCategory: Health\nDepartment: Inspectional Services\nExample case titles: No Utilities - Food Establishment - Water\nDescription: This request type is for internal use by Inspectional Services staff to address water utility issues in food establishments. Residents should not use this for direct inquiries.\nResidents say: Is there a water issue at the restaurant? / I heard the food place has no water, is that true? / Can someone check on the water supply for food places? / What happens if a restaurant has no water?"
+ },
+ {
+  "request_type": "Unit Pricing Wrong/Missing",
+  "department": "ISD",
+  "queue": "ISD_Weights and Measures (INTERNAL)",
+  "description": "This request type is for internal use by Inspectional Services staff to address incorrect or missing unit pricing. Residents should not use this for direct inquiries.",
+  "resident_phrases": [
+   "I think the unit pricing is off on this item.",
+   "Can someone fix the pricing labels?",
+   "There\u2019s a mistake in the unit price here.",
+   "Why is the unit price missing on this product?"
+  ],
+  "card": "Request type: Unit Pricing Wrong/Missing\nCategory: Weights and Measures\nDepartment: Inspectional Services\nExample case titles: Unit Pricing Wrong/Missing\nDescription: This request type is for internal use by Inspectional Services staff to address incorrect or missing unit pricing. Residents should not use this for direct inquiries.\nResidents say: I think the unit pricing is off on this item. / Can someone fix the pricing labels? / There\u2019s a mistake in the unit price here. / Why is the unit price missing on this product?"
+ },
+ {
+  "request_type": "Pickup/Clear Conduit",
+  "department": "PWDx",
+  "queue": "PWDx_Street Light_Pickup_Clear Conduit",
+  "description": "This request type is for reporting the need to pick up or clear conduits related to street lights. Residents can use this to request maintenance or service.",
+  "resident_phrases": [
+   "There\u2019s a conduit that needs to be cleared.",
+   "Can someone pick up the conduit on my street?",
+   "The street light conduit is blocked, can you help?",
+   "I noticed a problem with the conduit near the light."
+  ],
+  "card": "Request type: Pickup/Clear Conduit\nCategory: Street Lights\nDepartment: Public Works\nExample case titles: Pickup/Clear Conduit | Pickup/Clear Conduit printed\nDescription: This request type is for reporting the need to pick up or clear conduits related to street lights. Residents can use this to request maintenance or service.\nResidents say: There\u2019s a conduit that needs to be cleared. / Can someone pick up the conduit on my street? / The street light conduit is blocked, can you help? / I noticed a problem with the conduit near the light."
+ },
+ {
+  "request_type": "No Price on Gas/Wrong Price",
+  "department": "ISD",
+  "queue": "ISD_Weights and Measures (INTERNAL)",
+  "description": "This request type is for internal use by Inspectional Services staff to address issues with gas pricing. Residents should not use this for direct inquiries.",
+  "resident_phrases": [
+   "Why is there no price on the gas pump?",
+   "The gas price seems wrong, can someone check?",
+   "I noticed the gas price isn\u2019t showing up.",
+   "Can you fix the price display at the gas station?"
+  ],
+  "card": "Request type: No Price on Gas/Wrong Price\nCategory: Weights and Measures\nDepartment: Inspectional Services\nExample case titles: No Price on Gas/Wrong Price\nDescription: This request type is for internal use by Inspectional Services staff to address issues with gas pricing. Residents should not use this for direct inquiries.\nResidents say: Why is there no price on the gas pump? / The gas price seems wrong, can someone check? / I noticed the gas price isn\u2019t showing up. / Can you fix the price display at the gas station?"
+ },
+ {
+  "request_type": "Carbon Monoxide",
+  "department": "ISD",
+  "queue": "ISD_Housing (INTERNAL)",
+  "description": "This request type is for internal use by Inspectional Services staff to address carbon monoxide issues in housing. Residents should not use this for direct inquiries.",
+  "resident_phrases": [
+   "Is there a carbon monoxide issue in my building?",
+   "I\u2019m worried about carbon monoxide levels here.",
+   "Can someone check for carbon monoxide leaks?",
+   "What should I do if I suspect carbon monoxide?"
+  ],
+  "card": "Request type: Carbon Monoxide\nCategory: Housing\nDepartment: Inspectional Services\nExample case titles: Carbon Monoxide | SCH4/9Carbon Monoxide | I&ECarbon Monoxide\nDescription: This request type is for internal use by Inspectional Services staff to address carbon monoxide issues in housing. Residents should not use this for direct inquiries.\nResidents say: Is there a carbon monoxide issue in my building? / I\u2019m worried about carbon monoxide levels here. / Can someone check for carbon monoxide leaks? / What should I do if I suspect carbon monoxide?"
+ },
+ {
+  "request_type": "No Utilities - Food Establishment - Sewer",
+  "department": "ISD",
+  "queue": "ISD_Health (INTERNAL)",
+  "description": "This request type is for reporting issues related to food establishments that are experiencing sewer problems. It is handled internally by the Inspectional Services Department (ISD) and is focused on health-related concerns.",
+  "resident_phrases": [
+   "The restaurant on Main Street has sewer issues.",
+   "There's a problem with the sewer at the cafe downtown.",
+   "Can someone check the sewer at the food truck area?",
+   "I think the diner has a sewer backup."
+  ],
+  "card": "Request type: No Utilities - Food Establishment - Sewer\nCategory: Health\nDepartment: Inspectional Services\nExample case titles: No Utilities - Food Establishment - Sewer\nDescription: This request type is for reporting issues related to food establishments that are experiencing sewer problems. It is handled internally by the Inspectional Services Department (ISD) and is focused on health-related concerns.\nResidents say: The restaurant on Main Street has sewer issues. / There's a problem with the sewer at the cafe downtown. / Can someone check the sewer at the food truck area? / I think the diner has a sewer backup."
+ },
+ {
+  "request_type": "Lead",
+  "department": "ISD",
+  "queue": "ISD_Housing (INTERNAL)",
+  "description": "This request type is for reporting lead-related concerns in housing. It is managed internally by the Inspectional Services Department (ISD) and focuses on housing safety.",
+  "resident_phrases": [
+   "I\u2019m worried about lead in my apartment.",
+   "Can you check for lead in my building?",
+   "There might be lead paint in my home.",
+   "How do I report lead issues in my house?"
+  ],
+  "card": "Request type: Lead\nCategory: Housing\nDepartment: Inspectional Services\nExample case titles: SCH10/9Lead | SCH1/12Lead | SCH2/20Lead\nDescription: This request type is for reporting lead-related concerns in housing. It is managed internally by the Inspectional Services Department (ISD) and focuses on housing safety.\nResidents say: I\u2019m worried about lead in my apartment. / Can you check for lead in my building? / There might be lead paint in my home. / How do I report lead issues in my house?"
+ },
+ {
+  "request_type": "Requests for Directional or Roadway Changes",
+  "department": "BTDT",
+  "queue": "BTDT_Engineering_Request for Traffic Signal Study or Review",
+  "description": "This request type is for residents to suggest changes to roadways or directional signage. It is managed by the Transportation Department and aims to improve traffic management and safety.",
+  "resident_phrases": [
+   "Can we get a stop sign at the corner of 5th and Main?",
+   "I think the traffic flow needs to change on Elm Street.",
+   "There should be a one-way sign on Maple Avenue.",
+   "Can you look into adding a bike lane on Oak Street?"
+  ],
+  "card": "Request type: Requests for Directional or Roadway Changes\nCategory: Traffic Management & Engineering\nDepartment: Transportation (parking & traffic)\nExample case titles: Directional or Roadway Changes\nDescription: This request type is for residents to suggest changes to roadways or directional signage. It is managed by the Transportation Department and aims to improve traffic management and safety.\nResidents say: Can we get a stop sign at the corner of 5th and Main? / I think the traffic flow needs to change on Elm Street. / There should be a one-way sign on Maple Avenue. / Can you look into adding a bike lane on Oak Street?"
+ },
+ {
+  "request_type": "Private Parking Lot Complaints",
+  "department": "BTDT",
+  "queue": "BTDT_Parking Lot_PrivateParkingLotComplaints",
+  "description": "This request type is for reporting issues related to private parking lots. It is handled by the Transportation Department and focuses on parking complaints.",
+  "resident_phrases": [
+   "The private lot on 2nd Street is always full.",
+   "I have a complaint about the parking lot behind the store.",
+   "Can someone check the signage at the private parking area?",
+   "There\u2019s a problem with cars blocking the entrance of the lot."
+  ],
+  "card": "Request type: Private Parking Lot Complaints\nCategory: Parking Complaints\nDepartment: Transportation (parking & traffic)\nExample case titles: Private Parking Lot Complaints\nDescription: This request type is for reporting issues related to private parking lots. It is handled by the Transportation Department and focuses on parking complaints.\nResidents say: The private lot on 2nd Street is always full. / I have a complaint about the parking lot behind the store. / Can someone check the signage at the private parking area? / There\u2019s a problem with cars blocking the entrance of the lot."
+ },
+ {
+  "request_type": "No Utilities - Food Establishment - Flood",
+  "department": "ISD",
+  "queue": "ISD_Health (INTERNAL)",
+  "description": "This request type is for reporting flooding issues at food establishments. It is managed internally by the Inspectional Services Department (ISD) and addresses health concerns.",
+  "resident_phrases": [
+   "The restaurant is flooded and needs help.",
+   "There\u2019s water everywhere at the cafe!",
+   "Can someone assist with the flooding at the food truck?",
+   "The diner is dealing with a flood situation."
+  ],
+  "card": "Request type: No Utilities - Food Establishment - Flood\nCategory: Health\nDepartment: Inspectional Services\nExample case titles: No Utilities - Food Establishment - Flood\nDescription: This request type is for reporting flooding issues at food establishments. It is managed internally by the Inspectional Services Department (ISD) and addresses health concerns.\nResidents say: The restaurant is flooded and needs help. / There\u2019s water everywhere at the cafe! / Can someone assist with the flooding at the food truck? / The diner is dealing with a flood situation."
+ },
+ {
+  "request_type": "Student Overcrowding",
+  "department": "ISD",
+  "queue": "ISD_Housing (INTERNAL)",
+  "description": "This request type is for reporting overcrowding issues in student housing. It is managed internally by the Inspectional Services Department (ISD) and focuses on housing conditions.",
+  "resident_phrases": [
+   "My apartment is overcrowded with students.",
+   "There are too many students in my building.",
+   "Can you look into the overcrowding at the dorms?",
+   "I think the housing situation for students needs attention."
+  ],
+  "card": "Request type: Student Overcrowding\nCategory: Housing\nDepartment: Inspectional Services\nExample case titles: Student Overcrowding\nDescription: This request type is for reporting overcrowding issues in student housing. It is managed internally by the Inspectional Services Department (ISD) and focuses on housing conditions.\nResidents say: My apartment is overcrowded with students. / There are too many students in my building. / Can you look into the overcrowding at the dorms? / I think the housing situation for students needs attention."
+ },
+ {
+  "request_type": "Big Buildings Recycling (INTERNAL)",
+  "department": "PWDx",
+  "queue": "PWDx_WM_Mattress_Pickup",
+  "description": "This request type is for internal use related to recycling in big buildings. It is managed by the Public Works Department and is not for public requests.",
+  "resident_phrases": [
+   "N/A",
+   "N/A",
+   "N/A",
+   "N/A"
+  ],
+  "card": "Request type: Big Buildings Recycling (INTERNAL)\nCategory: Recycling\nDepartment: Public Works\nExample case titles: Big Buildings Recycling (INTERNAL)\nDescription: This request type is for internal use related to recycling in big buildings. It is managed by the Public Works Department and is not for public requests.\nResidents say: N/A / N/A / N/A / N/A"
+ },
+ {
+  "request_type": "Walk-In Service Inquiry",
+  "department": "BTDT",
+  "queue": "BTDT_OPC_Walk-In Service",
+  "description": "This request type is for inquiries related to walk-in services at the Parking Clerk's office. It is managed by the Transportation Department and is intended for residents seeking information.",
+  "resident_phrases": [
+   "What are the hours for walk-in services?",
+   "Can I get information about parking permits in person?",
+   "Is there a wait for walk-in services at the office?",
+   "I have a question about my parking ticket, can I walk in?"
+  ],
+  "card": "Request type: Walk-In Service Inquiry\nCategory: Office of The Parking Clerk\nDepartment: Transportation (parking & traffic)\nExample case titles: Walk-In Service Inquiry\nDescription: This request type is for inquiries related to walk-in services at the Parking Clerk's office. It is managed by the Transportation Department and is intended for residents seeking information.\nResidents say: What are the hours for walk-in services? / Can I get information about parking permits in person? / Is there a wait for walk-in services at the office? / I have a question about my parking ticket, can I walk in?"
+ },
+ {
+  "request_type": "News Boxes",
+  "department": "PWDx",
+  "queue": "PWDx_News Boxes",
+  "description": "This request type is for reporting issues related to news boxes in the city. It is managed by the Public Works Department and focuses on maintenance and placement.",
+  "resident_phrases": [
+   "The news box on the corner is broken.",
+   "Can you fix the news box near the park?",
+   "There\u2019s a news box that needs to be moved.",
+   "I think the news boxes are too cluttered on Main Street."
+  ],
+  "card": "Request type: News Boxes\nCategory: Highway Maintenance\nDepartment: Public Works\nExample case titles: News Boxes\nDescription: This request type is for reporting issues related to news boxes in the city. It is managed by the Public Works Department and focuses on maintenance and placement.\nResidents say: The news box on the corner is broken. / Can you fix the news box near the park? / There\u2019s a news box that needs to be moved. / I think the news boxes are too cluttered on Main Street."
+ },
+ {
+  "request_type": "No Utilities - Food Establishment - Electricity",
+  "department": "ISD",
+  "queue": "ISD_Health (INTERNAL)",
+  "description": "This request type is for reporting electricity issues at food establishments. It is handled internally by the Inspectional Services Department (ISD) and addresses health-related concerns.",
+  "resident_phrases": [
+   "The restaurant is out of power.",
+   "There\u2019s an electricity issue at the cafe.",
+   "Can someone check the power at the food truck?",
+   "The diner has lost electricity and needs assistance."
+  ],
+  "card": "Request type: No Utilities - Food Establishment - Electricity\nCategory: Health\nDepartment: Inspectional Services\nExample case titles: No Utilities - Food Establishment - Electricity\nDescription: This request type is for reporting electricity issues at food establishments. It is handled internally by the Inspectional Services Department (ISD) and addresses health-related concerns.\nResidents say: The restaurant is out of power. / There\u2019s an electricity issue at the cafe. / Can someone check the power at the food truck? / The diner has lost electricity and needs assistance."
+ },
+ {
+  "request_type": "Product Short Measure",
+  "department": "ISD",
+  "queue": "ISD_Weights and Measures (INTERNAL)",
+  "description": "This request type is used by city staff to address issues related to products that may be short in measure, ensuring fair trade practices. Residents cannot submit this type directly.",
+  "resident_phrases": [
+   "I think my gas station is shortchanging me.",
+   "The coffee shop's cups seem smaller lately.",
+   "Is there a way to check if I'm getting the right amount?",
+   "I feel like my groceries are lighter than they should be."
+  ],
+  "card": "Request type: Product Short Measure\nCategory: Weights and Measures\nDepartment: Inspectional Services\nExample case titles: Product Short Measure\nDescription: This request type is used by city staff to address issues related to products that may be short in measure, ensuring fair trade practices. Residents cannot submit this type directly.\nResidents say: I think my gas station is shortchanging me. / The coffee shop's cups seem smaller lately. / Is there a way to check if I'm getting the right amount? / I feel like my groceries are lighter than they should be."
+ },
+ {
+  "request_type": "Scale Not Visible",
+  "department": "ISD",
+  "queue": "ISD_Weights and Measures (INTERNAL)",
+  "description": "This request type is for city staff to report on scales that are not visible or accessible for public use. Residents cannot submit this type directly.",
+  "resident_phrases": [
+   "I can't see the scale at the market.",
+   "Where's the scale at the deli?",
+   "The bakery scale is hidden behind the counter.",
+   "I think the scale should be more visible."
+  ],
+  "card": "Request type: Scale Not Visible\nCategory: Weights and Measures\nDepartment: Inspectional Services\nExample case titles: Scale Not Visible\nDescription: This request type is for city staff to report on scales that are not visible or accessible for public use. Residents cannot submit this type directly.\nResidents say: I can't see the scale at the market. / Where's the scale at the deli? / The bakery scale is hidden behind the counter. / I think the scale should be more visible."
+ },
+ {
+  "request_type": "Capital Improvement Long Term",
+  "department": "PARK",
+  "queue": "PARK_Park Improvement Requests",
+  "description": "This request type allows residents to suggest long-term improvements for parks and recreational areas. It helps the city plan for future enhancements.",
+  "resident_phrases": [
+   "Can we get more benches in the park?",
+   "The playground needs some upgrades.",
+   "How about adding a walking trail?",
+   "I\u2019d love to see more trees planted in the park."
+  ],
+  "card": "Request type: Capital Improvement Long Term\nCategory: Park Maintenance & Safety\nDepartment: Parks & Recreation\nExample case titles: Capital Improvement Long Term\nDescription: This request type allows residents to suggest long-term improvements for parks and recreational areas. It helps the city plan for future enhancements.\nResidents say: Can we get more benches in the park? / The playground needs some upgrades. / How about adding a walking trail? / I\u2019d love to see more trees planted in the park."
+ },
+ {
+  "request_type": "Short Measure - Gas",
+  "department": "ISD",
+  "queue": "ISD_Weights and Measures (INTERNAL)",
+  "description": "This request type is used by city staff to address complaints about short measures specifically related to gas. Residents cannot submit this type directly.",
+  "resident_phrases": [
+   "My gas bill seems off, can someone check?",
+   "I think my gas meter is wrong.",
+   "Is there a way to verify my gas usage?",
+   "I feel like I'm not getting the gas I pay for."
+  ],
+  "card": "Request type: Short Measure - Gas\nCategory: Weights and Measures\nDepartment: Inspectional Services\nExample case titles: Short Measure - Gas\nDescription: This request type is used by city staff to address complaints about short measures specifically related to gas. Residents cannot submit this type directly.\nResidents say: My gas bill seems off, can someone check? / I think my gas meter is wrong. / Is there a way to verify my gas usage? / I feel like I'm not getting the gas I pay for."
+ },
+ {
+  "request_type": "Water in Gas - High Priority",
+  "department": "ISD",
+  "queue": "ISD_Weights and Measures (INTERNAL)",
+  "description": "This request type is for city staff to handle urgent issues regarding water contamination in gas supplies. Residents cannot submit this type directly.",
+  "resident_phrases": [
+   "Is there water in my gas?",
+   "I think there's something wrong with my gas supply.",
+   "My gas smells weird, can someone check?",
+   "I heard there might be water in the gas lines."
+  ],
+  "card": "Request type: Water in Gas - High Priority\nCategory: Weights and Measures\nDepartment: Inspectional Services\nExample case titles: Water in Gas - High Priority\nDescription: This request type is for city staff to handle urgent issues regarding water contamination in gas supplies. Residents cannot submit this type directly.\nResidents say: Is there water in my gas? / I think there's something wrong with my gas supply. / My gas smells weird, can someone check? / I heard there might be water in the gas lines."
+ },
+ {
+  "request_type": "Snow/Ice Control",
+  "department": "PWDx",
+  "queue": "PWDx_District 03: North Dorchester",
+  "description": "This request type allows residents to report snow and ice issues on the streets, helping the city manage winter weather conditions effectively.",
+  "resident_phrases": [
+   "The roads are really icy, can you send someone?",
+   "There's a lot of snow on my street.",
+   "Can you clear the sidewalk near my house?",
+   "The intersection is super slippery, please help!"
+  ],
+  "card": "Request type: Snow/Ice Control\nCategory: Street Cleaning\nDepartment: Public Works\nExample case titles: Snow/Ice Control Internal\nDescription: This request type allows residents to report snow and ice issues on the streets, helping the city manage winter weather conditions effectively.\nResidents say: The roads are really icy, can you send someone? / There's a lot of snow on my street. / Can you clear the sidewalk near my house? / The intersection is super slippery, please help!"
+ },
+ {
+  "request_type": "Pavement Marking Maintenance",
+  "department": "BTDT",
+  "queue": "BTDT_Sign Shop_Sign Installation",
+  "description": "This request type is for residents to report issues with pavement markings, such as faded lines or missing signs, ensuring safe road conditions.",
+  "resident_phrases": [
+   "The crosswalk lines are barely visible.",
+   "Can we get the stop sign repainted?",
+   "The lane markings are confusing, please fix them.",
+   "I noticed the bike lane is hard to see."
+  ],
+  "card": "Request type: Pavement Marking Maintenance\nCategory: Operations\nDepartment: Transportation (parking & traffic)\nExample case titles: Pavement Marking Maintenance\nDescription: This request type is for residents to report issues with pavement markings, such as faded lines or missing signs, ensuring safe road conditions.\nResidents say: The crosswalk lines are barely visible. / Can we get the stop sign repainted? / The lane markings are confusing, please fix them. / I noticed the bike lane is hard to see."
+ },
+ {
+  "request_type": "State/Cass Shelter Sites",
+  "department": "INFO",
+  "queue": "INFO_Unsheltered_Persons",
+  "description": "This request type provides information about shelter sites for individuals experiencing homelessness. Residents can inquire about available resources.",
+  "resident_phrases": [
+   "Where can I find a shelter nearby?",
+   "Are there any shelters open tonight?",
+   "I need info on local shelters, please.",
+   "Can you tell me about the nearest shelter?"
+  ],
+  "card": "Request type: State/Cass Shelter Sites\nCategory: Programs\nDepartment: 311 general information / referral form\nExample case titles: MASS Shelter Site\nDescription: This request type provides information about shelter sites for individuals experiencing homelessness. Residents can inquire about available resources.\nResidents say: Where can I find a shelter nearby? / Are there any shelters open tonight? / I need info on local shelters, please. / Can you tell me about the nearest shelter?"
+ },
+ {
+  "request_type": "Follow-Up",
+  "department": "ISD",
+  "queue": "ISD_Administrative",
+  "description": "This request type is used by city staff for administrative purposes to follow up on previous requests. Residents cannot submit this type directly.",
+  "resident_phrases": [
+   "I\u2019m waiting for an update on my last request.",
+   "Can I get a status on my previous issue?",
+   "What happened with my last report?",
+   "I need to check back on my earlier request."
+  ],
+  "card": "Request type: Follow-Up\nCategory: Administrative\nDepartment: Inspectional Services\nExample case titles: ISD Follow-Up\nDescription: This request type is used by city staff for administrative purposes to follow up on previous requests. Residents cannot submit this type directly.\nResidents say: I\u2019m waiting for an update on my last request. / Can I get a status on my previous issue? / What happened with my last report? / I need to check back on my earlier request."
+ },
+ {
+  "request_type": "Utility Call-In",
+  "department": "PWDx",
+  "queue": "PWDx_Utility Call-In",
+  "description": "This request type allows residents to report utility issues, such as outages or maintenance needs, to ensure prompt city response.",
+  "resident_phrases": [
+   "There's a power outage in my area.",
+   "I think a utility line is down.",
+   "Can someone check the water main?",
+   "I noticed a gas leak, please send help!"
+  ],
+  "card": "Request type: Utility Call-In\nCategory: Highway Maintenance\nDepartment: Public Works\nExample case titles: Utility Call-In\nDescription: This request type allows residents to report utility issues, such as outages or maintenance needs, to ensure prompt city response.\nResidents say: There's a power outage in my area. / I think a utility line is down. / Can someone check the water main? / I noticed a gas leak, please send help!"
+ }
+]
