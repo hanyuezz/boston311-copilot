@@ -5,6 +5,8 @@ Grounding rule: the LLM only receives a JSON "facts" block and must not use any 
 numbers. If every LLM fails, a template answer is built from the same facts.
 Routing: staffing / what-if answers need trade-off reasoning -> "reason" (GPT-4.1 first);
 forecast answers are table-to-text summaries -> "summarize" (Gemini first).
+Service target / budget facts and their template lines were added by Hanyue on Dec 7
+(AI-assisted with Claude, reviewed by the team).
 TODO (Ruoxi): tune the prompts and templates, add 2023-2024 comparisons once the Forecast
 Agent provides them, and write the edge-case replies (see the shared test sheet).
 """
@@ -21,7 +23,12 @@ SYSTEM = """You are an assistant for Boston 311 managers. Answer the question us
 numbers in FACTS. Never invent numbers, districts, dates or departments. If FACTS cannot
 answer part of the question, say so plainly. Write 3-6 short sentences or a short list,
 in plain English, money in $ millions, rates as percentages. End with one practical
-recommendation when the question is about staffing or a scenario."""
+recommendation when the question is about staffing or a scenario.
+If FACTS has "plan_settings", explain the trade-off with those numbers: what the user's
+service target costs compared with the default, what the budget can buy, or how much money
+is missing. Each key name says which plan a number belongs to: keep numbers with their own
+plan, and do not add, subtract or compare amounts yourself - use the differences given.
+Mention that the target is a monthly minimum while on-time rates are for the whole year."""
 
 SCOPE_REPLY = (
     "I can help with three things for Boston 311 in 2025:\n"
@@ -66,8 +73,17 @@ def build_facts(state: CopilotState) -> dict:
             for r in state["forecast"]]
     st = state.get("staffing")
     if st:
-        facts["service_target"] = f"{int(st['target'] * 100)}% of each month's requests closed that month"
+        facts["service_target"] = _target_text(st.get("target"))
+        settings = _settings_facts(st.get("settings") or {}, st.get("target"))
+        if settings:
+            facts["plan_settings"] = settings
         facts["totals"] = st["totals"]
+        t = st["totals"]
+        if "scenario_new_plan_cost_m" in t:  # computed here so the LLM never subtracts
+            facts["cost_differences_$M"] = {
+                "scenario_keep_old_plan_minus_normal": round(t["scenario_old_plan_cost_m"] - t["base_cost_m"], 2),
+                "scenario_re_planned_minus_normal": round(t["scenario_new_plan_cost_m"] - t["base_cost_m"], 2),
+                "re_planned_minus_keep_old_plan": round(t["scenario_new_plan_cost_m"] - t["scenario_old_plan_cost_m"], 2)}
         facts["plans"] = {}
         for dept, e in st["departments"].items():
             item = {k: _plan_facts(v) for k, v in e.items() if isinstance(v, dict)}
@@ -75,6 +91,58 @@ def build_facts(state: CopilotState) -> dict:
                 item["note"] = e["note"]
             facts["plans"][DEPARTMENTS[dept]] = item
     return facts
+
+
+def _pct(x: float) -> str:
+    return f"{round(x * 100)}%"
+
+
+def _target_text(target) -> str:
+    if target is None:
+        return "no monthly service target (lowest-cost plan)"
+    return f"{_pct(target)} of each month's requests closed that month (Feb-Dec)"
+
+
+def _settings_facts(s: dict, target) -> dict:
+    """Plain-language facts about a user-set service target and/or budget ({} if neither).
+    Every difference is computed here, so the LLM never has to do arithmetic or guess which
+    number belongs to which plan. Costs are for the normal 2025 forecast (no what-if change)."""
+    requested, budget = s.get("requested_target"), s.get("budget_m")
+    if requested is None and budget is None:
+        return {}
+    default = _pct(s.get("default_target", 0.9))
+    default_cost = s.get("default_target_cost_m")
+    chosen = _pct(target) if target is not None else "no monthly target"
+    diff =lambda a, b: round(a - b, 2) if a is not None and b is not None else None
+    out = {"all_costs_here_are_for": "the normal 2025 forecast, before any what-if change",
+           "target_meaning": "monthly minimum share of requests closed in the month they arrive "
+                             "(Feb-Dec); yearly on-time rates are higher than this minimum",
+           "cost_includes": "crews, hiring and training, releases, Parks seasonal crews, "
+                            "and penalties for late requests",
+           f"cost_with_default_{default}_target_$M": default_cost}
+    if requested is not None:
+        out["target_the_user_asked_for"] = _pct(requested)
+        user_cost = s.get("requested_target_cost_m")
+        out[f"cost_with_user_{_pct(requested)}_target_$M"] = user_cost
+        extra = diff(user_cost, default_cost)
+        if extra is not None and requested != s.get("default_target", 0.9):
+            out[f"extra_cost_of_{_pct(requested)}_vs_{default}_$M"] = extra
+        if not s.get("target_met", True):
+            out["target_reachable"] = "no, not in every month; see the department notes"
+    if budget is not None:
+        out["budget_$M"] = budget
+        out["budget_is_enough"] = s.get("budget_fits")
+        out["lowest_possible_cost_$M (no monthly target)"] = s.get("min_cost_m")
+        if s.get("budget_fits"):
+            out["best_target_within_budget"] = chosen
+            out["cost_of_recommended_plan_$M"] = s.get("chosen_cost_m")
+            out["money_left_$M"] = diff(budget, s.get("chosen_cost_m"))
+        else:
+            out["recommended_plan"] = "the lowest-cost plan, which is still over budget"
+            out["money_missing_$M"] = s.get("budget_gap_m")
+        if default_cost is not None and default_cost > budget:
+            out[f"money_missing_for_default_{default}_target_$M"] = diff(default_cost, budget)
+    return {k: v for k, v in out.items() if v is not None}
 
 
 def _plan_facts(p: dict) -> dict:
@@ -91,6 +159,21 @@ def template_answer(intent: str, facts: dict) -> str:
         lines.append("**2025 forecast (requests per month):**")
         for r in facts["forecast_2025"][:24]:
             lines.append(f"- {r['department']}, {r['month']}: {r['requests']:,}")
+    ps = facts.get("plan_settings") or {}
+    find = lambda prefix: next((v for k, v in ps.items() if k.startswith(prefix)), None)
+    if "budget_$M" in ps:
+        if ps.get("budget_is_enough"):
+            target = ps["best_target_within_budget"]
+            lines.append(f"**Budget ${ps['budget_$M']}M:** the best plan within it uses "
+                         f"{target + ' as the monthly target' if target[0].isdigit() else target} "
+                         f"and costs ${ps['cost_of_recommended_plan_$M']}M.")
+        else:
+            lines.append(f"**Budget ${ps['budget_$M']}M is not enough:** the lowest-cost plan needs "
+                         f"${find('lowest_possible_cost_$M')}M (${ps.get('money_missing_$M')}M more).")
+    elif "target_the_user_asked_for" in ps:
+        t = ps["target_the_user_asked_for"]
+        lines.append(f"**Service target {t}:** ${find('cost_with_user_')}M, compared with "
+                     f"${find('cost_with_default_')}M for the default target.")
     plans = facts.get("plans") or {}
     for dept, item in plans.items():
         b = item.get("base")

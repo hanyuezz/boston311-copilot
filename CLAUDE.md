@@ -108,6 +108,7 @@ question -> Router --intake----------> Intake ---------------------> Report -> a
 | graph.py | Hanyue | LangGraph StateGraph; `run(question, history)`; plain-Python fallback if langgraph missing |
 | app.py | Hanyue | Streamlit UI: chat left, charts/tables/trace right |
 | tests/smoke_test.py | all | 7 questions; exits 1 on failure; with keys also fails on any model failure or fallback |
+| tests/staffing_settings_test.py | Hanyue | Offline (no API cost): service target / budget extraction, budget search, report facts |
 
 Data: data/forecast_2025.csv (2025 monthly forecast by department) and data/monthly_demand.csv
 (2023-2024 actuals), from Analyze Boston 311 data. Monthly, citywide by department (PWDx, BTDT,
@@ -144,6 +145,7 @@ Known API facts (verified Dec 2026; re-check docs before changing models):
 - Never commit `.streamlit/secrets.toml` or print API keys. GitHub web drag-and-drop upload ignores
   .gitignore; always check `git status` before committing.
 - Run `python tests/smoke_test.py` before every push; with keys it must show 7/7 passed.
+  Also run `python tests/staffing_settings_test.py` (offline, free); it must show "All passed".
 - Mark AI-generated code in docstrings/README (course academic-integrity requirement).
 
 ## Status (Dec 7)
@@ -154,9 +156,16 @@ over-long input), what-if numbers in the answer match the agent output.
 Fixed: router crashed on the what-if case because gpt-4o-mini returns `{"PWDx": 2.0}` instead of
 `{"PWDx": {"2": 2.0}}`; `_validate` now accepts that shorthand (6/7 -> 7/7). Iteration log item.
 Repo: private GitHub repo hanyuezz/boston311-copilot (branch main).
-Agreed interface for the staffing enhancements: optional state keys `service_target` and
-`budget_m` (see core/state.py). Router (Weihe) fills them, Staffing (Hanyue) uses them,
-Report (Ruoxi) explains the trade-off.
+Done (Dec 7, Hanyue): user-set service target and budget cap. Optional state keys
+`service_target` / `budget_m` (core/state.py): Router extracts them (LLM + validation + keyword
+fallback that tells "aim for 95%" apart from "demand +60%"); Staffing uses the target, or with a
+budget picks the highest target that fits (1-point steps; if even the cheapest plan is over budget
+it reports the gap); Report gets labelled facts with every difference precomputed, so the LLM does
+no arithmetic. Iteration log item: the first version let GPT-4.1 mix up the 90% and 95% plan costs
+("95% costs $14.77M, less than $14.95M"); labelled facts + precomputed differences fixed it.
+Key numbers (all 4 departments): cheapest plan $14.12M (87.2% yearly on time); 90% target $14.77M;
+95% target $14.95M; a $14.6M budget buys an 86% target. A $14M budget is $0.12M short.
+Also when editing Router or Report, keep these parts (see tests/staffing_settings_test.py).
 
 ## AI use
 Starter code was drafted with Claude (Anthropic) and reviewed by the team.

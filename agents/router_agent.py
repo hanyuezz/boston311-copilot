@@ -3,6 +3,9 @@
 Owner: Weihe.
 Starter version (works now): an LLM extracts intent/departments/months/scenario as JSON;
 if every LLM fails, a keyword parser takes over so the app never breaks.
+Also extracts optional staffing settings: a service target ("aim for 95%") and a budget cap
+("we only have $14.6M") into state keys service_target / budget_m (added by Hanyue, Dec 7;
+AI-assisted with Claude, reviewed by the team).
 TODO (Weihe): improve the prompt with few-shot examples, use chat history for follow-ups
 ("and for Parks?"), and measure routing accuracy on the shared test-question sheet.
 """
@@ -21,7 +24,8 @@ neighborhood, street, week or day, and no years other than 2025.
 Return a JSON object with:
 - "intent": one of {INTENTS}
   intake = a resident describing a problem to report; forecast = future request volumes;
-  staffing = crews/staff needed or the crew plan; whatif = a hypothetical change in demand;
+  staffing = crews/staff needed, the crew plan, a service target or a budget for crews;
+  whatif = a hypothetical change in demand;
   other = greetings, off-topic, or questions the data cannot answer.
 - "departments": list of department codes mentioned (empty list = all four)
 - "months": list of month numbers 1-12 mentioned (empty list = all months)
@@ -30,8 +34,14 @@ Return a JSON object with:
   month object under each department, never a bare number.
   ("doubles" = 2.0, "+30%" = 1.3, "drops by half" = 0.5). Use "ALL" as the department
   code if no department is named and month "0" if no month is named.
+- "service_target": only if the user sets an on-time / service target for the crew plan,
+  as a share between 0.5 and 0.99 ("aim for 95%" = 0.95). A percent that changes demand is
+  NOT a target. Leave the key out otherwise.
+- "budget_m": only if the user gives a budget or cost cap for the crews, in millions of US
+  dollars ("only $14.6M" = 14.6, "$500K" = 0.5). Leave the key out otherwise.
 - "notes": short caveats if the question asks for something the data does not have
-  (e.g. a district, a week, or year 2026). Otherwise [].
+  (e.g. a district, a week, or year 2026). Otherwise []. Service targets and budgets ARE
+  supported: never add a note about them.
 """
 
 DEPT_KEYWORDS = {
@@ -40,6 +50,14 @@ DEPT_KEYWORDS = {
     "PARK": ["park", "tree", "playground"],
     "ISD": ["inspection", "isd", "housing", "building", "rodent", "inspectional"],
 }
+# "aim for 95%", "95% on time", "service target of 92%": a percent next to a target word
+TARGET_RE = re.compile(
+    r"(?:target|aim|goal|on[- ]time|service level)\D{0,25}?(?P<a>\d{2}(?:\.\d+)?)\s*%"
+    r"|(?<![+\d-])(?P<b>\d{2}(?:\.\d+)?)\s*%\s*(?:on[- ]time|target|service)")
+# "$14.6M", "$14.6 million", "budget of 14.6 million", "$500k"
+BUDGET_RE = re.compile(
+    r"\$\s*(?P<a>\d+(?:\.\d+)?)\s*(?P<ua>m\b|million|k\b|thousand)?"
+    r"|(?:budget|cap)\D{0,15}?(?P<b>\d+(?:\.\d+)?)\s*(?P<ub>million|m\b)")
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august",
           "september", "october", "november", "december"]
 
@@ -90,14 +108,49 @@ def _validate(raw: dict) -> dict:
                         scenario.setdefault(d, {})[month] = factor
     if intent == "whatif" and not scenario:
         intent = "staffing"
+    settings = staffing_settings(raw.get("service_target"), raw.get("budget_m"))
+    if settings and intent in ("forecast", "other"):
+        intent = "staffing"  # a target or budget only makes sense for a crew plan
     notes = [str(n) for n in (raw.get("notes") or [])][:3]
     return {"intent": intent, "departments": depts, "months": months, "scenario": scenario,
-            "notes": notes}
+            "notes": notes, **settings}
+
+
+def staffing_settings(target, budget) -> dict:
+    """Keep a service target in 0.50-0.99 (also accepts 95 for 95%) and a positive budget in
+    $ millions (a value over 10,000 is read as dollars). Invalid values are dropped."""
+    out = {}
+    try:
+        t = float(target)
+        t = t / 100 if t > 1 else t
+        if 0.5 <= t <= 0.99:
+            out["service_target"] = round(t, 2)
+    except (TypeError, ValueError):
+        pass
+    try:
+        b = float(budget)
+        b = b / 1e6 if b > 10_000 else b
+        if b > 0:
+            out["budget_m"] = round(b, 2)
+    except (TypeError, ValueError):
+        pass
+    return out
 
 
 def keyword_route(question: str) -> dict:
     """Rule-based fallback used when no LLM answers."""
-    q = question.lower()
+    q = re.sub(r"(?<=\d),(?=\d{3}\b)", "", question.lower())  # "$14,600,000" -> "$14600000"
+    target_match = TARGET_RE.search(q)
+    budget_match = BUDGET_RE.search(q)
+    target = float(target_match["a"] or target_match["b"]) if target_match else None
+    budget = None
+    if budget_match:
+        unit = budget_match["ua"] or budget_match["ub"] or ""
+        budget = float(budget_match["a"] or budget_match["b"])
+        budget *= 0.001 if unit in ("k", "thousand") else 1
+        if not unit and budget > 10_000:  # "$14,600,000" style is read as dollars
+            budget /= 1e6
+    q_demand = TARGET_RE.sub(" ", q) if target_match else q  # a target % is not a demand change
     depts = [d for d, words in DEPT_KEYWORDS.items() if any(w in q for w in words)]
     months = [i + 1 for i, name in enumerate(MONTHS) if name in q or f" {name[:3]} " in f" {q} "]
     factor = None
@@ -107,13 +160,13 @@ def keyword_route(question: str) -> dict:
         factor = 3.0
     elif "half" in q:
         factor = 0.5
-    pct = re.search(r"([+-]?\d+)\s*%", q)
+    pct = re.search(r"([+-]?\d+)\s*%", q_demand)
     if pct and factor is None:
         sign = -1 if ("drop" in q or "fall" in q or "decrease" in q or pct.group(1).startswith("-")) else 1
         factor = 1 + sign * abs(int(pct.group(1))) / 100
     if factor and ("what if" in q or q.startswith("if ") or "suppose" in q):
         intent = "whatif"
-    elif any(w in q for w in ["crew", "staff", "hire", "plan", "team"]):
+    elif any(w in q for w in ["crew", "staff", "hire", "plan", "team"]) or target or budget:
         intent = "staffing"
     elif any(w in q for w in ["forecast", "how many", "demand", "expect", "volume"]):
         intent = "forecast"
@@ -135,4 +188,4 @@ def keyword_route(question: str) -> dict:
     if re.search(r"\b20(2[6-9]|3\d)\b", q):
         notes.append("Only 2025 forecasts are available.")
     return {"intent": intent, "departments": depts, "months": months, "scenario": scenario,
-            "notes": notes}
+            "notes": notes, **staffing_settings(target, budget)}

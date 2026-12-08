@@ -85,7 +85,10 @@ with result_col:
     else:
         st.caption(f"Route: **{last.get('intent', '-')}** · departments: "
                    f"{', '.join(last.get('departments') or []) or 'all'} · months: "
-                   f"{', '.join(MONTH[m - 1] for m in last.get('months') or []) or 'all'}")
+                   f"{', '.join(MONTH[m - 1] for m in last.get('months') or []) or 'all'}"
+                   + (f" · target: {round(last['service_target'] * 100)}%"
+                      if last.get("service_target") else "")
+                   + (f" · budget: ${last['budget_m']}M" if last.get("budget_m") else ""))
 
         if last.get("forecast"):
             df = pd.DataFrame(last["forecast"])
