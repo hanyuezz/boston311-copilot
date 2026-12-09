@@ -1,33 +1,33 @@
 {
  "Q07": {
-  "A": "gemini",
-  "B": "routing",
-  "C": "large",
-  "D": "mini"
- },
- "Q08": {
-  "A": "gemini",
-  "B": "routing",
-  "C": "mini",
+  "A": "routing",
+  "B": "mini",
+  "C": "gemini",
   "D": "large"
  },
- "Q09": {
-  "A": "large",
-  "B": "mini",
-  "C": "routing",
-  "D": "gemini"
- },
- "Q10": {
+ "Q08": {
   "A": "routing",
   "B": "mini",
   "C": "large",
   "D": "gemini"
  },
- "Q11": {
+ "Q09": {
   "A": "mini",
-  "B": "gemini",
-  "C": "routing",
+  "B": "routing",
+  "C": "gemini",
   "D": "large"
+ },
+ "Q10": {
+  "A": "gemini",
+  "B": "routing",
+  "C": "large",
+  "D": "mini"
+ },
+ "Q11": {
+  "A": "gemini",
+  "B": "large",
+  "C": "routing",
+  "D": "mini"
  },
  "Q12": {
   "A": "large",
@@ -37,39 +37,39 @@
  },
  "Q13": {
   "A": "mini",
-  "B": "gemini",
-  "C": "routing",
-  "D": "large"
+  "B": "routing",
+  "C": "large",
+  "D": "gemini"
  },
  "Q14": {
-  "A": "large",
-  "B": "routing",
+  "A": "routing",
+  "B": "mini",
+  "C": "gemini",
+  "D": "large"
+ },
+ "Q15": {
+  "A": "routing",
+  "B": "large",
   "C": "mini",
   "D": "gemini"
  },
- "Q15": {
-  "A": "mini",
-  "B": "large",
-  "C": "gemini",
-  "D": "routing"
- },
  "Q16": {
+  "A": "gemini",
+  "B": "mini",
+  "C": "routing",
+  "D": "large"
+ },
+ "Q17": {
   "A": "large",
   "B": "routing",
   "C": "gemini",
-  "D": "mini"
- },
- "Q17": {
-  "A": "gemini",
-  "B": "large",
-  "C": "routing",
   "D": "mini"
  },
  "Q18": {
   "A": "large",
-  "B": "gemini",
-  "C": "routing",
-  "D": "mini"
+  "B": "mini",
+  "C": "gemini",
+  "D": "routing"
  },
  "Q31": {
   "A": "mini",
@@ -78,9 +78,9 @@
   "D": "large"
  },
  "Q35": {
-  "A": "routing",
-  "B": "mini",
-  "C": "gemini",
-  "D": "large"
+  "A": "gemini",
+  "B": "large",
+  "C": "routing",
+  "D": "mini"
  }
 }

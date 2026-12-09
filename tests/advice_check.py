@@ -61,7 +61,7 @@ def prepare() -> None:
     q = q[q.intents.str.contains("staffing|whatif")]
     answers = {c: pd.read_csv(f"tests/results/compare_{c}.csv", keep_default_na=False).set_index("id")
                for c in CONFIGS}
-    rng = random.Random(20261208)
+    rng = random.Random(20261209)
     key, out = {}, []
     for c in q.to_dict("records"):
         s = labels_to_state(c)

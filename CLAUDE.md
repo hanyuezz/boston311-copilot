@@ -277,6 +277,14 @@ the gap is crew advice, where routing (gpt-4.1 for reasoning) is 11/14 at a thir
 everywhere; Gemini is the slowest and priciest for our short prompts (the next routing rule to revisit).
 compare_models.py now keeps 4000 answer characters (was 600) so the advice check sees whole answers. The
 mini child process once hung at 100% CPU after writing its CSV; run configs one at a time if that recurs.
+Final run 2 (Dec 9, main a2f1a6f, after Ruoxi's report fixes; replaces the Dec 8 numbers above, which
+stay in git history 6cec3c9): router routing 35/36, mini 35/36, gpt-4.1 36/36, Gemini 36/36, keywords 22/36;
+intake 7/7; numbers the code did not compute 0/25 in every config (2023 totals now precomputed);
+s/question 3.2, 2.8, 2.1, 3.8; $/question 0.0043, 0.0004, 0.0056, 0.0077; longest prompt 6.5K (8.5K Gemini).
+Blind advice check (new shuffle seed 20261209): routing 13/14, mini 4/14, gpt-4.1 12/14, Gemini 12/14.
+Routing and gpt-4.1-only use gpt-4.1 for these answers, so 13 vs 12 (and 11 vs 14 on Dec 8) is run-to-run
+variance. Takeaway now: routing gives gpt-4.1-quality crew advice at about a quarter less cost; gpt-4o-mini
+alone is ten times cheaper but sound in only 4/14. Routing's miss is again Q11 (a wrong gpt-4o-mini note).
 
 ## AI use
 Starter code was drafted with Claude (Anthropic) and reviewed by the team.
