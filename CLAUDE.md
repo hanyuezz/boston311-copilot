@@ -285,6 +285,10 @@ Blind advice check (new shuffle seed 20261209): routing 13/14, mini 4/14, gpt-4.
 Routing and gpt-4.1-only use gpt-4.1 for these answers, so 13 vs 12 (and 11 vs 14 on Dec 8) is run-to-run
 variance. Takeaway now: routing gives gpt-4.1-quality crew advice at about a quarter less cost; gpt-4o-mini
 alone is ten times cheaper but sound in only 4/14. Routing's miss is again Q11 (a wrong gpt-4o-mini note).
+Fixed (Dec 9, Hanyue; found by a teammate): a budget with no target searched only from the 90% default
+down, so "$15M" got 90% ($14.77M) although 96% ($14.99M) fits. It now searches from 99% down (about 2 s
+for all 14 targets); with a user target it still starts at that target. Budgets below $14.77M are
+unchanged ($14.6M -> 86%, $14M -> $0.12M short). staffing_settings_test.py: 4 new checks.
 
 ## AI use
 Starter code was drafted with Claude (Anthropic) and reviewed by the team.

@@ -97,8 +97,10 @@ def choose_target(depts: list[str], requested: Optional[float], budget_m: Option
     """Pick the service target for the plans. Returns (target or None, settings dict).
 
     No budget: the requested target (or the 90% default).
-    Budget: the requested/default target if it fits; otherwise the highest lower target that
-    fits; otherwise no target (cheapest plan) - and if even that is over budget, report the gap.
+    Budget: the highest target that fits, searched from the requested target down, or from 99%
+    down when no target was given (so "$15M" answers how high the budget can go, not just
+    whether 90% fits); otherwise no target (cheapest plan) - and if even that is over budget,
+    report the gap.
     """
     target = requested if requested is not None else TARGET
     settings = {"default_target": TARGET, "requested_target": requested, "budget_m": budget_m}
@@ -111,7 +113,9 @@ def choose_target(depts: list[str], requested: Optional[float], budget_m: Option
 
     min_cost = _base_cost_m(key, None)
     settings["min_cost_m"] = min_cost
-    candidate = target
+    # Budget only: start at the highest supported target (Dec 9 fix: starting at the 90% default
+    # answered "$15M" with 90% although 96% fits). 14 targets x 4 departments take about 2 s.
+    candidate = target if requested is not None else TARGET_RANGE[1]
     while candidate >= TARGET_RANGE[0] - 1e-9:
         cost = _base_cost_m(key, candidate)
         if cost is not None and cost <= budget_m:

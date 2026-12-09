@@ -77,6 +77,17 @@ t = fit["target"]
 check("budget $14.6M: plan fits", fit["settings"]["budget_fits"] and fit["totals"]["base_cost_m"] <= 14.6, fit["totals"])
 check("budget $14.6M: highest target that fits",
       t is not None and (_base_cost_m(key, round(t + 0.01, 2)) or 1e9) > 14.6, t)
+check("budget $14.6M: still 86% (numbers in report, slides and video)", t == 0.86, t)
+
+# Dec 9: a budget above the 90% plan's cost searches upward too ($15M used to stop at 90%)
+big = staffing_agent({"intent": "staffing", "budget_m": 15.0})["staffing"]
+check("budget $15M: higher than the 90% default", big["target"] > 0.9, big["target"])
+check("budget $15M: highest target that fits",
+      big["totals"]["base_cost_m"] <= 15.0
+      and (_base_cost_m(key, round(big["target"] + 0.01, 2)) or 1e9) > 15.0, big["target"])
+check("budget $20M: capped at 99%", staffing_agent({"intent": "staffing", "budget_m": 20.0})["staffing"]["target"] == 0.99)
+both = staffing_agent({"intent": "staffing", "service_target": 0.95, "budget_m": 15.0})["staffing"]
+check("target 95% + budget $15M: keeps the user's 95% (no search above it)", both["target"] == 0.95, both["target"])
 
 short = staffing_agent({"intent": "staffing", "budget_m": 14.0})["staffing"]
 ss = short["settings"]
