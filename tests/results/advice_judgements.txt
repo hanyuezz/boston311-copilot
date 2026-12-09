@@ -1,0 +1,56 @@
+# id letter specific consistent reason  (judged blind by Claude; Q12 C skipped: keyword/template fallback after a network error, not LLM-written)
+Q07 A 1 1 12/18 crews, ramp up 6 crews before May
+Q07 B 1 1 plan already beats target, keep 12 and 18
+Q07 C 1 1 above target; more crews in May only if demand is higher
+Q07 D 0 0 suggests more staffing to meet the 90% target although the plan reaches 98.4%
+Q08 A 1 1 $7.22M; watch Aug-Sep with 59-60 crews
+Q08 B 1 1 $7.22M; on-time above target leaves room to save
+Q08 C 0 1 generic: evaluate crew sizes in peak months
+Q08 D 1 1 $7.22M; plan already beats target, no extra crews
+Q09 A 1 1 $3.05M, +$0.12M; plan meets 97%
+Q09 B 0 1 generic: evaluate staffing levels and resources
+Q09 C 1 1 proceed with $3.05M plan, 7 hires, up to 23 crews
+Q09 D 1 1 proceed, 7 hires, 16-23 crews
+Q10 A 1 1 90% target $14.77M, $0.23M left
+Q10 B 1 1 90% target $14.77M, $0.23M left
+Q10 C 1 1 90% target $14.77M, $0.23M left
+Q10 D 1 1 90% target $14.77M, $0.23M left
+Q11 A 1 1 24 hires by department
+Q11 B 0 1 lists departments but gives no total; vague advice
+Q11 C 0 0 says hire data is missing although the plans list hires
+Q11 D 1 1 24 hires, start recruiting early
+Q12 A 1 1 25 crews in July, no extra cost
+Q12 B 1 1 25 crews in July, no extra cost
+Q12 D 0 1 25 crews but generic advice: monitor crew performance
+Q13 A 1 1 adopt new plan: $1.97M, 98.9%
+Q13 B 1 1 raise July to 32 crews
+Q13 C 1 1 32 instead of 22 crews in July
+Q13 D 1 1 32 instead of 22 crews in July
+Q14 A 1 1 at least 40 crews in March; still below target
+Q14 B 1 1 at least 40 crews in March; still below target
+Q14 C 1 1 move to the new plan with 40 crews
+Q14 D 1 1 re-plan to 40 crews in March
+Q15 A 0 0 advises changing crew numbers although the re-plan keeps 51 crews
+Q15 B 1 1 plan unchanged at 51 crews; optional reallocation
+Q15 C 1 1 keep 51 crews in November
+Q15 D 0 1 generic: adjust crew assignments or reallocate resources
+Q16 A 1 1 re-plan, about $1.37M more citywide
+Q16 B 1 1 re-plan each department, $1.37M more
+Q16 C 1 1 new plan saves $0.72M vs old plan, 97.4%
+Q16 D 0 1 only request totals, no plan impact; generic advice
+Q17 A 1 0 calls the Parks on-time rate citywide
+Q17 B 1 1 August 20 to 40 crews, seasonal 48 to 68
+Q17 C 1 1 double August crews, +$0.26M
+Q17 D 1 0 puts the +16.8% change next to the doubled 5,006 requests
+Q18 A 1 1 add two crews in May
+Q18 B 1 1 May 19 to 21 crews
+Q18 C 1 0 says 95.6% is below the target although the target is 90%
+Q18 D 0 0 calls the yearly 96.4% the May rate; generic advice
+Q31 A 0 1 no 2027 caveat, gives 2025 crews as the answer; generic advice
+Q31 B 1 1 no 2027 data; 2025 plan 18-26 crews
+Q31 C 1 1 no 2027 data; 2025 plan 18-26 crews
+Q31 D 1 1 no 2027 data; 2025 plan 18-26 crews
+Q35 A 1 1 43 crews in July, 70 seasonal crew months
+Q35 B 1 1 adopt new plan at $2.11M
+Q35 C 1 1 raise July to 43 crews
+Q35 D 1 1 43 crews in July, 70 seasonal crew months

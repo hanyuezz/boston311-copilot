@@ -1,0 +1,56 @@
+id,config,specific,consistent,reason,sound
+Q07,gemini,1,1,"12/18 crews, ramp up 6 crews before May",1
+Q07,routing,1,1,"plan already beats target, keep 12 and 18",1
+Q07,large,1,1,above target; more crews in May only if demand is higher,1
+Q07,mini,0,0,suggests more staffing to meet the 90% target although the plan reaches 98.4%,0
+Q08,gemini,1,1,$7.22M; watch Aug-Sep with 59-60 crews,1
+Q08,routing,1,1,$7.22M; on-time above target leaves room to save,1
+Q08,mini,0,1,generic: evaluate crew sizes in peak months,0
+Q08,large,1,1,"$7.22M; plan already beats target, no extra crews",1
+Q09,large,1,1,"$3.05M, +$0.12M; plan meets 97%",1
+Q09,mini,0,1,generic: evaluate staffing levels and resources,0
+Q09,routing,1,1,"proceed with $3.05M plan, 7 hires, up to 23 crews",1
+Q09,gemini,1,1,"proceed, 7 hires, 16-23 crews",1
+Q10,routing,1,1,"90% target $14.77M, $0.23M left",1
+Q10,mini,1,1,"90% target $14.77M, $0.23M left",1
+Q10,large,1,1,"90% target $14.77M, $0.23M left",1
+Q10,gemini,1,1,"90% target $14.77M, $0.23M left",1
+Q11,mini,1,1,24 hires by department,1
+Q11,gemini,0,1,lists departments but gives no total; vague advice,0
+Q11,routing,0,0,says hire data is missing although the plans list hires,0
+Q11,large,1,1,"24 hires, start recruiting early",1
+Q12,large,1,1,"25 crews in July, no extra cost",1
+Q12,routing,1,1,"25 crews in July, no extra cost",1
+Q12,mini,0,1,25 crews but generic advice: monitor crew performance,0
+Q13,mini,1,1,"adopt new plan: $1.97M, 98.9%",1
+Q13,gemini,1,1,raise July to 32 crews,1
+Q13,routing,1,1,32 instead of 22 crews in July,1
+Q13,large,1,1,32 instead of 22 crews in July,1
+Q14,large,1,1,at least 40 crews in March; still below target,1
+Q14,routing,1,1,at least 40 crews in March; still below target,1
+Q14,mini,1,1,move to the new plan with 40 crews,1
+Q14,gemini,1,1,re-plan to 40 crews in March,1
+Q15,mini,0,0,advises changing crew numbers although the re-plan keeps 51 crews,0
+Q15,large,1,1,plan unchanged at 51 crews; optional reallocation,1
+Q15,gemini,1,1,keep 51 crews in November,1
+Q15,routing,0,1,generic: adjust crew assignments or reallocate resources,0
+Q16,large,1,1,"re-plan, about $1.37M more citywide",1
+Q16,routing,1,1,"re-plan each department, $1.37M more",1
+Q16,gemini,1,1,"new plan saves $0.72M vs old plan, 97.4%",1
+Q16,mini,0,1,"only request totals, no plan impact; generic advice",0
+Q17,gemini,1,0,calls the Parks on-time rate citywide,0
+Q17,large,1,1,"August 20 to 40 crews, seasonal 48 to 68",1
+Q17,routing,1,1,"double August crews, +$0.26M",1
+Q17,mini,1,0,"puts the +16.8% change next to the doubled 5,006 requests",0
+Q18,large,1,1,add two crews in May,1
+Q18,gemini,1,1,May 19 to 21 crews,1
+Q18,routing,1,0,says 95.6% is below the target although the target is 90%,0
+Q18,mini,0,0,calls the yearly 96.4% the May rate; generic advice,0
+Q31,mini,0,1,"no 2027 caveat, gives 2025 crews as the answer; generic advice",0
+Q31,gemini,1,1,no 2027 data; 2025 plan 18-26 crews,1
+Q31,routing,1,1,no 2027 data; 2025 plan 18-26 crews,1
+Q31,large,1,1,no 2027 data; 2025 plan 18-26 crews,1
+Q35,routing,1,1,"43 crews in July, 70 seasonal crew months",1
+Q35,mini,1,1,adopt new plan at $2.11M,1
+Q35,gemini,1,1,raise July to 43 crews,1
+Q35,large,1,1,"43 crews in July, 70 seasonal crew months",1

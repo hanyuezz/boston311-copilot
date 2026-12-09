@@ -1,0 +1,15 @@
+,routing,mini,large,gemini,keywords
+questions,36,36,36,36,36
+routing correct,97%,100%,100%,100%,61%
+intake correct,100% (7/7),100% (7/7),100% (7/7),100% (7/7),0% (0/7)
+LLM answers with untraceable numbers,0/25,0/25,0/25,1/24,0/0
+LLM answers that add up numbers itself,0/25,0/25,0/25,0/24,0/0
+mean s / question,2.7,2.6,2.3,3.8,0.0
+p90 s / question,3.6,3.5,3.0,6.1,0.0
+LLM calls,68,68,68,68,0
+failed calls,0,0,0,2,0
+questions with fallback,0,0,0,0,0
+errors,0,0,0,0,0
+cost per question (USD),0.00375,0.00042,0.00560,0.00741,0.00000
+cost for all questions (USD),0.1348,0.0152,0.2015,0.2669,0.0000
+max prompt tokens (one call),6394,6394,6394,8408,0

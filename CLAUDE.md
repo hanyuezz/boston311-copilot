@@ -149,6 +149,7 @@ question -> Router --intake----------> Intake ---------------------> Report -> a
 | tests/eval_intake.py | Weihe | Intake accuracy on the 45-message hackathon test set (tests/data/intake_test_set.csv); costs API calls |
 | tests/eval_router.py | Weihe | Router accuracy on tests/data/router_cases.csv (30 cases incl. follow-ups and past years); costs API calls |
 | tests/compare_models.py | Weihe | Model comparison on tests/data/test_questions.csv (36 questions): routing vs FORCE_MODEL=mini/large/gemini, plus a no-LLM keyword baseline; routing / intake accuracy, untraceable numbers, latency, failures; costs API calls; run with 1 worker (two MILP solves at once crashed the process) |
+| tests/advice_check.py | Weihe | Blind advice check of staffing / what-if answers from compare_models (offline): shuffles configs, scores "specific" and "consistent with the plan" from tests/results/advice_judgements.txt |
 
 Data: data/forecast_2025.csv (2025 monthly forecast by department) and data/monthly_demand.csv
 (2023-2024 actuals), from Analyze Boston 311 data. Monthly, citywide by department (PWDx, BTDT,
@@ -264,6 +265,18 @@ Router fixes from the rehearsal: no "2025 only" note when no other year is asked
 lights are Public Works, not Transportation (Q30); a service target is kept only if the user wrote
 a percent (R27 got 95% copied from the prompt in 2/5 runs). eval_router 30/30, smoke 7/7.
 Keyword baseline rerun with the Q33 label: 22/36 (61%). The official run must be redone after these fixes.
+Final run (Dec 8, main 9d19691, results tests/results/compare_*.csv): router routing 35/36, mini 36/36,
+gpt-4.1 36/36, Gemini 36/36, keywords 22/36; intake 7/7 for every LLM config; answers with numbers the
+code did not compute 0/25, 0/25, 0/25, 1/24 (Gemini added a correct 2023 total itself); s/question 2.7,
+2.6, 2.3, 3.8; $/question 0.0038, 0.0004, 0.0056, 0.0074; longest prompt 6.4K (8.4K Gemini). Routing's
+miss (Q11) was a wrong gpt-4o-mini note; Gemini had 2 network errors (Q12) answered by the template.
+Blind advice check of the 14 staffing/what-if answers (tests/advice_check.py, judged by Claude with
+names hidden; sound = specific and consistent with the plan): routing 11/14, mini 5/14, gpt-4.1 14/14,
+Gemini 11/13. Takeaway used in the slides/report: every LLM setup routes 97-100% and none invents numbers;
+the gap is crew advice, where routing (gpt-4.1 for reasoning) is 11/14 at a third less cost than gpt-4.1
+everywhere; Gemini is the slowest and priciest for our short prompts (the next routing rule to revisit).
+compare_models.py now keeps 4000 answer characters (was 600) so the advice check sees whole answers. The
+mini child process once hung at 100% CPU after writing its CSV; run configs one at a time if that recurs.
 
 ## AI use
 Starter code was drafted with Claude (Anthropic) and reviewed by the team.

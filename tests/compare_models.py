@@ -133,7 +133,7 @@ def run_question(c: dict) -> dict:
         "report_prompt_tokens": next((r.get("tokens_in") or 0 for r in calls
                                       if r.get("agent") == "report" and r.get("ok")), 0),
         "models": "|".join(sorted({r["model"] for r in calls if r.get("ok")})),
-        "answer": (s.get("answer") or "")[:600],
+        "answer": (s.get("answer") or "")[:4000],  # full answers for the blind advice check
         "error": error,
     }
 
