@@ -18,6 +18,7 @@ Dec 8 (Ruoxi, AI-assisted with Claude, reviewed by Ruoxi):
 from __future__ import annotations
 
 import json
+import re
 
 from agents.router_agent import DEPT_KEYWORDS
 from core.llm import AllModelsFailed, ask
@@ -112,8 +113,9 @@ def _drop_wrong_year_notes(notes: list[str], facts: dict) -> list[str]:
     if not any("actual_2024" in r or "actual_2023" in r for r in rows):
         return notes
     past = ("2023", "2024", "last year", "past year", "previous year", "prior year")
-    return [n for n in notes if not (any(w in n.lower() for w in past)
-                                     or ("only 2025" in n.lower() and "2026" not in n))]
+    future = re.compile(r"\b20(2[6-9]|[3-9]\d)\b")  # 2026 or later: that data really is missing
+    return [n for n in notes if future.search(n)
+            or not (any(w in n.lower() for w in past) or "only 2025" in n.lower())]
 
 
 def build_facts(state: CopilotState) -> dict:
@@ -178,6 +180,8 @@ def _forecast_totals(rows: list[dict]) -> dict:
                 "total_2025_forecast": sum(r["requests"] for r in rs)}
         if any(r["scenario_requests"] != r["requests"] for r in rs):
             item["total_scenario"] = sum(r["scenario_requests"] for r in rs)
+        if all("actual_2023" in r for r in rs):
+            item["total_2023_actual"] = sum(r["actual_2023"] for r in rs)
         if all("actual_2024" in r for r in rs):
             last = sum(r["actual_2024"] for r in rs)
             item["total_2024_actual"] = last
